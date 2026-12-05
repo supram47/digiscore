@@ -1,0 +1,68 @@
+yil,uretici,ulke,grup,gwh,pay_pct,kaynak,not
+2018,CATL,Çin,CATL,25.2,23.0,SNE Research (etnews 28.01.2019),
+2018,Panasonic,Japonya,Japonya,24.0,21.9,SNE Research (etnews 28.01.2019),
+2018,LG Energy Solution,Kore,Kore,11.2,10.2,SNE Research (etnews 28.01.2019),O dönem LG Chem
+2018,Samsung SDI,Kore,Kore,6.0,5.5,SNE Research (etnews 28.01.2019),
+2018,Diğer (ayrıştırılmamış),,Diğer,,39.4,Hesap: 100 eksi bilinenler,BYD dahil; 2018 BYD payı doğrulanamadı
+2019,CATL,Çin,CATL,32.5,27.9,SNE Research (thelec / asiae Şub 2020),Toplam 116.6 GWh ilk açıklama
+2019,Panasonic,Japonya,Japonya,28.1,24.1,SNE Research (thelec / asiae Şub 2020),
+2019,LG Energy Solution,Kore,Kore,12.3,10.5,SNE Research (thelec / asiae Şub 2020),O dönem LG Chem
+2019,Samsung SDI,Kore,Kore,4.2,3.6,SNE Research (thelec / asiae Şub 2020),
+2019,SK On,Kore,Kore,,1.7,SNE Research (thelec / asiae Şub 2020),O dönem SK Innovation
+2019,Diğer (ayrıştırılmamış),,Diğer,,32.2,Hesap: 100 eksi bilinenler,BYD dahil; 2019 BYD payı doğrulanamadı
+2020,CATL,Çin,CATL,34.3,24.0,SNE Research (InsideEVs Şub 2021; KED),Toplam 142.8 GWh
+2020,LG Energy Solution,Kore,Kore,33.5,23.5,SNE Research (InsideEVs Şub 2021; KED),
+2020,Panasonic,Japonya,Japonya,,18.5,SNE Research (KED Şub 2021),
+2020,BYD,Çin,BYD,9.6,6.7,SNE Research (InsideEVs Şub 2021),Pay 9.6 / 142.8 GWh ile hesaplandı
+2020,Samsung SDI,Kore,Kore,,5.8,SNE Research (KED; Daum Şub 2021),
+2020,SK On,Kore,Kore,,5.4,SNE Research (KED; Daum Şub 2021),O dönem SK Innovation
+2020,Diğer (ayrıştırılmamış),,Diğer,,16.1,Hesap: 100 eksi bilinenler,
+2021,CATL,Çin,CATL,96.7,32.6,SNE Research (TechNode; InsideEVs Şub 2022),Toplam 296.8 GWh
+2021,LG Energy Solution,Kore,Kore,60.2,20.3,SNE Research (TechNode; InsideEVs Şub 2022),
+2021,Panasonic,Japonya,Japonya,36.1,12.2,SNE Research (TechNode; InsideEVs Şub 2022),
+2021,BYD,Çin,BYD,26.3,8.8,SNE Research (TechNode; InsideEVs Şub 2022),
+2021,Diğer (ayrıştırılmamış),,Diğer,,26.1,Hesap: 100 eksi bilinenler,SK On ve Samsung SDI dahil; payları iki kaynakla doğrulanamadı
+2022,CATL,Çin,CATL,191.6,37.0,SNE Research (CnEVPost 08.02.2023),Toplam 517.9 GWh (hibrit dahil); 2023 raporunda 2022 revize: CATL %36.2 BYD %13.9 LGES %14.1
+2022,LG Energy Solution,Kore,Kore,70.4,13.6,SNE Research (CnEVPost 08.02.2023),
+2022,BYD,Çin,BYD,70.4,13.6,SNE Research (CnEVPost 08.02.2023),
+2022,Panasonic,Japonya,Japonya,,7.3,SNE Research (CnEVPost 08.02.2023),
+2022,SK On,Kore,Kore,27.8,5.4,SNE Research (CnEVPost 08.02.2023),
+2022,Samsung SDI,Kore,Kore,24.3,4.7,SNE Research (CnEVPost 08.02.2023),
+2022,CALB,Çin,Diğer Çinli,20.0,3.9,SNE Research (CnEVPost 08.02.2023),
+2022,Gotion,Çin,Diğer Çinli,14.1,2.7,SNE Research (CnEVPost 08.02.2023),
+2022,Sunwoda,Çin,Diğer Çinli,9.2,1.8,SNE Research (CnEVPost 08.02.2023),
+2022,Farasis,Çin,Diğer Çinli,7.4,1.4,SNE Research (CnEVPost 08.02.2023),
+2022,Diğer (ayrıştırılmamış),,Diğer,,8.6,Hesap: 100 eksi bilinenler,
+2023,CATL,Çin,CATL,259.7,36.8,SNE Research (CnEVPost 07.02.2024),Toplam 705.5 GWh
+2023,BYD,Çin,BYD,111.4,15.8,SNE Research (CnEVPost 07.02.2024),
+2023,LG Energy Solution,Kore,Kore,95.8,13.6,SNE Research (CnEVPost 07.02.2024),
+2023,Panasonic,Japonya,Japonya,,6.4,SNE Research (CnEVPost 07.02.2024),
+2023,SK On,Kore,Kore,,4.9,SNE Research (CnEVPost 07.02.2024),
+2023,CALB,Çin,Diğer Çinli,,4.7,SNE Research (CnEVPost 07.02.2024),
+2023,Samsung SDI,Kore,Kore,,4.6,SNE Research (CnEVPost 07.02.2024),
+2023,Gotion,Çin,Diğer Çinli,,2.4,SNE Research (CnEVPost 07.02.2024),
+2023,Eve Energy,Çin,Diğer Çinli,,2.3,SNE Research (CnEVPost 07.02.2024),
+2023,Sunwoda,Çin,Diğer Çinli,,1.5,SNE Research (CnEVPost 07.02.2024),
+2023,Diğer (ayrıştırılmamış),,Diğer,,7.0,Hesap: 100 eksi bilinenler,
+2024,CATL,Çin,CATL,339.3,37.9,SNE Research (CnEVPost 11.02.2025),Toplam 894.4 GWh; 2025 raporunda revize: toplam 901.4 CATL %38.0 BYD %16.9
+2024,BYD,Çin,BYD,153.7,17.2,SNE Research (CnEVPost 11.02.2025),
+2024,LG Energy Solution,Kore,Kore,96.3,10.8,SNE Research (CnEVPost 11.02.2025),
+2024,CALB,Çin,Diğer Çinli,,4.4,SNE Research (CnEVPost 11.02.2025),
+2024,SK On,Kore,Kore,,4.4,SNE Research (CnEVPost 11.02.2025),
+2024,Panasonic,Japonya,Japonya,,3.9,SNE Research (CnEVPost 11.02.2025),
+2024,Samsung SDI,Kore,Kore,,3.3,SNE Research (CnEVPost 11.02.2025),
+2024,Gotion,Çin,Diğer Çinli,,3.2,SNE Research (CnEVPost 11.02.2025),
+2024,Eve Energy,Çin,Diğer Çinli,,2.3,SNE Research (CnEVPost 11.02.2025),
+2024,Sunwoda,Çin,Diğer Çinli,,2.1,SNE Research (CnEVPost 11.02.2025),
+2024,Diğer (ayrıştırılmamış),,Diğer,,10.5,Hesap: 100 eksi bilinenler,
+2025,CATL,Çin,CATL,464.7,39.2,SNE Research (CnEVPost 04.02.2026),Toplam 1187 GWh
+2025,BYD,Çin,BYD,194.8,16.4,SNE Research (CnEVPost 04.02.2026),
+2025,LG Energy Solution,Kore,Kore,108.8,9.2,SNE Research (CnEVPost 04.02.2026),
+2025,CALB,Çin,Diğer Çinli,62.8,5.3,SNE Research (CnEVPost 04.02.2026),
+2025,Gotion,Çin,Diğer Çinli,53.5,4.5,SNE Research (CnEVPost 04.02.2026),
+2025,SK On,Kore,Kore,44.5,3.7,SNE Research (CnEVPost 04.02.2026),
+2025,Panasonic,Japonya,Japonya,44.2,3.7,SNE Research (CnEVPost 04.02.2026),
+2025,Eve Energy,Çin,Diğer Çinli,31.3,2.6,SNE Research (CnEVPost 04.02.2026),
+2025,Samsung SDI,Kore,Kore,28.9,2.4,SNE Research (CnEVPost 04.02.2026),
+2025,Svolt,Çin,Diğer Çinli,28.5,2.4,SNE Research (CnEVPost 04.02.2026),
+2025,Diğer (ayrıştırılmamış),,Diğer,124.9,10.5,SNE Research (CnEVPost 04.02.2026),

@@ -1,0 +1,1373 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.ot{display:flex;flex-direction:column;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.ot-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm);text-wrap:balance}
+.ot-lead{font-size:var(--cds-font-size-heading);margin:0;max-width:62ch;line-height:1.45}
+.ot-meta{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-sm) 0 0}
+.ot-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--cds-gap-md)}
+.ot-tile{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-xs);min-width:0}
+.ot-tile .k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.04em}
+.ot-tile .v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.1}
+.ot-tile .s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ot-up{color:var(--color-ok)}.ot-down{color:var(--color-bad)}
+.ot-sec{display:flex;flex-direction:column;gap:var(--cds-gap-md);scroll-margin-top:110px}
+.ot-sec>h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0;padding-top:var(--cds-gap-md);border-top:1px solid var(--color-border-line)}
+.ot-sec>p.ot-note{margin:0;color:var(--color-fg-muted);font-size:var(--cds-font-size-body);max-width:70ch}
+.ot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--cds-gap-lg)}
+.ot-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.ot-card h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.ot-card .sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.ot-chart{position:relative;min-height:320px;width:100%}
+.ot-chart.tall{min-height:440px}
+.ot-chart svg{display:block;width:100%;overflow:visible}
+.ot-chart .tick text,.ot-chart .lab{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.ot-chart .tick line,.ot-chart .grid line{stroke:var(--cds-chart-grid)}
+.ot-chart .domain{stroke:var(--cds-chart-axis)}
+.ot-chart .val{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.ot-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);color:var(--color-fg);white-space:nowrap;z-index:5;font-variant-numeric:tabular-nums}
+.ot-tip b{display:block;font-weight:var(--cds-font-weight-medium)}
+.ot-tip span{color:var(--cds-text-secondary)}
+.ot-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0;padding:0;list-style:none}
+.ot-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ot-err{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);padding:var(--cds-pad-lg) 0}
+.ot-tablewrap{overflow-x:auto;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.ot-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.ot-table th,.ot-table td{padding:6px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--color-border-line)}
+.ot-table th:first-child,.ot-table td:first-child,.ot-table th:nth-child(2),.ot-table td:nth-child(2){text-align:left}
+.ot-table th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);background:var(--color-panel);position:sticky;top:0}
+.ot-table tr.tr-hl td{font-weight:var(--cds-font-weight-medium)}
+.ot-toolbar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center}
+.ot-toolbar label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ot details{font-size:var(--cds-font-size-body);color:var(--color-fg-muted)}
+.ot details summary{cursor:pointer;color:var(--color-fg)}
+.ot details li{margin:4px 0;max-width:80ch}
+.ot-bar{position:sticky;top:0;z-index:6;background:var(--color-bg,var(--color-panel))}
+.ot-nav{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);padding:var(--cds-pad-sm) 0}
+.ot-mini{position:absolute;top:100%;left:0;right:0;display:flex;gap:6px 22px;align-items:baseline;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:6px 0 8px;font-size:var(--cds-font-size-caption);background:var(--color-bg,var(--color-panel));border-bottom:1px solid var(--color-border-line);font-variant-numeric:tabular-nums}
+.ot-mini::-webkit-scrollbar{display:none}
+.ot-mini .mk{color:var(--color-fg-muted);margin-right:6px}
+.ot-mini b{font-weight:var(--cds-font-weight-medium);color:var(--color-fg)}
+.ot-mini .ot-up,.ot-mini .ot-down{margin-left:4px}
+@media (max-width:640px){.ot-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ot-nav button{flex:0 0 auto}}
+.ot-nav button{font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:32px}
+.ot-nav button:hover{border-color:var(--cds-chart-axis)}
+.ot-nav button.ev{font-weight:var(--cds-font-weight-medium);border-color:var(--cds-chart-axis)}
+.ot-src{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);line-height:1.45}
+.ot-src th,.ot-src td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--color-border-line)}
+.ot-src th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);background:var(--color-panel);white-space:nowrap;text-transform:uppercase;letter-spacing:.04em;font-size:11px}
+.ot-src td:first-child{font-weight:var(--cds-font-weight-medium);white-space:nowrap}
+.ot-src tr:last-child td{border-bottom:0}
+.ot-src a,.ot-ref a{color:inherit;text-decoration:underline;text-decoration-color:var(--cds-chart-axis);text-underline-offset:2px}
+.ot-refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--cds-gap-lg)}
+.ot-ref{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0;font-size:var(--cds-font-size-caption);line-height:1.5;color:var(--color-fg)}
+.ot-ref h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.ot-ref .src{margin:0;color:var(--color-fg-muted)}
+.ot-ref dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}
+.ot-ref dt{color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.04em;font-size:11px;padding-top:2px}
+.ot-ref dd{margin:0;min-width:0}
+.ot-ref ul{margin:0;padding-left:18px}
+.ot-ref li{margin:2px 0}
+@media (max-width:520px){.ot-ref dl{grid-template-columns:1fr}.ot-ref dt{padding-top:6px}}
+</style>
+
+<div class="ot" lang="tr">
+  <header class="ot-head" id="baslik">
+    <h1>Otomotiv Paneli</h1>
+    <p class="ot-lead">2025'te dünyada <b data-draw="v" data-k="ozet.dunya_2025.m" data-source="ozet" data-field="dunya_2025" data-row="0"></b> motorlu araç üretildi, bir önceki yıla göre <b data-draw="v" data-k="ozet.dunya_degisim_pct.pct" data-source="ozet" data-field="dunya_degisim_pct" data-row="0"></b>. Dünyadaki artışın <b data-draw="v" data-k="ozet.cin_artis_payi_pct.p0" data-source="ozet" data-field="cin_artis_payi_pct" data-row="0"></b> kadarı Çin'den geldi.</p>
+    <p class="ot-meta">Üretim: OICA, 2025 yılı (Nisan 2026 tablosu). Avrupa satışları: ACEA, Ocak-Ekim 2026 (24 Kasım 2026 bülteni). Türkiye fabrikaları: OSD Üretim Bülteni, Ocak-Ekim 2026. Elektrikli: IEA Global EV Outlook verisi (2025 yılı) ve ODMD Kasım 2026 bülteni.</p>
+  </header>
+
+  <div class="ot-bar" id="ust">
+  <nav class="ot-nav" id="bolumler" aria-label="Bölümler">
+    <button type="button" data-hedef="ulkeler">Ülkeler</button>
+    <button type="button" data-hedef="cin">Çin</button>
+    <button type="button" data-hedef="avrupa">Avrupa pazarı</button>
+    <button type="button" data-hedef="turkiye">Türkiye fabrikaları</button>
+    <button type="button" class="ev" data-hedef="elektrikli">Elektrikli araçlar</button>
+    <button type="button" data-hedef="grafik-bat-yil">Batarya üreticileri</button>
+    <button type="button" data-hedef="modeller">En çok satan modeller</button>
+    <button type="button" data-hedef="tablo">Tüm ülkeler</button>
+    <button type="button" data-hedef="notlar">Kaynaklar</button>
+  </nav>
+    <div class="ot-mini" id="ot-mini" hidden aria-label="Özet rakamlar"><span><span class="mk">Dünya üretimi 2025</span><b><span data-draw="v" data-k="ozet.dunya_2025.m" data-source="ozet" data-field="dunya_2025" data-row="0"></span></b><span data-draw="v" data-k="ozet.dunya_degisim_pct.pctc" data-source="ozet" data-field="dunya_degisim_pct" data-row="0"></span></span><span><span class="mk">Çin payı</span><b><span data-draw="v" data-k="ozet.cin_pay_pct.p1" data-source="ozet" data-field="cin_pay_pct" data-row="0"></span></b></span><span><span class="mk">Türkiye</span><b><span data-draw="v" data-k="ozet.tr_sira.rank" data-source="ozet" data-field="tr_sira" data-row="0"></span> sıra</b></span><span><span class="mk">Avrupa elektrikli</span><b><span data-draw="v" data-k="avrupa.bev_pay_2026.p1" data-source="avrupa" data-field="bev_pay_2026" data-row="0"></span></b></span><span><span class="mk">Çinli markalar Avrupa</span><b><span data-draw="v" data-k="avrupa.cin_marka_pay_2026.p1" data-source="avrupa" data-field="cin_marka_pay_2026" data-row="0"></span></b></span></div>
+  </div>
+
+  <section class="ot-tiles" id="kartlar">
+    <div class="ot-tile" id="kart-dunya">
+      <span class="k">Dünya üretimi, 2025</span>
+      <span class="v" data-draw="v" data-k="ozet.dunya_2025.m" data-source="ozet" data-field="dunya_2025" data-row="0"></span>
+      <span class="s"><span data-draw="v" data-k="ozet.dunya_degisim_pct.pctc" data-source="ozet" data-field="dunya_degisim_pct" data-row="0"></span> 2024'e göre</span>
+    </div>
+    <div class="ot-tile" id="kart-cin">
+      <span class="k">Çin'in payı, 2025</span>
+      <span class="v" data-draw="v" data-k="ozet.cin_pay_pct.p1" data-source="ozet" data-field="cin_pay_pct" data-row="0"></span>
+      <span class="s"><span data-draw="v" data-k="ozet.cin_2025.m" data-source="ozet" data-field="cin_2025" data-row="0"></span> araç; 2019'da pay <span data-draw="v" data-k="ozet.cin_pay_2019_pct.p1" data-source="ozet" data-field="cin_pay_2019_pct" data-row="0"></span></span>
+    </div>
+    <div class="ot-tile" id="kart-turkiye">
+      <span class="k">Türkiye, 2025</span>
+      <span class="v"><span data-draw="v" data-k="ozet.tr_sira.rank" data-source="ozet" data-field="tr_sira" data-row="0"></span> sırada</span>
+      <span class="s"><span data-draw="v" data-k="ozet.tr_2025.m2" data-source="ozet" data-field="tr_2025" data-row="0"></span> araç, <span data-draw="v" data-k="ozet.tr_degisim_pct.pctc" data-source="ozet" data-field="tr_degisim_pct" data-row="0"></span></span>
+    </div>
+    <div class="ot-tile" id="kart-bev">
+      <span class="k">Avrupa'da elektrikli payı</span>
+      <span class="v" data-draw="v" data-k="avrupa.bev_pay_2026.p1" data-source="avrupa" data-field="bev_pay_2026" data-row="0"></span>
+      <span class="s">Ocak-Ekim 2026, AB+EFTA+BK; bir yıl önce <span data-draw="v" data-k="avrupa.bev_pay_2025.p1" data-source="avrupa" data-field="bev_pay_2025" data-row="0"></span></span>
+    </div>
+    <div class="ot-tile" id="kart-cinmarka">
+      <span class="k">Çinli markaların Avrupa payı</span>
+      <span class="v" data-draw="v" data-k="avrupa.cin_marka_pay_2026.p1" data-source="avrupa" data-field="cin_marka_pay_2026" data-row="0"></span>
+      <span class="s">Ocak-Ekim 2026; bir yıl önce <span data-draw="v" data-k="avrupa.cin_marka_pay_2025.p1" data-source="avrupa" data-field="cin_marka_pay_2025" data-row="0"></span></span>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="ulkeler">
+    <h2>Ülkeler: kim ne kadar üretiyor</h2>
+    <div class="ot-grid">
+      <div class="ot-card" id="grafik-ilk15">
+        <h3>En çok üreten 15 ülke, 2025</h3>
+        <p class="sub">Tüm motorlu araçlar, adet. Etiket: 2024'e göre değişim. Bazı ülkeler yalnız otomobil bildiriyor (tabloda belirtildi).</p>
+        <div class="ot-chart tall" data-draw="ilk15" data-source="ulke25" role="img" aria-label="2025 yılında en çok araç üreten 15 ülkenin yatay çubuk grafiği"></div>
+      </div>
+      <div class="ot-card" id="grafik-sira">
+        <h3>Sıralama yarışı, 2019-2025</h3>
+        <p class="sub">2025'in ilk 12 ülkesi ve Türkiye, her yıl dünya sıralamasındaki yeri. 2020 OICA tablosunda yok.</p>
+        <div class="ot-chart tall" data-draw="sira" data-source="sira_seri" role="img" aria-label="Ülkelerin 2019-2025 üretim sıralamasındaki değişimi"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="cin">
+    <h2>Çin ve dünyanın geri kalanı</h2>
+    <div class="ot-grid">
+      <div class="ot-card" id="grafik-cin">
+        <h3>Çin, dünyanın geri kalanını yakalıyor</h3>
+        <p class="sub">Milyon araç. 2020 tabloda olmadığı için çizgi 2019'dan 2021'e düz bağlanır.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Çin</li><li><i data-draw="sw" data-i="1"></i>Dünyanın geri kalanı</li></ul>
+        <div class="ot-chart" data-draw="cin" data-source="cin_seri" role="img" aria-label="Çin ve dünyanın geri kalanının yıllık üretimi, 2019-2025"></div>
+      </div>
+      <div class="ot-card" id="grafik-bolge">
+        <h3>Bölgelerin dünya üretimindeki payı</h3>
+        <p class="sub">Yüzde, OICA bölge toplamları.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Asya-Okyanusya</li><li><i data-draw="sw" data-i="1"></i>Avrupa</li><li><i data-draw="sw" data-i="2"></i>Amerika</li><li><i data-draw="sw" data-i="3"></i>Afrika</li></ul>
+        <div class="ot-chart" data-draw="bolge" data-source="bolge_seri" role="img" aria-label="Bölgelerin yıllara göre dünya üretimindeki payı"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="avrupa">
+    <h2>Avrupa pazarı: üretici grupları ve güç kaynağı</h2>
+    <p class="ot-note">Firma bazında dünya üretimi ücretsiz yayımlanmıyor. ACEA'nın aylık tescil verisi, Avrupa'da hangi grubun ne sattığını gösteren en güncel ücretsiz kaynak.</p>
+    <div class="ot-grid">
+      <div class="ot-card" id="grafik-gruplar">
+        <h3>Üretici gruplarının satışı, Ocak-Ekim 2026</h3>
+        <p class="sub">Yeni otomobil tescili, AB+EFTA+BK. Etiket: geçen yılın aynı dönemine göre değişim.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Avrupa</li><li><i data-draw="sw" data-i="1"></i>Çin</li><li><i data-draw="sw" data-i="2"></i>Japonya ve Kore</li><li><i data-draw="sw" data-i="3"></i>ABD ve diğer</li></ul>
+        <div class="ot-chart tall" data-draw="gruplar" data-source="gruplar" role="img" aria-label="Avrupa'da üretici gruplarının Ocak-Ekim 2026 satışları"></div>
+      </div>
+      <div class="ot-card" id="grafik-guc">
+        <h3>Güç kaynağına göre pazar payı</h3>
+        <p class="sub">Ocak-Ekim, AB+EFTA+BK. Hibrit, hafif hibriti de içerir.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="4"></i>2025</li><li><i data-draw="sw" data-i="0"></i>2026</li></ul>
+        <div class="ot-chart" data-draw="guc" data-source="guc_pay" role="img" aria-label="Güç kaynağına göre 2025 ve 2026 pazar payı"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="turkiye">
+    <h2>Türkiye: OSD fabrikaları</h2>
+    <p class="ot-note">OSD üyesi 13 üreticinin aylık üretimi. Firma ve fabrika bazında, ücretsiz ve her ay güncellenen tek resmi kaynak.</p>
+    <div class="ot-tiles">
+      <div class="ot-tile"><span class="k">Üretim, Ocak-Ekim 2026</span><span class="v" data-draw="v" data-k="osd_ozet.oe_2026.m2" data-source="osd_ozet" data-field="oe_2026" data-row="0"></span><span class="s"><span data-draw="v" data-k="osd_ozet.degisim_pct.pctc" data-source="osd_ozet" data-field="degisim_pct" data-row="0"></span> geçen yılın aynı dönemine göre</span></div>
+      <div class="ot-tile"><span class="k">Otomobil</span><span class="v" data-draw="v" data-k="osd_ozet.oto_degisim_pct.pctc" data-source="osd_ozet" data-field="oto_degisim_pct" data-row="0"></span><span class="s"><span data-draw="v" data-k="osd_ozet.oto_2026.n" data-source="osd_ozet" data-field="oto_2026" data-row="0"></span> adet, Ocak-Ekim</span></div>
+      <div class="ot-tile"><span class="k">Ticari araç</span><span class="v" data-draw="v" data-k="osd_ozet.ticari_degisim_pct.pctc" data-source="osd_ozet" data-field="ticari_degisim_pct" data-row="0"></span><span class="s"><span data-draw="v" data-k="osd_ozet.ticari_2026.n" data-source="osd_ozet" data-field="ticari_2026" data-row="0"></span> adet; kamyonet sürüklüyor</span></div>
+      <div class="ot-tile"><span class="k">Kapasite kullanımı</span><span class="v" data-draw="v" data-k="osd_ozet.kap_2026.p1" data-source="osd_ozet" data-field="kap_2026" data-row="0"></span><span class="s">Ocak-Ekim 2026; 2025 yılı <span data-draw="v" data-k="osd_ozet.kap_2025.p1" data-source="osd_ozet" data-field="kap_2025" data-row="0"></span></span></div>
+      <div class="ot-tile"><span class="k">Elektrikli otomobil</span><span class="v" data-draw="v" data-k="osd_ozet.elek_2026.n" data-source="osd_ozet" data-field="elek_2026" data-row="0"></span><span class="s">Ocak-Ekim 2026, otomobil üretiminin <span data-draw="v" data-k="osd_ozet.elek_pay.p1" data-source="osd_ozet" data-field="elek_pay" data-row="0"></span>; tek üretici</span></div>
+    </div>
+    <div class="ot-grid">
+      <div class="ot-card" id="grafik-osd-firma">
+        <h3>Üreticiler, Ocak-Ekim 2026</h3>
+        <p class="sub">Tüm araç tipleri, adet. Etiket: geçen yılın aynı dönemine göre değişim.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Otomobil</li><li><i data-draw="sw" data-i="2"></i>Otomobil ve ticari</li><li><i data-draw="sw" data-i="1"></i>Ticari</li><li><i data-draw="sw" data-i="3"></i>Traktör</li></ul>
+        <div class="ot-chart tall" data-draw="osdfirma" data-source="osd_firma" role="img" aria-label="OSD üyesi üreticilerin Ocak-Ekim 2026 üretimi"></div>
+      </div>
+      <div class="ot-card" id="grafik-osd-aylik">
+        <h3>Aylık üretim, 2024-2026</h3>
+        <p class="sub">Tüm araç tipleri, bin adet. Ağustos düşüşü fabrika tatilidir.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="4"></i>2024</li><li><i data-draw="sw" data-i="1"></i>2025</li><li><i data-draw="sw" data-i="0"></i>2026</li></ul>
+        <div class="ot-chart" data-draw="osdaylik" data-source="osd_aylik" role="img" aria-label="Türkiye aylık araç üretimi, 2024-2026"></div>
+      </div>
+      <div class="ot-card" id="grafik-osd-il">
+        <h3>İllere göre üretim, Ocak-Ekim 2026</h3>
+        <p class="sub">Fabrikanın bulunduğu il. Türk Traktör'ün iki fabrikası ayrı bildirilmediği için birlikte.</p>
+        <div class="ot-chart" data-draw="osdil" data-source="osd_il" role="img" aria-label="İllere göre araç üretimi"></div>
+      </div>
+      <div class="ot-card" id="grafik-osd-tip">
+        <h3>Araç tipine göre değişim</h3>
+        <p class="sub">Ocak-Ekim 2026, geçen yılın aynı dönemine göre. Etiket: 2026 adedi.</p>
+        <div class="ot-chart" data-draw="osdtip" data-source="osd_tip_d" role="img" aria-label="Araç tipine göre üretim değişimi"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="elektrikli">
+    <h2>Elektrikli araçlar</h2>
+    <p class="ot-note">Dünya ve ülkeler: IEA, binek araç, 2025 yılı (elektrikli = tam elektrikli + şarjlı hibrit). Türkiye 2026: ODMD satış bülteni, Ocak-Kasım.</p>
+    <div class="ot-tiles">
+      <div class="ot-tile"><span class="k">Dünya elektrikli satışı, 2025</span><span class="v" data-draw="v" data-k="ev_ozet.dunya_ev.m" data-source="ev_ozet" data-field="dunya_ev" data-row="0"></span><span class="s">Tam elektrikli <span data-draw="v" data-k="ev_ozet.dunya_bev.m" data-source="ev_ozet" data-field="dunya_bev" data-row="0"></span>, şarjlı hibrit <span data-draw="v" data-k="ev_ozet.dunya_phev.m" data-source="ev_ozet" data-field="dunya_phev" data-row="0"></span></span></div>
+      <div class="ot-tile"><span class="k">Dünya satış payı</span><span class="v" data-draw="v" data-k="ev_ozet.dunya_pay.p0" data-source="ev_ozet" data-field="dunya_pay" data-row="0"></span><span class="s">Her 4 yeni otomobilden biri; 2024'te <span data-draw="v" data-k="ev_ozet.dunya_pay_24.p0" data-source="ev_ozet" data-field="dunya_pay_24" data-row="0"></span></span></div>
+      <div class="ot-tile"><span class="k">Çin</span><span class="v" data-draw="v" data-k="ev_ozet.cin_pay.p0" data-source="ev_ozet" data-field="cin_pay" data-row="0"></span><span class="s">satış payı; dünya elektrikli satışının <span data-draw="v" data-k="ev_ozet.cin_dunya_pay.p0" data-source="ev_ozet" data-field="cin_dunya_pay" data-row="0"></span>'i Çin'de</span></div>
+      <div class="ot-tile"><span class="k">Türkiye, 2025 (IEA)</span><span class="v" data-draw="v" data-k="ev_ozet.tr_pay.p0" data-source="ev_ozet" data-field="tr_pay" data-row="0"></span><span class="s">satış payı, <span data-draw="v" data-k="ev_ozet.tr_ev.n" data-source="ev_ozet" data-field="tr_ev" data-row="0"></span> adet; satışta dünyada <span data-draw="v" data-k="ev_ozet.tr_sira.rank" data-source="ev_ozet" data-field="tr_sira" data-row="0"></span> sıra</span></div>
+      <div class="ot-tile"><span class="k">Türkiye, Ocak-Kasım 2026 (ODMD)</span><span class="v" data-draw="v" data-k="ev_ozet.tr26_elek.n" data-source="ev_ozet" data-field="tr26_elek" data-row="0"></span><span class="s">elektrikli otomobil, pazarın <span data-draw="v" data-k="ev_ozet.tr26_pay.p1" data-source="ev_ozet" data-field="tr26_pay" data-row="0"></span>; geçen yıla göre <span data-draw="v" data-k="ev_ozet.tr26_degisim.pctc" data-source="ev_ozet" data-field="tr26_degisim" data-row="0"></span></span></div>
+    </div>
+    <div class="ot-grid">
+      <div class="ot-card" id="grafik-ev-pay">
+        <h3>Elektrikli satış payı, 2025</h3>
+        <p class="sub">Payı en yüksek 20 ülke (yılda 20 binden fazla elektrikli satılan). Çizgi: dünya ortalaması.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Ülke</li><li><i data-draw="sw" data-i="1"></i>Türkiye</li></ul>
+        <div class="ot-chart tall" data-draw="evpay" data-source="ev_ulke25" role="img" aria-label="Ülkelerin 2025 elektrikli araç satış payı"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-marka-dunya">
+        <h3>Dünyada en çok elektrikli satan markalar, 2025</h3>
+        <p class="sub">EV Volumes, tam elektrikli + şarjlı hibrit, marka bazında. Etiket: dünya payı ve 2024'e göre değişim. İlk 10'un 7'si Çinli.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Çin</li><li><i data-draw="sw" data-i="2"></i>ABD</li><li><i data-draw="sw" data-i="1"></i>Almanya</li></ul>
+        <div class="ot-chart" data-draw="evmarkad" data-source="ev_marka_d" role="img" aria-label="Dünyada en çok elektrikli satan 10 marka, 2025"></div>
+      </div>
+      <div class="ot-card" id="grafik-bat-yil" style="scroll-margin-top:110px">
+        <h3>Elektrikli araç bataryasını kim üretiyor, 2018-2025</h3>
+        <p class="sub">Dünyada araçlara takılan batarya (GWh) içinde üretici payı, SNE Research. Üstteki sayı: CATL ve BYD toplamı. 2025'te ikisi pazarın <span data-draw="v" data-k="batarya_ozet.catl_byd.p1" data-source="batarya_ozet" data-field="catl_byd" data-row="0"></span>'ini, tüm Çinli üreticiler <span data-draw="v" data-k="batarya_ozet.cin.p1" data-source="batarya_ozet" data-field="cin" data-row="0"></span>'ini tutuyor.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>CATL</li><li><i data-draw="sw" data-i="1"></i>BYD</li><li><i data-draw="sw" data-i="0" style="opacity:.45"></i>Diğer Çinli</li><li><i data-draw="sw" data-i="2"></i>Kore</li><li><i data-draw="sw" data-i="3"></i>Japonya</li><li><i data-draw="sw" data-i="4"></i>Diğer, ayrıştırılmamış</li></ul>
+        <div class="ot-chart" data-draw="batyil" data-source="batarya_yil" role="img" aria-label="Elektrikli araç bataryası üretici payları, 2018-2025"></div>
+      </div>
+      <div class="ot-card" id="grafik-bat-2025">
+        <h3>En büyük 10 batarya üreticisi, 2025</h3>
+        <p class="sub">Toplam <span data-draw="v" data-k="batarya_ozet.toplam.n" data-source="batarya_ozet" data-field="toplam" data-row="0"></span> GWh. Etiket: pay ve GWh. İlk 10'un 6'sı Çinli; Kore'nin üç üreticisi toplam <span data-draw="v" data-k="batarya_ozet.kore.p1" data-source="batarya_ozet" data-field="kore" data-row="0"></span>.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Çin</li><li><i data-draw="sw" data-i="2"></i>Kore</li><li><i data-draw="sw" data-i="3"></i>Japonya</li><li><i data-draw="sw" data-i="4"></i>Diğer</li></ul>
+        <div class="ot-chart" data-draw="bat25" data-source="batarya_25" role="img" aria-label="2025 en büyük 10 elektrikli araç bataryası üreticisi"></div>
+      </div>
+      <div class="ot-card" id="grafik-kimya-yil">
+        <h3>Batarya kimyası: LFP ve nikelli (NMC/NCA), 2018-2025</h3>
+        <p class="sub">Yeni satılan elektrikli araçların batarya kapasitesi içinde pay, IEA. LFP ucuz ve Çin'in kimyası; nikelli bataryalar Kore ve Japonya'nın. Kesik çizgi: IEA'nın yöntem değişikliği (2022 eski yöntemle LFP %27). 2025 için IEA yalnız "%55'in üzerinde" diyor.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>LFP</li><li><i data-draw="sw" data-i="2"></i>Yüksek nikel</li><li><i data-draw="sw" data-i="2" style="opacity:.45"></i>Düşük nikel</li><li><i data-draw="sw" data-i="4"></i>Diğer, bilinmiyor</li></ul>
+        <div class="ot-chart" data-draw="kimyayil" data-source="kimya_yil" role="img" aria-label="Elektrikli araç bataryası kimya payları, 2018-2025"></div>
+      </div>
+      <div class="ot-card" id="grafik-kimya-bolge">
+        <h3>Kimya bölgeye göre ayrışıyor, 2025</h3>
+        <p class="sub">Çin'de araç bataryalarının %80'den fazlası LFP; ABD ve Avrupa'da nikelli kimya baskın. Avrupa'daki LFP'nin neredeyse tamamı Çin'den geliyor (IEA).</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>LFP</li><li><i data-draw="sw" data-i="2"></i>Yüksek nikel</li><li><i data-draw="sw" data-i="2" style="opacity:.45"></i>Düşük nikel</li></ul>
+        <div class="ot-chart" data-draw="kimyabolge" data-source="kimya_bolge" role="img" aria-label="2025 bölgelere göre batarya kimyası"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-yil">
+        <h3>Elektrikli satış, 2015-2025</h3>
+        <p class="sub">Milyon adet. Büyümenin çoğu Çin'den geliyor.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Çin</li><li><i data-draw="sw" data-i="1"></i>Avrupa</li><li><i data-draw="sw" data-i="2"></i>ABD</li><li><i data-draw="sw" data-i="3"></i>Diğer</li></ul>
+        <div class="ot-chart" data-draw="evyil" data-source="ev_bolge_yil" role="img" aria-label="Bölgelere göre yıllık elektrikli araç satışı"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-tip">
+        <h3>Tam elektrikli ve şarjlı hibrit, 2025</h3>
+        <p class="sub">En çok elektrikli satan 10 ülke ve Türkiye. Etiket: tam elektriklinin payı.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Tam elektrikli</li><li><i data-draw="sw" data-i="2"></i>Şarjlı hibrit</li></ul>
+        <div class="ot-chart" data-draw="evtip" data-source="ev_buyuk" role="img" aria-label="Büyük pazarlarda tam elektrikli ve şarjlı hibrit satışı"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-tr">
+        <h3>Türkiye: elektrikli payı</h3>
+        <p class="sub">2015-2025 IEA. Son çubuk 2026 Ocak-Kasım, ODMD (tam elektrikli + şarjlı hibrit).</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>IEA</li><li><i data-draw="sw" data-i="1"></i>ODMD 2026</li></ul>
+        <div class="ot-chart" data-draw="evtr" data-source="ev_tr_yil" role="img" aria-label="Türkiye elektrikli araç satış payı"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-motor">
+        <h3>Türkiye: motor tipine göre otomobil satışı</h3>
+        <p class="sub">Ocak-Kasım, ODMD. Etiket: 2026 pazar payı ve geçen yıla göre değişim.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="4"></i>2025</li><li><i data-draw="sw" data-i="0"></i>2026</li></ul>
+        <div class="ot-chart" data-draw="evmotor" data-source="ev_motor" role="img" aria-label="Türkiye motor tipine göre otomobil satışı"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-sarj">
+        <h3>Halka açık şarj noktası, 2025</h3>
+        <p class="sub">Şarj noktası en çok olan 10 ülke ve Türkiye. Güç sınıfları IEA'nın.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="4"></i>Yavaş</li><li><i data-draw="sw" data-i="0"></i>Hızlı</li><li><i data-draw="sw" data-i="1"></i>Ultra hızlı</li></ul>
+        <div class="ot-chart" data-draw="evsarj" data-source="ev_sarj" role="img" aria-label="Ülkelere göre halka açık şarj noktası"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-marka">
+        <h3>Türkiye: tamamen elektrikli markalar</h3>
+        <p class="sub">Ocak-Kasım 2026. ODMD elektrikliyi markaya bölmüyor; yalnız tüm satışı elektrikli olan markalar gösterilir. Pay: tam elektrikli otomobil pazarı içinde.</p>
+        <div class="ot-chart" data-draw="evmarka" data-source="ev_marka" role="img" aria-label="Türkiye tamamen elektrikli markaların satışı"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="modeller">
+    <h2>Dünyada en çok satan modeller</h2>
+    <p class="ot-note">Liderlik pikaptan sedana, oradan SUV ve elektrikliye geçti. Model bazında resmi bir dünya kaynağı yok; rakamlar JATO ve Focus2Move açıklamalarından, kaynaklar arasında fark olan yıllar yıldızlı.</p>
+    <div class="ot-grid">
+      <div class="ot-card" id="grafik-model-lider">
+        <h3>Yılın 1 numarası, 2016-2025</h3>
+        <p class="sub">Dünyada en çok satan model ve adedi. Yıldız: kaynaklar birinci konusunda ayrışıyor. 2025 için kesin rakam henüz yok.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="3"></i>Ford F-Serisi</li><li><i data-draw="sw" data-i="1"></i>Toyota Corolla</li><li><i data-draw="sw" data-i="0"></i>Toyota RAV4</li><li><i data-draw="sw" data-i="2"></i>Tesla Model Y</li></ul>
+        <div class="ot-chart" data-draw="modellider" data-source="model_lider" role="img" aria-label="Her yıl dünyada en çok satan model, 2016-2025"></div>
+      </div>
+      <div class="ot-card" id="grafik-model-2024">
+        <h3>İlk 10 model ve motor tipi, 2024</h3>
+        <p class="sub">JATO'nun son tam yıllık sıralaması. Adedi yalnız açıklanan ilk dört model için çubuk var. İlk 10'da 3 elektrikli ya da şarjlı model.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Elektrikli</li><li><i data-draw="sw" data-i="2"></i>Şarjlı hibrit ve elektrikli</li><li><i data-draw="sw" data-i="4"></i>Benzinli, dizel, hibrit</li></ul>
+        <div class="ot-chart" data-draw="model24" data-source="model_2024_d" role="img" aria-label="2024 dünyada en çok satan 10 model ve motor tipleri"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="tablo">
+    <h2>Tüm ülkeler</h2>
+    <div class="ot-toolbar">
+      <label for="ot-bolge">Bölge</label>
+      <select class="dash-select" id="ot-bolge" aria-label="Bölge">
+        <option value="">Tüm bölgeler</option>
+        <option>Avrupa</option><option>Amerika</option><option>Asya-Okyanusya</option><option>Afrika</option>
+      </select>
+    </div>
+    <div class="ot-tablewrap">
+      <table class="ot-table" data-source="ulke25" data-row-key="ulke">
+        <thead><tr>
+          <th data-field="sira">Sıra</th><th data-field="ulke">Ülke</th><th data-field="adet_2019">2019</th><th data-field="adet_2023">2023</th><th data-field="adet_2024">2024</th><th data-field="adet_2025">2025</th><th data-field="degisim_24_pct">2025/24</th><th data-field="pay_pct">Dünya payı</th><th data-field="kapsam">Kapsam</th>
+        </tr></thead>
+        <tbody data-draw="tablo"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="notlar">
+    <h2>Kaynaklar ve yöntem</h2>
+    <p class="ot-note">Panelde yalnız ücretsiz ve herkese açık kaynaklar kullanılır. Her grafiğin verisi aşağıdaki kaynaklardan elle güncellenir; tahmin içeren ya da kaynaklar arasında ayrışan değerler ilgili grafikte işaretlenir.</p>
+    <div class="ot-tablewrap">
+      <table class="ot-src">
+        <thead><tr><th>Konu</th><th>Kaynak</th><th>Dönem</th><th>Yenilenme</th></tr></thead>
+        <tbody><tr><td>Dünya üretimi</td><td><a href="https://www.oica.net/category/production-statistics/" target="_blank" rel="noopener">OICA</a>, World motor vehicle production</td><td>2019, 2021-2025</td><td>Yıllık, Nisan</td></tr><tr><td>Avrupa satışı</td><td><a href="https://www.acea.auto/pc-registrations/" target="_blank" rel="noopener">ACEA</a>, yeni otomobil tescilleri</td><td>Ocak-Ekim 2026</td><td>Aylık, ayın 3. haftası</td></tr><tr><td>Türkiye üretimi</td><td><a href="https://www.osd.org.tr/" target="_blank" rel="noopener">OSD</a>, Otomotiv Sanayii Üretim Bülteni</td><td>Ocak-Ekim 2026</td><td>Aylık, ayın ortası</td></tr><tr><td>Elektrikli, ülkeler</td><td><a href="https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer" target="_blank" rel="noopener">IEA</a>, Global EV Data Explorer</td><td>2015-2025</td><td>Yıllık, Nisan-Mayıs</td></tr><tr><td>Elektrikli, Türkiye</td><td><a href="https://www.odmd.org.tr/" target="_blank" rel="noopener">ODMD</a>, otomobil ve hafif ticari pazar bülteni</td><td>Ocak-Kasım 2026</td><td>Aylık, ayın başı</td></tr><tr><td>Dünya elektrikli markaları</td><td>EV Volumes, <a href="https://www.jdpower.com/business/news/which-brand-sold-the-most-evs-in-2025/" target="_blank" rel="noopener">JD Power / Autovista24 aktarımı</a></td><td>2025</td><td>Yıllık, Şubat</td></tr><tr><td>Batarya üreticileri</td><td>SNE Research, <a href="https://cnevpost.com/2026/02/04/global-ev-battery-market-share-2025/" target="_blank" rel="noopener">CnEVPost ve basın aktarımları</a></td><td>2018-2025</td><td>Yıllık, Şubat</td></tr><tr><td>Batarya kimyası</td><td><a href="https://www.iea.org/data-and-statistics/charts/electric-vehicle-battery-sales-share-by-chemistry-and-region-2022-2024" target="_blank" rel="noopener">IEA</a>, Global EV Outlook grafik verileri</td><td>2018-2025</td><td>Yıllık, Nisan-Mayıs</td></tr><tr><td>En çok satan modeller</td><td>JATO Dynamics, Focus2Move, Statista</td><td>2016-2025</td><td>Yıllık, JATO Şubat-Mart</td></tr></tbody>
+      </table>
+    </div>
+    <div class="ot-refs">
+      <article class="ot-ref">
+        <h3>1. Dünya üretimi</h3>
+        <p class="src">OICA, World motor vehicle production by country/region and type (Nisan 2026 tablosu).</p>
+        <dl><dt>Kapsam</dt><dd>Tüm motorlu araçlar: otomobil ve ticari araç. Ülke satırları ulusal derneklerin bildirimidir.</dd><dt>Hesap</dt><dd>Paylar ve özet OICA dünya toplamına göre. Ülke satırlarının toplamı dünya toplamından yaklaşık 24 bin adet farklıdır. "Diğer Asya-Okyanusya" satırı sıralamaya alınmadı.</dd><dt>Dikkat</dt><dd><ul><li>Almanya, Finlandiya, Hollanda ve İsveç yalnız otomobil; Fransa ve Arjantin otomobil ve hafif ticari bildiriyor. Bu ülkelerin gerçek toplamı tablodakinden yüksektir.</li><li>Audi, BMW, JLR ve Mercedes otomobil üretimini; Scania, Daimler Truck ve Volvo Buses 2015'ten beri ticari araç üretimini bildirmiyor. Gri hücreler OICA tahminidir.</li><li>2020 yılı OICA tablosunda yer almıyor.</li></ul></dd></dl>
+      </article>
+      <article class="ot-ref">
+        <h3>2. Avrupa satışı</h3>
+        <p class="src">ACEA, yeni otomobil tescilleri basın bülteni (24 Kasım 2026).</p>
+        <dl><dt>Kapsam</dt><dd>AB 27 + EFTA (İzlanda, Norveç, İsviçre) + Birleşik Krallık, yeni otomobil tescili.</dd><dt>Hesap</dt><dd>Paylar ACEA pazar toplamına göre (11.682.800).</dd><dt>Gruplar</dt><dd>Geely Group: Volvo Cars, Polestar, Lotus, Smart, Zeekr. Chery: Omoda ve Jaecoo dahil. Çinli markalar toplamı: Geely Group, BYD, SAIC Motor, Chery, Leapmotor, XPeng.</dd><dt>Dikkat</dt><dd><ul><li>ACEA verisi geçicidir, sonraki bültenlerde düzeltilebilir.</li><li>Leapmotor Avrupa'da Stellantis kontrolündeki ortak girişimle satılıyor.</li></ul></dd></dl>
+      </article>
+      <article class="ot-ref">
+        <h3>3. Türkiye üretimi</h3>
+        <p class="src">OSD, Otomotiv Sanayii Üretim Bülteni (Ekim 2026 ve Aralık 2025).</p>
+        <dl><dt>Kapsam</dt><dd>OSD üyesi üreticiler. Togg gibi üye olmayanlar dahil değil.</dd><dt>Hesap</dt><dd>Ocak-Ekim 2025 firma rakamları, 2025 yıllık bültenindeki aylık satırlardan Kasım ve Aralık çıkarılarak bulundu; toplam OSD'nin Ocak-Ekim 2025 toplamıyla (1.187.015) birebir tutar.</dd><dt>Kapasite</dt><dd>OSD'nin bildirdiği kapasiteye göre üretim oranı, tüm araç tipleri ve traktör.</dd><dt>Dikkat</dt><dd><ul><li>Ford Otosan ağır kamyonu Eskişehir'e, kamyonet ve minibüsü Kocaeli'ye; Mercedes-Benz Türk kamyonu Aksaray'a, otobüsü İstanbul Hoşdere'ye yazıldı.</li><li>Anadolu Isuzu'nun Kocaeli Çayırova fabrikası OSD sayfasında geçmiyor, genel bilgiyle yazıldı.</li><li>OICA'nın Türkiye satırı ile küçük farklar olabilir.</li></ul></dd></dl>
+      </article>
+      <article class="ot-ref">
+        <h3>4. Elektrikli araçlar</h3>
+        <p class="src">IEA Global EV Data Explorer; ODMD pazar bülteni (2 Aralık 2026); EV Volumes (JD Power ve Autovista24 aktarımı, 11 Şubat 2026).</p>
+        <dl><dt>Tanım</dt><dd>Elektrikli = tam elektrikli (BEV) + şarjlı hibrit (PHEV). Hafif ve tam hibrit dahil değil. Binek araç.</dd><dt>Türkiye</dt><dd>ODMD'nin "Elektrik" grubu tam elektrikli ve menzil uzatıcılı elektriklidir; şarjlı hibrit "Hibrit" grubunda. IEA ile karşılaştırmada ikisi toplandı.</dd><dt>Markalar</dt><dd>Dünya sıralaması marka bazında, grup değil (Volkswagen markası; Audi ve Skoda hariç). Dünya toplamı 20.914.871.</dd><dt>Dikkat</dt><dd><ul><li>IEA değerleri yuvarlanmıştır; ülke toplamı dünya toplamını tam vermez.</li><li>ODMD elektrikliyi markaya bölmüyor; yalnız tüm satışı elektrikli olan Togg ve Tesla gösterildi. Tesla rakamı ODMD tahminidir.</li><li>Şirket açıklamaları tanım farkı yüzünden farklıdır (BYD 4,6 milyon: alt markalar ve ticari araç dahil).</li></ul></dd></dl>
+      </article>
+      <article class="ot-ref">
+        <h3>5. Batarya üreticileri</h3>
+        <p class="src">SNE Research yıllık EV bataryası kurulum verisi; CnEVPost, InsideEVs, TechNode, thelec, KED ve etnews aktarımları.</p>
+        <dl><dt>Ölçü</dt><dd>Araçlara takılan batarya kapasitesi (GWh): tam elektrikli, şarjlı hibrit ve hibrit.</dd><dt>Kapsam dışı</dt><dd>Enerji depolama (ESS) ve tüketici elektroniği pilleri. Bu nedenle toplam lityum pil üretim payı değildir.</dd><dt>Yöntem</dt><dd>Her yıl için o yılın ilk tam yıl açıklaması kullanıldı. 2020 BYD payı 9,6 GWh / 142,8 GWh ile hesaplandı.</dd><dt>Dikkat</dt><dd><ul><li>SNE sonraki yıl revize eder: 2022 toplamı ilk açıklamada 517,9 GWh, revizyonda 509,2; 2024 ilk 894,4, revizyonda 901,4 GWh.</li><li>2018-2019 BYD ile 2021 SK On ve Samsung SDI payları iki kaynakla doğrulanamadı; "ayrıştırılmamış" içinde.</li><li>2016-2017 için güvenilir tam yıl verisi bulunamadı.</li></ul></dd></dl>
+      </article>
+      <article class="ot-ref">
+        <h3>6. Batarya kimyası</h3>
+        <p class="src">IEA Global EV Outlook 2023, 2025 ve 2026 grafik verileri (EV Volumes ve Çin otomotiv batarya birliği verisine dayalı).</p>
+        <dl><dt>Ölçü</dt><dd>Yeni satılan elektrikli araçların batarya kapasitesine göre kimya payı.</dd><dt>Tanım</dt><dd>LFP: lityum demir fosfat, LMFP dahil. Yüksek nikel: NMC622 ve üstü, NCA, NMCA (2022 öncesi NMC532 dahil). Düşük nikel: NMC333, 442, 532.</dd><dt>Bölgeler</dt><dd>Gelişmekte olan ülkeler (Çin hariç) IEA'nın EMDE grubudur.</dd><dt>Dikkat</dt><dd><ul><li>IEA 2025 yayınında Çin batarya birliği verisini ekledi: 2022 LFP payı eski yöntemle %27, yeni yöntemle %38. Grafikte kesik çizgiyle ayrıldı.</li><li>2025 dünya payı için IEA kesin rakam vermiyor, yalnız "%55'in üzerinde" diyor.</li></ul></dd></dl>
+      </article>
+      <article class="ot-ref">
+        <h3>7. En çok satan modeller</h3>
+        <p class="src">JATO Dynamics (2016-2018, 2023); JATO analisti Felipe Munoz derlemeleri (2021, 2022, 2024); Focus2Move (2019-2020); Statista ön verisi (2025).</p>
+        <dl><dt>Tanım</dt><dd>Model bazında resmi dünya verisi yoktur; kaynaklar model tanımını farklı yapar (Corolla'ya Corolla Cross ve Levin dahil mi gibi).</dd><dt>Dikkat</dt><dd><ul><li>2016, 2022, 2024 ve 2025'te birinci kaynağa göre değişiyor; bu yıllar yıldızla işaretli.</li><li>2025 adedi yazılmadı. 2024 ilk 10 listesinde 5-10. sıraların adedi kaynakta açıklanmamıştır; motor tipleri genel bilgidir.</li></ul></dd></dl>
+      </article>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var L = d3.formatLocale({decimal:",",thousands:".",grouping:[3],currency:["","₺"]});
+  var f0 = L.format(",.0f"), f1 = L.format(",.1f"), f2 = L.format(",.2f");
+  window.OT = {
+    L: L,
+    n: function(x){ return f0(x); },
+    m: function(x){ return f1(x/1e6) + " milyon"; },
+    m2: function(x){ return f2(x/1e6) + " milyon"; },
+    mk: function(x){ return x>=1e6 ? f1(x/1e6)+" mn" : f0(x/1e3)+" bin"; },
+    p0: function(x){ return "%" + f0(x); },
+    p1: function(x){ return "%" + f1(x); },
+    pct: function(x){ return (x>=0?"%":"-%") + f1(Math.abs(x)) + (x>=0?" artış":" düşüş"); },
+    pctc: function(x){ return (x>=0?"+":"-") + "%" + f1(Math.abs(x)); },
+    rank: function(x){ return f0(x) + "."; },
+    st: function(el, ids){
+      var bad = null, loading = false;
+      ids.forEach(function(id){ var s = dash.data(id).status; if (s==="loading") loading = true; else if (s!=="ok" && s!=="connect" && s!=="declined") bad = s; });
+      if (loading){ el.replaceChildren(); el.classList.add("dash-skeleton"); return false; }
+      el.classList.remove("dash-skeleton");
+      if (bad || ids.some(function(id){ return dash.data(id).status!=="ok"; })){
+        var d = document.createElement("div"); d.className="ot-err"; d.textContent="Bu grafiğin verisi yüklenemedi."; el.replaceChildren(d); return false;
+      }
+      return true;
+    },
+    tip: function(box){
+      var t = document.createElement("div"); t.className="ot-tip"; t.hidden=true; box.appendChild(t);
+      return {
+        show: function(ev, title, lines){
+          t.replaceChildren(); var b=document.createElement("b"); b.textContent=title; t.appendChild(b);
+          lines.forEach(function(l){ var s=document.createElement("span"); s.textContent=l; t.appendChild(s); t.appendChild(document.createElement("br")); });
+          t.hidden=false;
+          var r = box.getBoundingClientRect(), x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+          var w = t.offsetWidth, h = t.offsetHeight;
+          if (x + w > box.clientWidth) x = Math.max(0, ev.clientX - r.left - w - 12);
+          if (y + h > box.clientHeight) y = Math.max(0, ev.clientY - r.top - h - 12);
+          t.style.left = x+"px"; t.style.top = y+"px";
+        },
+        hide: function(){ t.hidden=true; }
+      };
+    },
+    svg: function(el, w, h, label){
+      var s = d3.select(el).append("svg").attr("viewBox","0 0 "+w+" "+h).attr("height",h).attr("role","img");
+      if (label) s.attr("aria-label", label);
+      return s;
+    },
+    regionColor: { "Asya-Okyanusya":0, "Avrupa":1, "Amerika":2, "Afrika":3 }
+  };
+})();
+</script>
+
+<script>
+/* Hesaplar: OICA üretim tablosundan */
+dash.calc("ulke25", {
+  inputs: ["uretim"],
+  title: "Ülkeler, 2025 sıralaması",
+  description: "OICA ülke satırları; dünya payı OICA dünya toplamına göre, değişim 2024'e göre.",
+  fn: (uretim) => {
+    const by = {}; let world = 0;
+    uretim.forEach(r => {
+      const y = +r.yil, a = +r.adet;
+      if (r.duzey === "world" && y === 2025) world = a;
+      if (r.duzey !== "country" || r.ulke === "Diğer Asya-Okyanusya") return;
+      (by[r.ulke] = by[r.ulke] || {ulke: r.ulke, bolge: r.bolge, kapsam: r.kapsam || "tüm araçlar"})["adet_" + y] = a;
+    });
+    const rows = Object.values(by).sort((a, b) => b.adet_2025 - a.adet_2025);
+    return rows.map((r, i) => ({
+      sira: i + 1, ulke: r.ulke, bolge: r.bolge, kapsam: r.kapsam,
+      adet_2019: r.adet_2019, adet_2021: r.adet_2021, adet_2022: r.adet_2022, adet_2023: r.adet_2023, adet_2024: r.adet_2024, adet_2025: r.adet_2025,
+      degisim_24_pct: r.adet_2024 ? (r.adet_2025 / r.adet_2024 - 1) * 100 : null,
+      pay_pct: r.adet_2025 / world * 100
+    }));
+  }
+});
+
+dash.calc("ozet", {
+  inputs: ["uretim"],
+  title: "Özet rakamlar",
+  description: "Dünya toplamı, Çin'in payı ve artıştaki katkısı, Türkiye'nin sırası.",
+  fn: (uretim) => {
+    const g = (n, y) => { const r = uretim.find(x => x.ulke === n && +x.yil === y); return r ? +r.adet : null; };
+    const w25 = g("Dünya", 2025), w24 = g("Dünya", 2024), c25 = g("Çin", 2025), c24 = g("Çin", 2024);
+    const ranks = uretim.filter(x => x.duzey === "country" && x.ulke !== "Diğer Asya-Okyanusya" && +x.yil === 2025).sort((a, b) => +b.adet - +a.adet);
+    const tr = g("Türkiye", 2025), tr24 = g("Türkiye", 2024);
+    return [{
+      dunya_2025: w25, dunya_2024: w24, dunya_degisim_pct: (w25 / w24 - 1) * 100,
+      cin_2025: c25, cin_pay_pct: c25 / w25 * 100, cin_pay_2019_pct: g("Çin", 2019) / g("Dünya", 2019) * 100,
+      cin_artis_payi_pct: (c25 - c24) / (w25 - w24) * 100,
+      tr_2025: tr, tr_degisim_pct: (tr / tr24 - 1) * 100, tr_sira: ranks.findIndex(x => x.ulke === "Türkiye") + 1
+    }];
+  }
+});
+
+dash.calc("cin_seri", {
+  inputs: ["uretim"],
+  title: "Çin ve dünyanın geri kalanı",
+  description: "Her yıl Çin üretimi ve dünya toplamından Çin çıkarıldığında kalan.",
+  fn: (uretim) => {
+    const yrs = [...new Set(uretim.map(r => +r.yil))].sort();
+    return yrs.map(y => {
+      const w = +uretim.find(r => r.duzey === "world" && +r.yil === y).adet;
+      const c = +uretim.find(r => r.ulke === "Çin" && +r.yil === y).adet;
+      return {yil: y, cin: c, dunya_diger: w - c};
+    });
+  }
+});
+
+dash.calc("bolge_seri", {
+  inputs: ["uretim"],
+  title: "Bölge payları",
+  description: "OICA bölge toplamlarının dünya toplamına oranı.",
+  fn: (uretim) => {
+    const out = [];
+    uretim.filter(r => r.duzey === "region").forEach(r => {
+      const w = +uretim.find(x => x.duzey === "world" && x.yil === r.yil).adet;
+      out.push({yil: +r.yil, bolge: r.ulke, adet: +r.adet, pay_pct: +r.adet / w * 100});
+    });
+    return out;
+  }
+});
+
+dash.calc("sira_seri", {
+  inputs: ["uretim"],
+  title: "Yıllara göre sıralama",
+  description: "Her yıl ülkelerin üretime göre sırası; 2025'in ilk 12 ülkesi ve Türkiye.",
+  fn: (uretim) => {
+    const c = uretim.filter(r => r.duzey === "country" && r.ulke !== "Diğer Asya-Okyanusya");
+    const yrs = [...new Set(c.map(r => +r.yil))].sort();
+    const rank = {};
+    yrs.forEach(y => c.filter(r => +r.yil === y).sort((a, b) => +b.adet - +a.adet).forEach((r, i) => { rank[r.ulke + "|" + y] = i + 1; }));
+    const keep = c.filter(r => +r.yil === 2025).sort((a, b) => +b.adet - +a.adet).slice(0, 12).map(r => r.ulke);
+    if (!keep.includes("Türkiye")) keep.push("Türkiye");
+    const out = [];
+    keep.forEach(u => yrs.forEach(y => {
+      const r = c.find(x => x.ulke === u && +x.yil === y);
+      out.push({ulke: u, yil: y, sira: rank[u + "|" + y], adet: r ? +r.adet : null});
+    }));
+    return out;
+  }
+});
+
+/* Hesaplar: ACEA */
+dash.calc("gruplar", {
+  inputs: ["uretici", "guc"],
+  title: "Üretici grupları, Avrupa",
+  description: "ACEA grup satırları; pay, güç kaynağı tablosundaki pazar toplamına göre.",
+  fn: (uretici, guc) => {
+    const tot26 = d3.sum(guc, r => +r.ocak_ekim_2026);
+    return uretici.filter(r => +r.grup_satiri === 1).map(r => ({
+      uretici: r.uretici, mensei: r.mensei,
+      ocak_ekim_2026: +r.ocak_ekim_2026, ocak_ekim_2025: +r.ocak_ekim_2025,
+      degisim_pct: (+r.ocak_ekim_2026 / +r.ocak_ekim_2025 - 1) * 100,
+      pay_pct: +r.ocak_ekim_2026 / tot26 * 100
+    })).sort((a, b) => b.ocak_ekim_2026 - a.ocak_ekim_2026);
+  }
+});
+
+dash.calc("guc_pay", {
+  inputs: ["guc"],
+  title: "Güç kaynağı payları",
+  description: "Her güç kaynağının Ocak-Ekim pazar toplamındaki payı.",
+  fn: (guc) => {
+    const t26 = d3.sum(guc, r => +r.ocak_ekim_2026), t25 = d3.sum(guc, r => +r.ocak_ekim_2025);
+    return guc.map(r => ({guc_kaynagi: r.guc_kaynagi, adet_2026: +r.ocak_ekim_2026, pay_2026: +r.ocak_ekim_2026 / t26 * 100, pay_2025: +r.ocak_ekim_2025 / t25 * 100}));
+  }
+});
+
+dash.calc("avrupa", {
+  inputs: ["uretici", "guc"],
+  title: "Avrupa özeti",
+  description: "Batarya elektriklilerin payı ve Çinli grupların toplam payı, Ocak-Ekim.",
+  fn: (uretici, guc) => {
+    const t26 = d3.sum(guc, r => +r.ocak_ekim_2026), t25 = d3.sum(guc, r => +r.ocak_ekim_2025);
+    const bev = guc.find(r => r.guc_kaynagi.startsWith("Batarya"));
+    const cn = uretici.filter(r => +r.grup_satiri === 1 && r.mensei === "Çin");
+    return [{
+      bev_pay_2026: +bev.ocak_ekim_2026 / t26 * 100, bev_pay_2025: +bev.ocak_ekim_2025 / t25 * 100,
+      cin_marka_pay_2026: d3.sum(cn, r => +r.ocak_ekim_2026) / t26 * 100,
+      cin_marka_pay_2025: d3.sum(cn, r => +r.ocak_ekim_2025) / t25 * 100
+    }];
+  }
+});
+/* Hesaplar: OSD */
+window.OSD_GRUP = {"Otomobil": 0, "Otomobil ve ticari": 2, "Ticari": 1, "Traktör": 3};
+dash.calc("osd_firma", {
+  inputs: ["osd_fabrika"],
+  title: "OSD üreticileri",
+  description: "Fabrika satırları firma bazında toplanır; değişim Ocak-Ekim 2025'e göre, pay Ocak-Ekim 2026 toplamına göre.",
+  fn: (fb) => {
+    const tot = d3.sum(fb, r => +r.ocak_ekim_2026), by = {};
+    fb.forEach(r => { const f = by[r.firma] = by[r.firma] || {firma: r.firma, grup: r.urun_grubu, iller: [], oe26: 0, oe25: 0, ekim26: 0, ekim25: 0};
+      f.oe26 += +r.ocak_ekim_2026; f.oe25 += +r.ocak_ekim_2025; f.ekim26 += +r.ekim_2026; f.ekim25 += +r.ekim_2025; f.iller.push(r.tesis + " (" + r.il + ")"); });
+    return Object.values(by).map(f => ({firma: f.firma, grup: f.grup, tesisler: f.iller.join(", "), ocak_ekim_2026: f.oe26, ocak_ekim_2025: f.oe25, ekim_2026: f.ekim26, ekim_2025: f.ekim25,
+      degisim_pct: (f.oe26 / f.oe25 - 1) * 100, pay_pct: f.oe26 / tot * 100})).sort((a, b) => b.ocak_ekim_2026 - a.ocak_ekim_2026);
+  }
+});
+dash.calc("osd_il", {
+  inputs: ["osd_fabrika"],
+  title: "İllere göre üretim",
+  description: "Fabrika satırları il bazında toplanır.",
+  fn: (fb) => {
+    const tot = d3.sum(fb, r => +r.ocak_ekim_2026), by = {};
+    fb.forEach(r => { const g = by[r.il] = by[r.il] || {il: r.il, oe26: 0, oe25: 0, firmalar: []}; g.oe26 += +r.ocak_ekim_2026; g.oe25 += +r.ocak_ekim_2025; if (!g.firmalar.includes(r.firma)) g.firmalar.push(r.firma); });
+    return Object.values(by).map(g => ({il: g.il, ocak_ekim_2026: g.oe26, ocak_ekim_2025: g.oe25, degisim_pct: (g.oe26 / g.oe25 - 1) * 100, pay_pct: g.oe26 / tot * 100, firmalar: g.firmalar.join(", ")})).sort((a, b) => b.ocak_ekim_2026 - a.ocak_ekim_2026);
+  }
+});
+dash.calc("osd_tip_d", {
+  inputs: ["osd_tip"],
+  title: "Araç tipine göre değişim",
+  description: "OSD araç tipi toplamları, Ocak-Ekim 2026 ile 2025.",
+  fn: (t) => t.map(r => ({arac_tipi: r.arac_tipi, ocak_ekim_2026: +r.ocak_ekim_2026, ocak_ekim_2025: +r.ocak_ekim_2025, degisim_pct: (+r.ocak_ekim_2026 / +r.ocak_ekim_2025 - 1) * 100})).sort((a, b) => b.degisim_pct - a.degisim_pct)
+});
+dash.calc("osd_ozet", {
+  inputs: ["osd_tip", "osd_kapasite", "osd_fabrika"],
+  title: "Türkiye özeti",
+  description: "OSD Ocak-Ekim toplamları, kapasite kullanımı ve elektrikli otomobil.",
+  fn: (t, k, fb) => {
+    const s26 = d3.sum(t, r => +r.ocak_ekim_2026), s25 = d3.sum(t, r => +r.ocak_ekim_2025);
+    const oto = t.find(r => r.arac_tipi === "Otomobil"), tic = t.filter(r => r.arac_tipi !== "Otomobil" && r.arac_tipi !== "Traktör");
+    const tc26 = d3.sum(tic, r => +r.ocak_ekim_2026), tc25 = d3.sum(tic, r => +r.ocak_ekim_2025);
+    const elek = d3.sum(fb, r => +r.elektrikli_ocak_ekim_2026);
+    return [{oe_2026: s26, oe_2025: s25, degisim_pct: (s26 / s25 - 1) * 100,
+      oto_2026: +oto.ocak_ekim_2026, oto_degisim_pct: (+oto.ocak_ekim_2026 / +oto.ocak_ekim_2025 - 1) * 100,
+      ticari_2026: tc26, ticari_degisim_pct: (tc26 / tc25 - 1) * 100,
+      kap_2026: d3.sum(k, r => +r.uretim_ocak_ekim_2026) / d3.sum(k, r => +r.kapasite_ocak_ekim_2026) * 100,
+      kap_2025: d3.sum(k, r => +r.uretim_yil_2025) / d3.sum(k, r => +r.kapasite_yil_2025) * 100,
+      elek_2026: elek, elek_pay: elek / +oto.ocak_ekim_2026 * 100}];
+  }
+});
+/* Hesaplar: elektrikli */
+const EV_GRUP_SIRA = ["Benzin", "Hibrit", "Elektrik", "Dizel", "Otogaz"];
+dash.calc("ev_ulke25", {
+  inputs: ["ev_ulke"],
+  title: "Ülkelerin elektrikli payı, 2025",
+  description: "IEA ülke satırları, 2025; yılda 20 binden fazla elektrikli satılan ülkeler arasında satış payı en yüksek 20 ülke.",
+  fn: (u) => u.filter(r => r.duzey === "ulke" && +r.yil === 2025 && +r.satis_ev >= 20000)
+    .map(r => ({ulke: r.bolge, satis_ev: +r.satis_ev, bev: +r.satis_bev, phev: +r.satis_phev, pay_pct: +r.satis_payi_pct, stok: +r.stok_ev}))
+    .sort((a, b) => b.pay_pct - a.pay_pct).slice(0, 20)
+});
+dash.calc("ev_bolge_yil", {
+  inputs: ["ev_ulke"],
+  title: "Bölgelere göre elektrikli satış",
+  description: "IEA; Diğer = Dünya eksi Çin, Avrupa ve ABD.",
+  fn: (u) => {
+    const g = (b, y) => { const r = u.find(z => z.bolge === b && +z.yil === y); return r ? +r.satis_ev : 0; };
+    return d3.range(2015, 2026).map(y => { const cin = g("Çin", y), avr = g("Avrupa", y), abd = g("ABD", y), dun = g("Dünya", y);
+      return {yil: y, cin: cin, avrupa: avr, abd: abd, diger: Math.max(0, dun - cin - avr - abd), dunya: dun}; });
+  }
+});
+dash.calc("ev_buyuk", {
+  inputs: ["ev_ulke"],
+  title: "Büyük elektrikli pazarları",
+  description: "2025 elektrikli satışında ilk 10 ülke ve Türkiye; tam elektrikli ve şarjlı hibrit ayrımı.",
+  fn: (u) => {
+    const r25 = u.filter(r => r.duzey === "ulke" && +r.yil === 2025).sort((a, b) => +b.satis_ev - +a.satis_ev);
+    const sec = r25.slice(0, 10); if (!sec.some(r => r.bolge === "Türkiye")) { const t = r25.find(r => r.bolge === "Türkiye"); if (t) sec.push(t); }
+    return sec.map(r => ({ulke: r.bolge, bev: +r.satis_bev, phev: +r.satis_phev, toplam: +r.satis_bev + +r.satis_phev, bev_pay: +r.satis_bev / (+r.satis_bev + +r.satis_phev) * 100, sira: r25.indexOf(r) + 1}));
+  }
+});
+dash.calc("ev_sarj", {
+  inputs: ["ev_ulke"],
+  title: "Halka açık şarj noktası",
+  description: "IEA 2025; yavaş, hızlı ve ultra hızlı şarj noktası; ilk 10 ülke ve Türkiye.",
+  fn: (u) => {
+    const r25 = u.filter(r => r.duzey === "ulke" && +r.yil === 2025).map(r => ({ulke: r.bolge, yavas: +r.sarj_yavas || 0, hizli: +r.sarj_hizli || 0, ultra: +r.sarj_ultra || 0}))
+      .map(r => Object.assign(r, {toplam: r.yavas + r.hizli + r.ultra})).sort((a, b) => b.toplam - a.toplam);
+    const sec = r25.slice(0, 10); if (!sec.some(r => r.ulke === "Türkiye")) { const t = r25.find(r => r.ulke === "Türkiye"); if (t) sec.push(t); }
+    return sec.map(r => Object.assign(r, {sira: r25.indexOf(r) + 1}));
+  }
+});
+dash.calc("ev_tr_yil", {
+  inputs: ["ev_ulke", "ev_tr_motor"],
+  title: "Türkiye elektrikli payı",
+  description: "IEA 2015-2025; 2026 Ocak-Kasım ODMD (tam elektrikli + menzil uzatıcılı + şarjlı hibrit) / otomobil pazarı.",
+  fn: (u, m) => {
+    const rows = u.filter(r => r.bolge === "Türkiye" && +r.yil >= 2015).map(r => ({etiket: String(r.yil), pay_pct: +r.satis_payi_pct, adet: +r.satis_ev, kaynak: "IEA"})).sort((a, b) => a.etiket.localeCompare(b.etiket));
+    const oto = m.filter(r => r.arac === "Otomobil"), top = d3.sum(oto, r => +r.ocak_kasim_2026);
+    const ev = d3.sum(oto.filter(r => r.grup === "Elektrik" || r.motor_tipi === "Plug-in hibrit"), r => +r.ocak_kasim_2026);
+    rows.push({etiket: "2026*", pay_pct: ev / top * 100, adet: ev, kaynak: "ODMD, Ocak-Kasım"});
+    return rows;
+  }
+});
+dash.calc("ev_motor", {
+  inputs: ["ev_tr_motor"],
+  title: "Motor tipine göre otomobil satışı",
+  description: "ODMD otomobil satışı, motor grubu toplamları; Ocak-Kasım 2026 ve 2025.",
+  fn: (m) => {
+    const oto = m.filter(r => r.arac === "Otomobil"), t26 = d3.sum(oto, r => +r.ocak_kasim_2026), t25 = d3.sum(oto, r => +r.ocak_kasim_2025);
+    return EV_GRUP_SIRA.map(g => { const rs = oto.filter(r => r.grup === g), a = d3.sum(rs, r => +r.ocak_kasim_2026), b = d3.sum(rs, r => +r.ocak_kasim_2025);
+      return {grup: g, ocak_kasim_2026: a, ocak_kasim_2025: b, pay_2026: a / t26 * 100, pay_2025: b / t25 * 100, degisim_pct: (a / b - 1) * 100,
+        alt: rs.length > 1 ? rs.map(r => r.motor_tipi + ": " + OT.n(+r.ocak_kasim_2026) + " (2025: " + OT.n(+r.ocak_kasim_2025) + ")") : []}; });
+  }
+});
+dash.calc("ev_marka", {
+  inputs: ["ev_tr_marka", "ev_tr_motor"],
+  title: "Tamamen elektrikli markalar",
+  description: "ODMD marka satışı; pay tam elektrikli otomobil satışına göre.",
+  fn: (k, m) => {
+    const saf = m.find(r => r.arac === "Otomobil" && r.motor_tipi === "Saf elektrik"), tot = +saf.ocak_kasim_2026;
+    const rows = k.map(r => ({marka: r.marka, adet: +r.ocak_kasim_2026, kasim: +r.kasim_2026, uretim: r.uretim, not: r.not, pay_pct: +r.ocak_kasim_2026 / tot * 100}));
+    const kalan = tot - d3.sum(rows, r => r.adet);
+    rows.push({marka: "Diğer markalar", adet: kalan, kasim: null, uretim: "", not: "Karışık motorlu markaların elektrikli satışı (ODMD markaya bölmüyor)", pay_pct: kalan / tot * 100});
+    return rows;
+  }
+});
+dash.calc("ev_marka_d", {
+  inputs: ["ev_marka_dunya"],
+  title: "Dünya elektrikli marka sıralaması",
+  description: "EV Volumes 2025 marka satışı; pay, EV Volumes dünya toplamı 20.914.871'e göre.",
+  fn: (k) => k.map(r => ({marka: r.marka, mense: r.mense, satis: +r.satis_2025, degisim_pct: +r.degisim_pct, bev_pay: r.bev_pay_pct === "" || r.bev_pay_pct == null ? null : +r.bev_pay_pct, not: r.not || "", pay_pct: +r.satis_2025 / 20914871 * 100})).sort((a, b) => b.satis - a.satis)
+});
+dash.calc("model_lider", {
+  inputs: ["dunya_lider"],
+  title: "Yılın 1 numarası",
+  description: "Her yıl dünyada en çok satan model; adet boşsa kaynakta kesin rakam yok.",
+  fn: (l) => l.map(r => ({yil: +r.yil, model: r.model, adet: r.adet === "" || r.adet == null ? null : +r.adet, kaynak: r.kaynak, ikinci: r.ikinci,
+    ikinci_adet: r.ikinci_adet === "" || r.ikinci_adet == null ? null : +r.ikinci_adet, tartismali: r.tartismali === "evet", not: r.not || ""})).sort((a, b) => a.yil - b.yil)
+});
+dash.calc("model_2024_d", {
+  inputs: ["model_2024"],
+  title: "2024 ilk 10 model",
+  description: "JATO 2024 sıralaması; adet yalnız açıklanan modeller için.",
+  fn: (m) => m.map(r => ({sira: +r.sira, model: r.model, motor: r.motor_tipi, adet: r.adet === "" || r.adet == null ? null : +r.adet})).sort((a, b) => a.sira - b.sira)
+});
+dash.calc("kimya_yil", {
+  inputs: ["batarya_kimya"],
+  title: "Batarya kimyası, dünya",
+  description: "IEA dünya EV bataryası kimya payı; 2025 yalnız LFP alt sınırı.",
+  fn: (k) => k.filter(r => r.bolge === "Dünya").map(r => {
+    const n = v => v === "" || v == null ? null : +v;
+    const o = {yil: +r.yil, lfp: +r.lfp, dusuk: n(r.nikel_dusuk), yuksek: n(r.nikel_yuksek), diger: n(r.diger), kaynak: r.kaynak, not: r.not || ""};
+    o.eksik = o.yuksek == null;
+    o.bilinmeyen = o.eksik ? 100 - o.lfp : (o.diger || 0);
+    return o;
+  }).sort((a, b) => a.yil - b.yil)
+});
+dash.calc("kimya_bolge", {
+  inputs: ["batarya_kimya"],
+  title: "Batarya kimyası, bölgeler 2025",
+  description: "IEA 2025 bölge kimya payları.",
+  fn: (k) => k.filter(r => r.bolge !== "Dünya" && +r.yil === 2025).map(r => ({bolge: r.bolge, lfp: +r.lfp, dusuk: +r.nikel_dusuk, yuksek: +r.nikel_yuksek})).sort((a, b) => b.lfp - a.lfp)
+});
+dash.calc("batarya_yil", {
+  inputs: ["batarya_pay"],
+  title: "Batarya payı, yıllara göre",
+  description: "SNE Research yıllık EV bataryası kurulumu; üreticiler CATL, BYD, diğer Çinli, Kore, Japonya ve ayrıştırılmamış olarak toplandı.",
+  fn: (b) => {
+    const G = ["CATL", "BYD", "Diğer Çinli", "Kore", "Japonya", "Diğer"];
+    return d3.groups(b, r => +r.yil).map(([yil, rs]) => {
+      const o = {yil, byd_var: rs.some(r => r.grup === "BYD"), detay: rs.map(r => ({ad: r.uretici, pay: +r.pay_pct, gwh: r.gwh === "" || r.gwh == null ? null : +r.gwh})).sort((a, c) => c.pay - a.pay)};
+      G.forEach(g => { o[g] = d3.sum(rs.filter(r => r.grup === g), r => +r.pay_pct); });
+      o.catl_byd = o.CATL + o.BYD;
+      return o;
+    }).sort((a, c) => a.yil - c.yil);
+  }
+});
+dash.calc("batarya_25", {
+  inputs: ["batarya_pay"],
+  title: "2025 batarya üreticileri",
+  description: "SNE Research 2025 ilk 10 ve diğerleri.",
+  fn: (b) => b.filter(r => +r.yil === 2025).map(r => ({ad: r.uretici, ulke: r.ulke, gwh: +r.gwh, pay: +r.pay_pct, diger: r.grup === "Diğer"})).sort((a, c) => (a.diger - c.diger) || (c.pay - a.pay))
+});
+dash.calc("batarya_ozet", {
+  inputs: ["batarya_pay"],
+  title: "Batarya özeti 2025",
+  description: "2025 CATL+BYD payı, ülke toplamları ve toplam GWh (satırların toplamı).",
+  fn: (b) => {
+    const r = b.filter(x => +x.yil === 2025), s = f => d3.sum(r.filter(f), x => +x.pay_pct);
+    return [{catl_byd: s(x => x.grup === "CATL" || x.grup === "BYD"), cin: s(x => x.ulke === "Çin"), kore: s(x => x.ulke === "Kore"), japonya: s(x => x.ulke === "Japonya"), toplam: Math.round(d3.sum(r, x => +x.gwh))}];
+  }
+});
+dash.calc("ev_ozet", {
+  inputs: ["ev_ulke", "ev_tr_motor"],
+  title: "Elektrikli özeti",
+  description: "IEA 2025 dünya, Çin ve Türkiye; ODMD Ocak-Kasım 2026 Türkiye.",
+  fn: (u, m) => {
+    const f = (b, y) => u.find(r => r.bolge === b && +r.yil === y);
+    const w = f("Dünya", 2025), w24 = f("Dünya", 2024), c = f("Çin", 2025), t = f("Türkiye", 2025);
+    const sira = u.filter(r => r.duzey === "ulke" && +r.yil === 2025).sort((a, b) => +b.satis_ev - +a.satis_ev).findIndex(r => r.bolge === "Türkiye") + 1;
+    const oto = m.filter(r => r.arac === "Otomobil"), el = oto.filter(r => r.grup === "Elektrik");
+    const e26 = d3.sum(el, r => +r.ocak_kasim_2026), e25 = d3.sum(el, r => +r.ocak_kasim_2025);
+    return [{dunya_ev: +w.satis_ev, dunya_bev: +w.satis_bev, dunya_phev: +w.satis_phev, dunya_pay: +w.satis_payi_pct, dunya_pay_24: +w24.satis_payi_pct,
+      cin_pay: +c.satis_payi_pct, cin_dunya_pay: +c.satis_ev / +w.satis_ev * 100,
+      tr_pay: +t.satis_payi_pct, tr_ev: +t.satis_ev, tr_sira: sira,
+      tr26_elek: e26, tr26_pay: e26 / d3.sum(oto, r => +r.ocak_kasim_2026) * 100, tr26_degisim: (e26 / e25 - 1) * 100}];
+  }
+});
+</script>
+
+<script>
+/* Tek değerler ve lejant renkleri */
+dash.draw("v", (el) => {
+  const k = (el.getAttribute("data-k") || "").split(".");
+  const d = dash.data(k[0]);
+  if (d.status !== "ok" || !d.data || !d.data[0]) { el.textContent = d.status === "loading" ? "" : "?"; el.classList.toggle("dash-skeleton", d.status === "loading"); return; }
+  el.classList.remove("dash-skeleton");
+  const x = d.data[0][k[1]];
+  el.textContent = x == null ? "?" : OT[k[2]](x);
+  if (k[2] === "pctc") el.className = x >= 0 ? "ot-up" : "ot-down";
+});
+dash.draw("sw", (el) => {
+  const i = +el.getAttribute("data-i");
+  el.style.background = i === 4 ? "var(--cds-chart-muted)" : dash.colors[i];
+});
+</script>
+
+<script>
+/* İlk 15 ülke */
+dash.draw("ilk15", (el) => {
+  if (!OT.st(el, ["ulke25"])) return;
+  const rows = dash.data("ulke25").data.slice(0, 15);
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), bh = 24, H = rows.length * bh + 24;
+  const svg = OT.svg(el, W, H, "En çok üreten 15 ülke, 2025");
+  const tmp = svg.append("text").attr("class", "lab");
+  const lw = d3.max(rows, r => { tmp.text(r.ulke); return tmp.node().getComputedTextLength(); }) + 10;
+  tmp.remove();
+  const valw = 118, x = d3.scaleLinear().domain([0, d3.max(rows, r => r.adet_2025)]).range([lw, W - valw]);
+  const y = d3.scaleBand().domain(rows.map(r => r.ulke)).range([4, H - 20]).padding(0.22);
+  const tip = OT.tip(el);
+  const g = svg.selectAll("g.r").data(rows).join("g").attr("class", "r");
+  g.append("text").attr("class", "lab").attr("x", lw - 8).attr("y", r => y(r.ulke) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end").text(r => r.ulke);
+  g.append("rect").attr("x", lw).attr("y", r => y(r.ulke)).attr("height", y.bandwidth()).attr("rx", 2)
+    .attr("width", r => Math.max(1, x(r.adet_2025) - lw))
+    .style("fill", r => r.ulke === "Türkiye" ? dash.colors[1] : dash.colors[0])
+    .on("pointermove", (ev, r) => tip.show(ev, r.sira + ". " + r.ulke, [OT.n(r.adet_2025) + " araç (2025)", "2024: " + OT.n(r.adet_2024), "Değişim: " + OT.pctc(r.degisim_24_pct), "Dünya payı: " + OT.p1(r.pay_pct), "Kapsam: " + r.kapsam]))
+    .on("pointerleave", tip.hide);
+  g.append("text").attr("class", "val").attr("x", r => x(r.adet_2025) + 6).attr("y", r => y(r.ulke) + y.bandwidth() / 2).attr("dy", "0.35em")
+    .text(r => OT.mk(r.adet_2025) + "  " + OT.pctc(r.degisim_24_pct));
+  svg.append("g").attr("transform", "translate(0," + (H - 20) + ")").call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - lw - valw) / 90))).tickFormat(v => v === 0 ? "0" : OT.L.format(",.0f")(v / 1e6) + " mn").tickSizeOuter(0));
+});
+</script>
+
+<script>
+/* Sıralama yarışı */
+dash.draw("sira", (el) => {
+  if (!OT.st(el, ["sira_seri"])) return;
+  const rows = dash.data("sira_seri").data;
+  el.replaceChildren();
+  const yrs = [...new Set(rows.map(r => r.yil))].sort();
+  const names = [...new Set(rows.map(r => r.ulke))];
+  const maxR = d3.max(rows, r => r.sira);
+  const W = Math.max(280, el.clientWidth), H = 420;
+  const svg = OT.svg(el, W, H, "Sıralama yarışı");
+  const tmp = svg.append("text").attr("class", "lab");
+  const lab = (u) => { const r = rows.find(z => z.ulke === u && z.yil === yrs[yrs.length - 1]); return r.sira + ". " + u; };
+  const rw = d3.max(names, u => { tmp.text(lab(u)); return tmp.node().getComputedTextLength(); }) + 12;
+  tmp.text("14"); const lw2 = tmp.node().getComputedTextLength() + 10; tmp.remove();
+  const x = d3.scalePoint().domain(yrs).range([lw2, W - rw]);
+  const y = d3.scaleLinear().domain([1, maxR]).range([10, H - 26]);
+  svg.append("g").attr("transform", "translate(0," + (H - 22) + ")").call(d3.axisBottom(x).tickFormat(d => d).tickSizeOuter(0)).select(".domain").remove();
+  svg.append("g").attr("transform", "translate(" + (lw2 - 6) + ",0)").call(d3.axisLeft(y).ticks(maxR).tickFormat(d3.format("d")).tickSize(0)).select(".domain").remove();
+  const col = (u) => u === "Türkiye" ? dash.colors[1] : u === "Çin" ? dash.colors[0] : "var(--cds-chart-muted)";
+  const tip = OT.tip(el);
+  const line = d3.line().defined(d => d.sira != null).x(d => x(d.yil)).y(d => y(d.sira));
+  const grp = svg.selectAll("g.s").data(names).join("g").attr("class", "s");
+  grp.append("path").attr("fill", "none").attr("stroke-width", u => u === "Türkiye" || u === "Çin" ? 3 : 2).style("stroke", col)
+    .attr("d", u => line(rows.filter(r => r.ulke === u)));
+  grp.selectAll("circle").data(u => rows.filter(r => r.ulke === u)).join("circle")
+    .attr("cx", d => x(d.yil)).attr("cy", d => y(d.sira)).attr("r", 4).style("fill", d => col(d.ulke))
+    .on("pointermove", (ev, d) => tip.show(ev, d.ulke + ", " + d.yil, [d.sira + ". sıra", OT.n(d.adet) + " araç"]))
+    .on("pointerleave", tip.hide);
+  grp.append("text").attr("class", "lab").attr("x", W - rw + 8).attr("y", u => y(rows.find(z => z.ulke === u && z.yil === yrs[yrs.length - 1]).sira)).attr("dy", "0.35em")
+    .style("fill", u => u === "Türkiye" || u === "Çin" ? "var(--color-fg)" : null).text(lab);
+  grp.on("pointerenter", function () { grp.style("opacity", 0.25); d3.select(this).style("opacity", 1); })
+     .on("pointerleave", () => grp.style("opacity", 1));
+});
+</script>
+
+<script>
+/* Çin ve dünyanın geri kalanı */
+dash.draw("cin", (el) => {
+  if (!OT.st(el, ["cin_seri"])) return;
+  const rows = dash.data("cin_seri").data;
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), H = 300, m = {l: 40, r: 70, t: 12, b: 26};
+  const svg = OT.svg(el, W, H, "Çin ve dünyanın geri kalanı");
+  const x = d3.scalePoint().domain(rows.map(r => r.yil)).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, r => Math.max(r.cin, r.dunya_diger)) * 1.08]).nice().range([H - m.b, m.t]);
+  svg.append("g").attr("class", "grid").attr("transform", "translate(" + m.l + ",0)").call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(v => OT.L.format(",.0f")(v / 1e6))).select(".domain").remove();
+  svg.append("g").attr("transform", "translate(0," + (H - m.b) + ")").call(d3.axisBottom(x).tickFormat(d => d).tickSizeOuter(0));
+  const tip = OT.tip(el);
+  [["cin", 0, "Çin"], ["dunya_diger", 1, "Geri kalan"]].forEach(([k, i, nm]) => {
+    svg.append("path").attr("fill", "none").attr("stroke-width", 2.5).style("stroke", dash.colors[i]).attr("d", d3.line().x(r => x(r.yil)).y(r => y(r[k]))(rows));
+    svg.selectAll("circle.c" + i).data(rows).join("circle").attr("class", "c" + i).attr("cx", r => x(r.yil)).attr("cy", r => y(r[k])).attr("r", 4).style("fill", dash.colors[i])
+      .on("pointermove", (ev, r) => tip.show(ev, r.yil + "", ["Çin: " + OT.m2(r.cin), "Geri kalan: " + OT.m2(r.dunya_diger), "Çin payı: " + OT.p1(r.cin / (r.cin + r.dunya_diger) * 100)]))
+      .on("pointerleave", tip.hide);
+    const last = rows[rows.length - 1];
+    svg.append("text").attr("class", "val").attr("x", x(last.yil) + 8).attr("y", y(last[k])).attr("dy", "0.35em").text(OT.L.format(",.1f")(last[k] / 1e6) + " mn");
+  });
+});
+</script>
+
+<script>
+/* Bölge payları */
+dash.draw("bolge", (el) => {
+  if (!OT.st(el, ["bolge_seri"])) return;
+  const rows = dash.data("bolge_seri").data;
+  el.replaceChildren();
+  const order = ["Asya-Okyanusya", "Avrupa", "Amerika", "Afrika"];
+  const yrs = [...new Set(rows.map(r => r.yil))].sort();
+  const W = Math.max(280, el.clientWidth), H = 300, m = {l: 40, r: 8, t: 8, b: 26};
+  const svg = OT.svg(el, W, H, "Bölge payları");
+  const x = d3.scaleBand().domain(yrs).range([m.l, W - m.r]).padding(0.25);
+  const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+  svg.append("g").attr("transform", "translate(" + m.l + ",0)").call(d3.axisLeft(y).ticks(5).tickFormat(v => "%" + v)).select(".domain").remove();
+  svg.append("g").attr("transform", "translate(0," + (H - m.b) + ")").call(d3.axisBottom(x).tickSizeOuter(0));
+  const tip = OT.tip(el);
+  yrs.forEach(yr => {
+    let acc = 0;
+    order.forEach((b, i) => {
+      const r = rows.find(z => z.yil === yr && z.bolge === b);
+      const y0 = acc; acc += r.pay_pct;
+      svg.append("rect").attr("x", x(yr)).attr("width", x.bandwidth()).attr("y", y(acc)).attr("height", Math.max(0, y(y0) - y(acc)))
+        .style("fill", dash.colors[i]).style("stroke", "var(--color-panel)")
+        .on("pointermove", ev => tip.show(ev, b + ", " + yr, [OT.p1(r.pay_pct) + " pay", OT.m2(r.adet) + " araç"]))
+        .on("pointerleave", tip.hide);
+      if (r.pay_pct > 8 && x.bandwidth() > 34) svg.append("text").attr("class", "val").style("fill", "var(--color-bg)").attr("text-anchor", "middle")
+        .attr("x", x(yr) + x.bandwidth() / 2).attr("y", (y(acc) + y(y0)) / 2).attr("dy", "0.35em").text(OT.L.format(",.0f")(r.pay_pct));
+    });
+  });
+});
+</script>
+
+<script>
+/* Avrupa'da üretici grupları */
+dash.draw("gruplar", (el) => {
+  if (!OT.st(el, ["gruplar"])) return;
+  const rows = dash.data("gruplar").data;
+  el.replaceChildren();
+  const ci = (o) => o === "AB" ? 0 : o === "Çin" ? 1 : (o === "Japonya" || o === "Kore") ? 2 : 3;
+  const W = Math.max(280, el.clientWidth), bh = 22, H = rows.length * bh + 24;
+  const svg = OT.svg(el, W, H, "Avrupa'da üretici grupları");
+  const tmp = svg.append("text").attr("class", "lab");
+  const lw = d3.max(rows, r => { tmp.text(r.uretici); return tmp.node().getComputedTextLength(); }) + 10;
+  tmp.remove();
+  const valw = 118, x = d3.scaleLinear().domain([0, d3.max(rows, r => r.ocak_ekim_2026)]).range([lw, W - valw]);
+  const y = d3.scaleBand().domain(rows.map(r => r.uretici)).range([4, H - 20]).padding(0.2);
+  const tip = OT.tip(el);
+  const g = svg.selectAll("g.r").data(rows).join("g");
+  g.append("text").attr("class", "lab").attr("x", lw - 8).attr("y", r => y(r.uretici) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end").text(r => r.uretici);
+  g.append("rect").attr("x", lw).attr("y", r => y(r.uretici)).attr("height", y.bandwidth()).attr("rx", 2).attr("width", r => Math.max(1, x(r.ocak_ekim_2026) - lw)).style("fill", r => dash.colors[ci(r.mensei)])
+    .on("pointermove", (ev, r) => tip.show(ev, r.uretici, [OT.n(r.ocak_ekim_2026) + " adet (Ocak-Ekim 2026)", "Geçen yıl: " + OT.n(r.ocak_ekim_2025), "Değişim: " + OT.pctc(r.degisim_pct), "Pazar payı: " + OT.p1(r.pay_pct)]))
+    .on("pointerleave", tip.hide);
+  g.append("text").attr("class", "val").attr("x", r => x(r.ocak_ekim_2026) + 6).attr("y", r => y(r.uretici) + y.bandwidth() / 2).attr("dy", "0.35em").text(r => OT.mk(r.ocak_ekim_2026) + "  " + OT.pctc(r.degisim_pct));
+  svg.append("g").attr("transform", "translate(0," + (H - 20) + ")").call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - lw - valw) / 90))).tickFormat(v => v === 0 ? "0" : OT.mk(v)).tickSizeOuter(0));
+});
+</script>
+
+<script>
+/* Güç kaynağı */
+dash.draw("guc", (el) => {
+  if (!OT.st(el, ["guc_pay"])) return;
+  const rows = dash.data("guc_pay").data;
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), gh = 44, H = rows.length * gh + 24;
+  const svg = OT.svg(el, W, H, "Güç kaynağı payları");
+  const tmp = svg.append("text").attr("class", "lab");
+  const lw = Math.min(W * 0.42, d3.max(rows, r => { tmp.text(r.guc_kaynagi); return tmp.node().getComputedTextLength(); }) + 10);
+  tmp.remove();
+  const x = d3.scaleLinear().domain([0, d3.max(rows, r => Math.max(r.pay_2026, r.pay_2025))]).range([lw, W - 54]);
+  const y = d3.scaleBand().domain(rows.map(r => r.guc_kaynagi)).range([4, H - 20]).padding(0.18);
+  const tip = OT.tip(el);
+  rows.forEach(r => {
+    const y0 = y(r.guc_kaynagi), b = y.bandwidth() / 2;
+    svg.append("text").attr("class", "lab").attr("x", lw - 8).attr("y", y0 + b).attr("dy", "0.35em").attr("text-anchor", "end").text(r.guc_kaynagi);
+    [["pay_2025", "var(--cds-chart-muted)", 0], ["pay_2026", dash.colors[0], 1]].forEach(([k, c, j]) => {
+      svg.append("rect").attr("x", lw).attr("y", y0 + j * b).attr("height", b - 2).attr("rx", 2).attr("width", Math.max(1, x(r[k]) - lw)).style("fill", c)
+        .on("pointermove", ev => tip.show(ev, r.guc_kaynagi, ["2026: " + OT.p1(r.pay_2026), "2025: " + OT.p1(r.pay_2025), OT.n(r.adet_2026) + " adet (2026)"]))
+        .on("pointerleave", tip.hide);
+      svg.append("text").attr("class", "val").attr("x", x(r[k]) + 5).attr("y", y0 + j * b + (b - 2) / 2).attr("dy", "0.35em").text(OT.p1(r[k]));
+    });
+  });
+  svg.append("g").attr("transform", "translate(0," + (H - 20) + ")").call(d3.axisBottom(x).ticks(4).tickFormat(v => "%" + v).tickSizeOuter(0));
+});
+</script>
+
+<script>
+/* OSD: üreticiler */
+dash.draw("osdfirma", (el) => {
+  if (!OT.st(el, ["osd_firma"])) return;
+  const rows = dash.data("osd_firma").data;
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), bh = 26, H = rows.length * bh + 24;
+  const svg = OT.svg(el, W, H, "OSD üreticileri");
+  const tmp = svg.append("text").attr("class", "lab");
+  const lw = d3.max(rows, r => { tmp.text(r.firma); return tmp.node().getComputedTextLength(); }) + 10;
+  tmp.remove();
+  const valw = 118, x = d3.scaleLinear().domain([0, d3.max(rows, r => r.ocak_ekim_2026)]).range([lw, W - valw]);
+  const y = d3.scaleBand().domain(rows.map(r => r.firma)).range([4, H - 20]).padding(0.2);
+  const tip = OT.tip(el);
+  const g = svg.selectAll("g.r").data(rows).join("g");
+  g.append("text").attr("class", "lab").attr("x", lw - 8).attr("y", r => y(r.firma) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end").text(r => r.firma);
+  g.append("rect").attr("x", lw).attr("y", r => y(r.firma)).attr("height", y.bandwidth()).attr("rx", 2).attr("width", r => Math.max(1, x(r.ocak_ekim_2026) - lw)).style("fill", r => dash.colors[OSD_GRUP[r.grup]])
+    .on("pointermove", (ev, r) => tip.show(ev, r.firma, [OT.n(r.ocak_ekim_2026) + " adet (Ocak-Ekim 2026)", "Geçen yıl: " + OT.n(r.ocak_ekim_2025), "Değişim: " + OT.pctc(r.degisim_pct), "Türkiye payı: " + OT.p1(r.pay_pct), "Ekim: " + OT.n(r.ekim_2026) + " (geçen yıl " + OT.n(r.ekim_2025) + ")", r.tesisler]))
+    .on("pointerleave", tip.hide);
+  g.append("text").attr("class", "val").attr("x", r => x(r.ocak_ekim_2026) + 6).attr("y", r => y(r.firma) + y.bandwidth() / 2).attr("dy", "0.35em").text(r => OT.mk(r.ocak_ekim_2026) + "  " + OT.pctc(r.degisim_pct));
+  svg.append("g").attr("transform", "translate(0," + (H - 20) + ")").call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - lw - valw) / 90))).tickFormat(v => v === 0 ? "0" : OT.mk(v)).tickSizeOuter(0));
+});
+</script>
+
+<script>
+/* OSD: aylık üretim */
+dash.draw("osdaylik", (el) => {
+  if (!OT.st(el, ["osd_aylik"])) return;
+  const rows = dash.data("osd_aylik").data.map(r => ({yil: +r.yil, ay: +r.ay, toplam: +r.toplam}));
+  el.replaceChildren();
+  const AY = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+  const W = Math.max(280, el.clientWidth), H = 300, m = {l: 40, r: 44, t: 12, b: 26};
+  const svg = OT.svg(el, W, H, "Aylık üretim");
+  const x = d3.scalePoint().domain(d3.range(1, 13)).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, r => r.toplam) * 1.08]).nice().range([H - m.b, m.t]);
+  svg.append("g").attr("class", "grid").attr("transform", "translate(" + m.l + ",0)").call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(v => OT.L.format(",.0f")(v / 1e3))).select(".domain").remove();
+  svg.append("g").attr("transform", "translate(0," + (H - m.b) + ")").call(d3.axisBottom(x).tickFormat(d => W < 420 && d % 2 === 0 ? "" : AY[d - 1]).tickSizeOuter(0));
+  const tip = OT.tip(el);
+  [[2024, "var(--cds-chart-muted)", 2], [2025, dash.colors[1], 2], [2026, dash.colors[0], 3]].forEach(([yr, c, sw]) => {
+    const d = rows.filter(r => r.yil === yr);
+    svg.append("path").attr("fill", "none").attr("stroke-width", sw).style("stroke", c).attr("d", d3.line().x(r => x(r.ay)).y(r => y(r.toplam))(d));
+    svg.selectAll("circle.y" + yr).data(d).join("circle").attr("class", "y" + yr).attr("cx", r => x(r.ay)).attr("cy", r => y(r.toplam)).attr("r", 3.5).style("fill", c)
+      .on("pointermove", (ev, r) => { const p = rows.find(z => z.yil === r.yil - 1 && z.ay === r.ay); tip.show(ev, AY[r.ay - 1] + " " + r.yil, [OT.n(r.toplam) + " adet"].concat(p ? ["Bir yıl önce: " + OT.n(p.toplam) + " (" + OT.pctc((r.toplam / p.toplam - 1) * 100) + ")"] : [])); })
+      .on("pointerleave", tip.hide);
+    const last = d[d.length - 1];
+    svg.append("text").attr("class", "val").attr("x", x(last.ay) + 6).attr("y", y(last.toplam) + (yr === 2024 ? 10 : yr === 2025 ? -6 : 0)).attr("dy", "0.35em").text(yr);
+  });
+});
+</script>
+
+<script>
+/* OSD: iller */
+dash.draw("osdil", (el) => {
+  if (!OT.st(el, ["osd_il"])) return;
+  const rows = dash.data("osd_il").data;
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), bh = 26, H = rows.length * bh + 24;
+  const svg = OT.svg(el, W, H, "İllere göre üretim");
+  const tmp = svg.append("text").attr("class", "lab");
+  const lw = d3.max(rows, r => { tmp.text(r.il); return tmp.node().getComputedTextLength(); }) + 10;
+  tmp.remove();
+  const valw = 118, x = d3.scaleLinear().domain([0, d3.max(rows, r => r.ocak_ekim_2026)]).range([lw, W - valw]);
+  const y = d3.scaleBand().domain(rows.map(r => r.il)).range([4, H - 20]).padding(0.2);
+  const tip = OT.tip(el);
+  const g = svg.selectAll("g.r").data(rows).join("g");
+  g.append("text").attr("class", "lab").attr("x", lw - 8).attr("y", r => y(r.il) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end").text(r => r.il);
+  g.append("rect").attr("x", lw).attr("y", r => y(r.il)).attr("height", y.bandwidth()).attr("rx", 2).attr("width", r => Math.max(1, x(r.ocak_ekim_2026) - lw)).style("fill", dash.colors[0])
+    .on("pointermove", (ev, r) => tip.show(ev, r.il, [OT.n(r.ocak_ekim_2026) + " adet (Ocak-Ekim 2026)", "Türkiye payı: " + OT.p1(r.pay_pct), "Değişim: " + OT.pctc(r.degisim_pct), r.firmalar]))
+    .on("pointerleave", tip.hide);
+  g.append("text").attr("class", "val").attr("x", r => x(r.ocak_ekim_2026) + 6).attr("y", r => y(r.il) + y.bandwidth() / 2).attr("dy", "0.35em").text(r => OT.mk(r.ocak_ekim_2026) + "  " + OT.p0(r.pay_pct));
+  svg.append("g").attr("transform", "translate(0," + (H - 20) + ")").call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - lw - valw) / 90))).tickFormat(v => v === 0 ? "0" : OT.mk(v)).tickSizeOuter(0));
+});
+</script>
+
+<script>
+/* OSD: araç tipi değişimi */
+dash.draw("osdtip", (el) => {
+  if (!OT.st(el, ["osd_tip_d"])) return;
+  const rows = dash.data("osd_tip_d").data;
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), bh = 30, H = rows.length * bh + 24;
+  const svg = OT.svg(el, W, H, "Araç tipine göre değişim");
+  const tmp = svg.append("text").attr("class", "lab");
+  const lw = d3.max(rows, r => { tmp.text(r.arac_tipi); return tmp.node().getComputedTextLength(); }) + 10;
+  tmp.remove();
+  const ext = d3.max(rows, r => Math.abs(r.degisim_pct)) * 1.1;
+  const x = d3.scaleLinear().domain([-ext, ext]).range([lw + 50, W - 50]);
+  const y = d3.scaleBand().domain(rows.map(r => r.arac_tipi)).range([4, H - 20]).padding(0.22);
+  const tip = OT.tip(el);
+  svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", H - 20).style("stroke", "var(--cds-chart-axis)");
+  const g = svg.selectAll("g.r").data(rows).join("g");
+  g.append("text").attr("class", "lab").attr("x", lw - 8).attr("y", r => y(r.arac_tipi) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end").text(r => r.arac_tipi);
+  g.append("rect").attr("x", r => Math.min(x(0), x(r.degisim_pct))).attr("y", r => y(r.arac_tipi)).attr("height", y.bandwidth()).attr("rx", 2)
+    .attr("width", r => Math.max(1, Math.abs(x(r.degisim_pct) - x(0)))).style("fill", r => r.degisim_pct >= 0 ? "var(--color-ok)" : "var(--color-bad)")
+    .on("pointermove", (ev, r) => tip.show(ev, r.arac_tipi, [OT.n(r.ocak_ekim_2026) + " adet (2026)", "Geçen yıl: " + OT.n(r.ocak_ekim_2025), "Değişim: " + OT.pctc(r.degisim_pct)]))
+    .on("pointerleave", tip.hide);
+  g.append("text").attr("class", "val").attr("text-anchor", r => r.degisim_pct >= 0 ? "start" : "end")
+    .attr("x", r => x(r.degisim_pct) + (r.degisim_pct >= 0 ? 5 : -5)).attr("y", r => y(r.arac_tipi) + y.bandwidth() / 2).attr("dy", "0.35em").text(r => OT.pctc(r.degisim_pct));
+  svg.append("g").attr("transform", "translate(0," + (H - 20) + ")").call(d3.axisBottom(x).ticks(5).tickFormat(v => "%" + v).tickSizeOuter(0));
+});
+</script>
+
+<script>
+/* Elektrikli: ortak yatay çubuk */
+OT.hbar = function (el, rows, o) {
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), bh = o.bh || 24, H = rows.length * bh + 24;
+  const svg = OT.svg(el, W, H, o.label);
+  const tmp = svg.append("text").attr("class", "lab");
+  const lw = d3.max(rows, r => { tmp.text(o.name(r)); return tmp.node().getComputedTextLength(); }) + 10;
+  tmp.remove();
+  const valw = o.valw || 70, tot = r => d3.sum(o.parts, p => p.v(r));
+  const x = d3.scaleLinear().domain([0, o.max || d3.max(rows, tot)]).range([lw, W - valw]);
+  const y = d3.scaleBand().domain(rows.map(o.name)).range([4, H - 20]).padding(0.2);
+  const tip = OT.tip(el);
+  const g = svg.selectAll("g.r").data(rows).join("g");
+  g.append("text").attr("class", "lab").attr("x", lw - 8).attr("y", r => y(o.name(r)) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end")
+    .style("font-weight", r => o.hl && o.hl(r) ? 600 : null).text(o.name);
+  o.parts.forEach((p, i) => {
+    g.append("rect").attr("x", r => x(d3.sum(o.parts.slice(0, i), q => q.v(r)))).attr("y", r => y(o.name(r))).attr("height", y.bandwidth()).attr("rx", 2)
+      .attr("width", r => Math.max(p.v(r) > 0 ? 1 : 0, x(p.v(r)) - lw)).style("fill", r => p.c(r))
+      .on("pointermove", (ev, r) => tip.show(ev, o.name(r), o.tip(r))).on("pointerleave", tip.hide);
+  });
+  g.append("text").attr("class", "val").attr("x", r => x(tot(r)) + 6).attr("y", r => y(o.name(r)) + y.bandwidth() / 2).attr("dy", "0.35em").text(o.val);
+  if (o.ref != null) {
+    svg.append("line").attr("x1", x(o.ref)).attr("x2", x(o.ref)).attr("y1", 0).attr("y2", H - 20).style("stroke", "var(--cds-chart-axis)").attr("stroke-dasharray", "4 3");
+    svg.append("text").attr("class", "val").attr("x", x(o.ref) + 4).attr("y", H - 26).text(o.refLab);
+  }
+  svg.append("g").attr("transform", "translate(0," + (H - 20) + ")").call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - lw - valw) / 80))).tickFormat(o.axis).tickSizeOuter(0));
+};
+</script>
+
+<script>
+/* Elektrikli: ülke payı */
+dash.draw("evpay", (el) => {
+  if (!OT.st(el, ["ev_ulke25", "ev_ozet"])) return;
+  const rows = dash.data("ev_ulke25").data, w = dash.data("ev_ozet").data[0];
+  OT.hbar(el, rows, {label: "Ülkelerin elektrikli satış payı", bh: 22, max: 100, name: r => r.ulke, hl: r => r.ulke === "Türkiye",
+    parts: [{v: r => r.pay_pct, c: r => r.ulke === "Türkiye" ? dash.colors[1] : dash.colors[0]}],
+    tip: r => ["Satış payı: " + OT.p0(r.pay_pct), OT.n(r.satis_ev) + " elektrikli satış", "Tam elektrikli: " + OT.n(r.bev) + ", şarjlı hibrit: " + OT.n(r.phev), "Yoldaki elektrikli: " + OT.mk(r.stok)],
+    val: r => OT.p0(r.pay_pct), axis: v => "%" + v, ref: w.dunya_pay, refLab: "Dünya " + OT.p0(w.dunya_pay), valw: 44});
+});
+</script>
+
+<script>
+/* Elektrikli: dünya markaları */
+const EV_MENSE = {"Çin": 0, "ABD": 2, "Almanya": 1};
+dash.draw("evmarkad", (el) => {
+  if (!OT.st(el, ["ev_marka_d"])) return;
+  const rows = dash.data("ev_marka_d").data;
+  OT.hbar(el, rows, {label: "Dünyada en çok elektrikli satan markalar", name: r => r.marka, valw: 104,
+    parts: [{v: r => r.satis, c: r => dash.colors[EV_MENSE[r.mense] != null ? EV_MENSE[r.mense] : 3]}],
+    tip: r => [OT.n(r.satis) + " adet (2025)", "Dünya payı: " + OT.p1(r.pay_pct), "2024'e göre: " + OT.pctc(r.degisim_pct), "Menşe: " + r.mense].concat(r.bev_pay != null ? ["Tam elektrikli oranı: " + OT.p1(r.bev_pay)] : []).concat(r.not ? [r.not] : []),
+    val: r => OT.p1(r.pay_pct) + "  " + OT.pctc(r.degisim_pct), axis: v => v === 0 ? "0" : OT.mk(v)});
+});
+</script>
+
+<script>
+/* Elektrikli: batarya kimyası yıllara göre */
+dash.draw("kimyayil", (el) => {
+  if (!OT.st(el, ["kimya_yil"])) return;
+  const rows = dash.data("kimya_yil").data;
+  const K = [["lfp", dash.colors[0], 1], ["yuksek", dash.colors[2], 1], ["dusuk", dash.colors[2], 0.45], ["bilinmeyen", "var(--cds-chart-muted)", 1]];
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), H = 320, m = {l: 34, r: 8, t: 22, b: 26};
+  const svg = OT.svg(el, W, H, "Batarya kimyası payları");
+  const x = d3.scaleBand().domain(rows.map(r => r.yil)).range([m.l, W - m.r]).padding(0.2);
+  const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+  svg.append("g").attr("class", "grid").attr("transform", "translate(" + m.l + ",0)").call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(v => "%" + v)).select(".domain").remove();
+  svg.append("g").attr("transform", "translate(0," + (H - m.b) + ")").call(d3.axisBottom(x).tickFormat(d => W < 460 ? "'" + String(d).slice(2) : d).tickSizeOuter(0));
+  const tip = OT.tip(el);
+  const show = (ev, d) => tip.show(ev, String(d.yil), (d.eksik ? ["LFP: %55'in üzerinde (IEA metni)", "Nikelli pay yayımlanmadı"] : ["LFP: " + OT.p0(d.lfp), "Yüksek nikel: " + OT.p0(d.yuksek), "Düşük nikel: " + OT.p0(d.dusuk)].concat(d.diger ? ["Diğer: " + OT.p0(d.diger)] : [])).concat(["Kaynak: " + d.kaynak]).concat(d.not ? [d.not] : []));
+  const st = d3.stack().keys(K.map(k => k[0])).value((d, k) => d[k] || 0)(rows);
+  st.forEach((s, i) => svg.append("g").selectAll("rect").data(s).join("rect").attr("x", d => x(d.data.yil)).attr("width", x.bandwidth())
+    .attr("y", d => y(Math.min(100, d[1]))).attr("height", d => Math.max(0, y(d[0]) - y(Math.min(100, d[1])))).style("fill", K[i][1]).style("fill-opacity", d => K[i][0] === "lfp" && d.data.eksik ? 0.6 : K[i][2])
+    .on("pointermove", (ev, d) => show(ev, d.data)).on("pointerleave", tip.hide));
+  const xb = (x(2021) + x.bandwidth() + x(2022)) / 2;
+  svg.append("line").attr("x1", xb).attr("x2", xb).attr("y1", m.t - 4).attr("y2", H - m.b).style("stroke", "var(--cds-chart-axis)").attr("stroke-dasharray", "4 3");
+  svg.selectAll("text.lf").data(rows).join("text").attr("class", "val").attr("text-anchor", "middle").attr("x", r => x(r.yil) + x.bandwidth() / 2).attr("y", m.t - 6)
+    .text(r => (r.eksik ? ">" : "") + OT.p0(r.lfp));
+});
+</script>
+
+<script>
+/* Elektrikli: batarya kimyası bölgeler */
+dash.draw("kimyabolge", (el) => {
+  if (!OT.st(el, ["kimya_bolge"])) return;
+  const rows = dash.data("kimya_bolge").data;
+  OT.hbar(el, rows, {label: "2025 bölgelere göre batarya kimyası", bh: 30, max: 100, name: r => r.bolge, valw: 72,
+    parts: [{v: r => r.lfp, c: () => dash.colors[0]}, {v: r => r.yuksek, c: () => dash.colors[2]}, {v: r => r.dusuk, c: () => "color-mix(in srgb, " + dash.colors[2] + " 45%, transparent)"}],
+    tip: r => ["LFP: " + OT.p1(r.lfp), "Yüksek nikel: " + OT.p1(r.yuksek), "Düşük nikel: " + OT.p1(r.dusuk)],
+    val: r => "LFP " + OT.p0(r.lfp), axis: v => "%" + v});
+});
+</script>
+
+<script>
+/* Elektrikli: batarya payı yıllara göre */
+dash.draw("batyil", (el) => {
+  if (!OT.st(el, ["batarya_yil"])) return;
+  const rows = dash.data("batarya_yil").data;
+  const K = [["CATL", dash.colors[0], 1], ["BYD", dash.colors[1], 1], ["Diğer Çinli", dash.colors[0], 0.45], ["Kore", dash.colors[2], 1], ["Japonya", dash.colors[3], 1], ["Diğer", "var(--cds-chart-muted)", 1]];
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), H = 320, m = {l: 34, r: 8, t: 22, b: 26};
+  const svg = OT.svg(el, W, H, "Batarya üretici payları");
+  const x = d3.scaleBand().domain(rows.map(r => r.yil)).range([m.l, W - m.r]).padding(0.2);
+  const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+  svg.append("g").attr("class", "grid").attr("transform", "translate(" + m.l + ",0)").call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(v => "%" + v)).select(".domain").remove();
+  svg.append("g").attr("transform", "translate(0," + (H - m.b) + ")").call(d3.axisBottom(x).tickFormat(d => W < 460 ? "'" + String(d).slice(2) : d).tickSizeOuter(0));
+  const tip = OT.tip(el);
+  const show = (ev, d) => tip.show(ev, String(d.yil), ["CATL + BYD: " + (d.byd_var ? OT.p1(d.catl_byd) : "BYD payı doğrulanamadı")].concat(d.detay.map(t => t.ad + ": " + OT.p1(t.pay) + (t.gwh != null ? " (" + OT.L.format(",.1f")(t.gwh) + " GWh)" : ""))));
+  const st = d3.stack().keys(K.map(k => k[0]))(rows);
+  st.forEach((s, i) => svg.append("g").selectAll("rect").data(s).join("rect").attr("x", d => x(d.data.yil)).attr("width", x.bandwidth())
+    .attr("y", d => y(d[1])).attr("height", d => Math.max(0, y(d[0]) - y(d[1]))).style("fill", K[i][1]).style("fill-opacity", K[i][2])
+    .on("pointermove", (ev, d) => show(ev, d.data)).on("pointerleave", tip.hide));
+  svg.selectAll("text.cb").data(rows).join("text").attr("class", "val").attr("text-anchor", "middle").attr("x", r => x(r.yil) + x.bandwidth() / 2).attr("y", m.t - 6)
+    .text(r => r.byd_var ? OT.p0(r.catl_byd) : "?");
+});
+</script>
+
+<script>
+/* Elektrikli: 2025 batarya üreticileri */
+dash.draw("bat25", (el) => {
+  if (!OT.st(el, ["batarya_25"])) return;
+  const rows = dash.data("batarya_25").data, U = {"Çin": 0, "Kore": 2, "Japonya": 3};
+  OT.hbar(el, rows, {label: "2025 batarya üreticileri", bh: 24, name: r => r.ad, valw: 112,
+    parts: [{v: r => r.pay, c: r => U[r.ulke] != null ? dash.colors[U[r.ulke]] : "var(--cds-chart-muted)"}],
+    tip: r => [OT.p1(r.pay) + " pay", OT.L.format(",.1f")(r.gwh) + " GWh"].concat(r.ulke ? ["Ülke: " + r.ulke] : ["İlk 10 dışındaki tüm üreticiler"]),
+    val: r => OT.p1(r.pay) + "  " + OT.L.format(",.0f")(r.gwh) + " GWh", axis: v => "%" + v});
+});
+</script>
+
+<script>
+/* Elektrikli: yıllık satış */
+dash.draw("evyil", (el) => {
+  if (!OT.st(el, ["ev_bolge_yil"])) return;
+  const rows = dash.data("ev_bolge_yil").data, keys = [["cin", "Çin"], ["avrupa", "Avrupa"], ["abd", "ABD"], ["diger", "Diğer"]];
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), H = 300, m = {l: 36, r: 12, t: 12, b: 26};
+  const svg = OT.svg(el, W, H, "Bölgelere göre elektrikli satış");
+  const x = d3.scaleBand().domain(rows.map(r => r.yil)).range([m.l, W - m.r]).padding(0.2);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, r => r.dunya) * 1.05]).nice().range([H - m.b, m.t]);
+  svg.append("g").attr("class", "grid").attr("transform", "translate(" + m.l + ",0)").call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(v => OT.L.format(",.0f")(v / 1e6))).select(".domain").remove();
+  svg.append("g").attr("transform", "translate(0," + (H - m.b) + ")").call(d3.axisBottom(x).tickFormat(d => W < 460 ? "'" + String(d).slice(2) : d).tickSizeOuter(0));
+  const st = d3.stack().keys(keys.map(k => k[0]))(rows), tip = OT.tip(el);
+  st.forEach((s, i) => svg.append("g").selectAll("rect").data(s).join("rect").attr("x", d => x(d.data.yil)).attr("width", x.bandwidth())
+    .attr("y", d => y(d[1])).attr("height", d => Math.max(0, y(d[0]) - y(d[1]))).style("fill", dash.colors[i])
+    .on("pointermove", (ev, d) => tip.show(ev, String(d.data.yil), ["Dünya: " + OT.m(d.data.dunya)].concat(keys.map(k => k[1] + ": " + OT.mk(d.data[k[0]]) + " (" + OT.p0(d.data[k[0]] / d.data.dunya * 100) + ")"))))
+    .on("pointerleave", tip.hide));
+  const last = rows[rows.length - 1];
+  svg.append("text").attr("class", "val").attr("text-anchor", "end").attr("x", x(last.yil) + x.bandwidth()).attr("y", y(last.dunya) - 5).text(OT.L.format(",.0f")(last.dunya / 1e6) + " mn");
+});
+</script>
+
+<script>
+/* Elektrikli: BEV ve PHEV */
+dash.draw("evtip", (el) => {
+  if (!OT.st(el, ["ev_buyuk"])) return;
+  const rows = dash.data("ev_buyuk").data;
+  OT.hbar(el, rows, {label: "Tam elektrikli ve şarjlı hibrit", name: r => r.ulke, hl: r => r.ulke === "Türkiye", valw: 92,
+    parts: [{v: r => r.bev, c: () => dash.colors[0]}, {v: r => r.phev, c: () => dash.colors[2]}],
+    tip: r => [OT.n(r.toplam) + " elektrikli (dünyada " + OT.rank(r.sira) + ")", "Tam elektrikli: " + OT.n(r.bev), "Şarjlı hibrit: " + OT.n(r.phev)],
+    val: r => OT.mk(r.toplam) + "  " + OT.p0(r.bev_pay), axis: v => v === 0 ? "0" : OT.mk(v)});
+});
+</script>
+
+<script>
+/* Elektrikli: Türkiye payı */
+dash.draw("evtr", (el) => {
+  if (!OT.st(el, ["ev_tr_yil"])) return;
+  const rows = dash.data("ev_tr_yil").data;
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), H = 300, m = {l: 36, r: 8, t: 18, b: 26};
+  const svg = OT.svg(el, W, H, "Türkiye elektrikli payı");
+  const x = d3.scaleBand().domain(rows.map(r => r.etiket)).range([m.l, W - m.r]).padding(0.2);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, r => r.pay_pct) * 1.12]).nice().range([H - m.b, m.t]);
+  svg.append("g").attr("class", "grid").attr("transform", "translate(" + m.l + ",0)").call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(v => "%" + v)).select(".domain").remove();
+  svg.append("g").attr("transform", "translate(0," + (H - m.b) + ")").call(d3.axisBottom(x).tickFormat(d => d.length === 4 ? "'" + d.slice(2) : "'26*").tickSizeOuter(0));
+  const tip = OT.tip(el);
+  svg.selectAll("rect.b").data(rows).join("rect").attr("class", "b").attr("x", r => x(r.etiket)).attr("width", x.bandwidth()).attr("rx", 2)
+    .attr("y", r => y(r.pay_pct)).attr("height", r => y(0) - y(r.pay_pct)).style("fill", r => r.kaynak === "IEA" ? dash.colors[0] : dash.colors[1])
+    .on("pointermove", (ev, r) => tip.show(ev, r.etiket === "2026*" ? "2026 Ocak-Kasım" : r.etiket, ["Satış payı: " + OT.p1(r.pay_pct), OT.n(r.adet) + " adet", "Kaynak: " + r.kaynak]))
+    .on("pointerleave", tip.hide);
+  svg.selectAll("text.v").data(rows.filter(r => r.pay_pct >= 1)).join("text").attr("class", "val").attr("text-anchor", "middle")
+    .attr("x", r => x(r.etiket) + x.bandwidth() / 2).attr("y", r => y(r.pay_pct) - 5).text(r => OT.p0(r.pay_pct));
+});
+</script>
+
+<script>
+/* Elektrikli: Türkiye motor tipi */
+dash.draw("evmotor", (el) => {
+  if (!OT.st(el, ["ev_motor"])) return;
+  const rows = dash.data("ev_motor").data;
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), bh = 44, H = rows.length * bh + 24;
+  const svg = OT.svg(el, W, H, "Motor tipine göre otomobil satışı");
+  const lw = 72, valw = 112, x = d3.scaleLinear().domain([0, d3.max(rows, r => Math.max(r.ocak_kasim_2025, r.ocak_kasim_2026))]).range([lw, W - valw]);
+  const y = d3.scaleBand().domain(rows.map(r => r.grup)).range([4, H - 20]).padding(0.18), h = y.bandwidth() / 2;
+  const tip = OT.tip(el), show = (ev, r) => tip.show(ev, r.grup, ["2026: " + OT.n(r.ocak_kasim_2026) + " (" + OT.p1(r.pay_2026) + ")", "2025: " + OT.n(r.ocak_kasim_2025) + " (" + OT.p1(r.pay_2025) + ")", "Değişim: " + OT.pctc(r.degisim_pct)].concat(r.alt));
+  const g = svg.selectAll("g.r").data(rows).join("g");
+  g.append("text").attr("class", "lab").attr("x", lw - 8).attr("y", r => y(r.grup) + h).attr("dy", "0.35em").attr("text-anchor", "end").text(r => r.grup);
+  g.append("rect").attr("x", lw).attr("y", r => y(r.grup)).attr("height", h - 1).attr("rx", 2).attr("width", r => Math.max(1, x(r.ocak_kasim_2025) - lw)).style("fill", "var(--cds-chart-muted)").on("pointermove", show).on("pointerleave", tip.hide);
+  g.append("rect").attr("x", lw).attr("y", r => y(r.grup) + h).attr("height", h - 1).attr("rx", 2).attr("width", r => Math.max(1, x(r.ocak_kasim_2026) - lw)).style("fill", dash.colors[0]).on("pointermove", show).on("pointerleave", tip.hide);
+  g.append("text").attr("class", "val").attr("x", r => x(Math.max(r.ocak_kasim_2025, r.ocak_kasim_2026)) + 6).attr("y", r => y(r.grup) + h).attr("dy", "0.35em").text(r => OT.p1(r.pay_2026) + "  " + OT.pctc(r.degisim_pct));
+  svg.append("g").attr("transform", "translate(0," + (H - 20) + ")").call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - lw - valw) / 80))).tickFormat(v => v === 0 ? "0" : OT.mk(v)).tickSizeOuter(0));
+});
+</script>
+
+<script>
+/* Elektrikli: şarj noktası */
+dash.draw("evsarj", (el) => {
+  if (!OT.st(el, ["ev_sarj"])) return;
+  const rows = dash.data("ev_sarj").data;
+  OT.hbar(el, rows, {label: "Halka açık şarj noktası", name: r => r.ulke, hl: r => r.ulke === "Türkiye", valw: 60,
+    parts: [{v: r => r.yavas, c: () => "var(--cds-chart-muted)"}, {v: r => r.hizli, c: () => dash.colors[0]}, {v: r => r.ultra, c: () => dash.colors[1]}],
+    tip: r => [OT.n(r.toplam) + " şarj noktası (dünyada " + OT.rank(r.sira) + ")", "Yavaş: " + OT.n(r.yavas), "Hızlı: " + OT.n(r.hizli), "Ultra hızlı: " + OT.n(r.ultra)],
+    val: r => OT.mk(r.toplam), axis: v => v === 0 ? "0" : OT.mk(v)});
+});
+</script>
+
+<script>
+/* Elektrikli: Türkiye marka */
+dash.draw("evmarka", (el) => {
+  if (!OT.st(el, ["ev_marka"])) return;
+  const rows = dash.data("ev_marka").data;
+  OT.hbar(el, rows, {label: "Tamamen elektrikli markalar", bh: 30, name: r => r.marka, valw: 100,
+    parts: [{v: r => r.adet, c: r => r.marka === "Diğer markalar" ? "var(--cds-chart-muted)" : dash.colors[0]}],
+    tip: r => [OT.n(r.adet) + " adet, Ocak-Kasım 2026", "Tam elektrikli pazar payı: " + OT.p1(r.pay_pct)].concat(r.kasim != null ? ["Kasım: " + OT.n(r.kasim)] : []).concat(r.uretim ? [r.uretim + " üretim"] : []).concat(r.not ? [r.not] : []),
+    val: r => OT.mk(r.adet) + "  " + OT.p0(r.pay_pct), axis: v => v === 0 ? "0" : OT.mk(v)});
+});
+</script>
+
+<script>
+/* Modeller: yılın 1 numarası */
+const MODEL_RENK = {"Ford F-Serisi": 3, "Toyota Corolla": 1, "Toyota RAV4": 0, "Tesla Model Y": 2};
+dash.draw("modellider", (el) => {
+  if (!OT.st(el, ["model_lider"])) return;
+  const rows = dash.data("model_lider").data;
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), H = 320, m = {l: 40, r: 8, t: 26, b: 26};
+  const svg = OT.svg(el, W, H, "Yılın 1 numarası");
+  const x = d3.scaleBand().domain(rows.map(r => r.yil)).range([m.l, W - m.r]).padding(0.22);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, r => r.adet || 0) * 1.12]).nice().range([H - m.b, m.t]);
+  svg.append("g").attr("class", "grid").attr("transform", "translate(" + m.l + ",0)").call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(v => v === 0 ? "0" : OT.L.format(",.1f")(v / 1e6))).select(".domain").remove();
+  svg.append("g").attr("transform", "translate(0," + (H - m.b) + ")").call(d3.axisBottom(x).tickFormat(d => W < 480 ? "'" + String(d).slice(2) : d).tickSizeOuter(0));
+  const tip = OT.tip(el), c = r => dash.colors[MODEL_RENK[r.model] != null ? MODEL_RENK[r.model] : 4];
+  const show = (ev, r) => tip.show(ev, r.yil + ": " + r.model + (r.tartismali ? " *" : ""), [r.adet != null ? OT.n(r.adet) + " adet" : "Kesin rakam yok", "Kaynak: " + r.kaynak,
+    "İkinci: " + r.ikinci + (r.ikinci_adet != null ? " (" + OT.n(r.ikinci_adet) + ")" : "")].concat(r.not ? [r.not] : []));
+  const g = svg.selectAll("g.b").data(rows).join("g");
+  g.filter(r => r.adet != null).append("rect").attr("x", r => x(r.yil)).attr("width", x.bandwidth()).attr("rx", 2).attr("y", r => y(r.adet)).attr("height", r => y(0) - y(r.adet))
+    .style("fill", c).on("pointermove", show).on("pointerleave", tip.hide);
+  g.filter(r => r.adet == null).append("rect").attr("x", r => x(r.yil)).attr("width", x.bandwidth()).attr("rx", 2).attr("y", y(1e6)).attr("height", y(0) - y(1e6))
+    .style("fill", "none").style("stroke", c).attr("stroke-dasharray", "4 3").attr("stroke-width", 1.5).on("pointermove", show).on("pointerleave", tip.hide);
+  g.append("text").attr("class", "val").attr("text-anchor", "middle").attr("x", r => x(r.yil) + x.bandwidth() / 2).attr("y", r => y(r.adet != null ? r.adet : 1e6) - 6)
+    .text(r => (r.adet != null ? OT.L.format(",.2f")(r.adet / 1e6) : "?") + (r.tartismali ? "*" : ""));
+});
+</script>
+
+<script>
+/* Modeller: 2024 ilk 10 */
+dash.draw("model24", (el) => {
+  if (!OT.st(el, ["model_2024_d"])) return;
+  const rows = dash.data("model_2024_d").data;
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), bh = 28, H = rows.length * bh + 8;
+  const svg = OT.svg(el, W, H, "2024 ilk 10 model");
+  const ad = r => r.sira + ". " + r.model;
+  const tmp = svg.append("text").attr("class", "lab");
+  const lw = d3.max(rows, r => { tmp.text(ad(r)); return tmp.node().getComputedTextLength(); }) + 10;
+  tmp.remove();
+  const mc = r => /^Elektrikli/.test(r.motor) ? dash.colors[0] : /Şarjlı/.test(r.motor) ? dash.colors[2] : "var(--cds-chart-muted)";
+  const x = d3.scaleLinear().domain([0, d3.max(rows, r => r.adet || 0)]).range([lw, Math.max(lw + 60, W * 0.62)]);
+  const y = d3.scaleBand().domain(rows.map(ad)).range([4, H - 4]).padding(0.22);
+  const tip = OT.tip(el);
+  const g = svg.selectAll("g.r").data(rows).join("g").on("pointermove", (ev, r) => tip.show(ev, ad(r), [r.adet != null ? OT.n(r.adet) + " adet" : "Adet kaynakta açıklanmadı", "Motor: " + r.motor])).on("pointerleave", tip.hide);
+  g.append("text").attr("class", "lab").attr("x", lw - 8).attr("y", r => y(ad(r)) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end").text(ad);
+  g.filter(r => r.adet != null).append("rect").attr("x", lw).attr("y", r => y(ad(r))).attr("height", y.bandwidth()).attr("rx", 2).attr("width", r => x(r.adet) - lw).style("fill", mc);
+  g.filter(r => r.adet == null).append("rect").attr("x", lw).attr("y", r => y(ad(r)) + y.bandwidth() / 2 - 5).attr("width", 10).attr("height", 10).attr("rx", 2).style("fill", mc);
+  g.append("text").attr("class", "val").attr("x", r => r.adet != null ? x(r.adet) + 6 : lw + 16).attr("y", r => y(ad(r)) + y.bandwidth() / 2).attr("dy", "0.35em")
+    .text(r => (r.adet != null ? OT.mk(r.adet) + "  " : "") + r.motor);
+});
+</script>
+
+<script>
+/* Mini özet şeridi: büyük kartlar sabit çubuğun altına girince görünür */
+(function () {
+  const k = document.getElementById("kartlar"), mini = document.getElementById("ot-mini"), bar = document.getElementById("ust");
+  if (!k || !mini || !bar || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => { const e = es[es.length - 1]; mini.hidden = e.isIntersecting || e.boundingClientRect.top > 0; },
+    {rootMargin: "-" + Math.round(bar.offsetHeight || 56) + "px 0px 0px 0px", threshold: 0});
+  io.observe(k);
+})();
+/* Bölüm menüsü */
+document.querySelectorAll("#bolumler button").forEach(b => b.addEventListener("click", () => {
+  const h = document.getElementById(b.dataset.hedef); if (h) h.scrollIntoView({behavior: "smooth", block: "start"});
+}));
+/* Tablo ve bölge filtresi */
+(function () {
+  window.OT_BOLGE = "";
+  document.querySelectorAll("#ot-bolge").forEach(s => s.addEventListener("change", () => { window.OT_BOLGE = s.value; dash.draw("tablo"); }));
+})();
+dash.draw("tablo", (tb) => {
+  const d = dash.data("ulke25");
+  if (d.status !== "ok") { tb.replaceChildren(); const tr = document.createElement("tr"), td = document.createElement("td"); td.colSpan = 9; td.textContent = d.status === "loading" ? "Yükleniyor" : "Tablo yüklenemedi."; tr.appendChild(td); tb.appendChild(tr); return; }
+  const rows = d.data.filter(r => !window.OT_BOLGE || r.bolge === window.OT_BOLGE);
+  tb.replaceChildren(...rows.map(r => {
+    const tr = document.createElement("tr"); if (r.ulke === "Türkiye") tr.className = "tr-hl";
+    const cells = [r.sira, r.ulke, OT.n(r.adet_2019), OT.n(r.adet_2023), OT.n(r.adet_2024), OT.n(r.adet_2025), r.degisim_24_pct == null ? "" : OT.pctc(r.degisim_24_pct), OT.p1(r.pay_pct), r.kapsam];
+    cells.forEach((c, i) => { const td = document.createElement("td"); td.textContent = c; if (i === 6 && r.degisim_24_pct != null) td.className = r.degisim_24_pct >= 0 ? "ot-up" : "ot-down"; tr.appendChild(td); });
+    return tr;
+  }));
+});
+</script>

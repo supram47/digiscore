@@ -1,0 +1,11 @@
+yil,model,marka,adet,kaynak,ikinci,ikinci_adet,tartismali,not
+2016,Ford F-Serisi,Ford,986660,JATO,Toyota Corolla,952576,evet,"Focus2Move Toyota Corolla'yı birinci gösteriyor (yaklaşık 1,31 milyon)"
+2017,Ford F-Serisi,Ford,1073285,"JATO verisi, basında aktarılan",Toyota Corolla,924118,,
+2018,Ford F-Serisi,Ford,1076153,JATO,Toyota Corolla,934348,,
+2019,Toyota Corolla,Toyota,1236380,Focus2Move,Ford F-Serisi,1070234,,JATO yıllık sıralaması bulunamadı
+2020,Toyota Corolla,Toyota,1097556,Focus2Move,Toyota RAV4,,,JATO yıllık sıralaması bulunamadı
+2021,Toyota RAV4,Toyota,1130000,Felipe Munoz (JATO analisti),Toyota Corolla,1104000,,
+2022,Toyota RAV4,Toyota,1016000,"JATO verisi, basında aktarılan",Toyota Corolla,992000,evet,"Bazı kaynaklar Toyota Corolla'yı birinci gösteriyor (yaklaşık 1,12 milyon)"
+2023,Tesla Model Y,Tesla,1220000,JATO,Toyota RAV4,1070000,,İlk kez bir tam elektrikli model birinci
+2024,Toyota RAV4,Toyota,1187000,Felipe Munoz (JATO analisti),Tesla Model Y,1184500,evet,"Fark yaklaşık 2.500 adet, fiilen berabere"
+2025,Toyota RAV4,Toyota,,Statista (ön veri),Tesla Model Y,,evet,"JATO yıllık sonucu bulunamadı; Statista yaklaşık 1 milyonun biraz üstü diyor, Focus2Move Tesla Model Y'yi birinci gösteriyor"

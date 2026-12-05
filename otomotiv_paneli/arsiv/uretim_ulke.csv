@@ -1,0 +1,325 @@
+ulke,duzey,bolge,kapsam,kaynak,yil,adet
+Dünya,world,Dünya,,,2019,91876377
+Dünya,world,Dünya,,,2021,80020230
+Dünya,world,Dünya,,,2022,84881558
+Dünya,world,Dünya,,,2023,93540766
+Dünya,world,Dünya,,,2024,92723280
+Dünya,world,Dünya,,,2025,96383650
+Avrupa,region,Avrupa,,,2019,21260984
+Avrupa,region,Avrupa,,,2021,16129293
+Avrupa,region,Avrupa,,,2022,16032022
+Avrupa,region,Avrupa,,,2023,18113483
+Avrupa,region,Avrupa,,,2024,17338834
+Avrupa,region,Avrupa,,,2025,17201525
+Amerika,region,Amerika,,,2019,20160401
+Amerika,region,Amerika,,,2021,16190835
+Amerika,region,Amerika,,,2022,17753536
+Amerika,region,Amerika,,,2023,19165115
+Amerika,region,Amerika,,,2024,19148624
+Amerika,region,Amerika,,,2025,18742843
+Asya-Okyanusya,region,Asya-Okyanusya,,,2019,49333841
+Asya-Okyanusya,region,Asya-Okyanusya,,,2021,46768800
+Asya-Okyanusya,region,Asya-Okyanusya,,,2022,50045217
+Asya-Okyanusya,region,Asya-Okyanusya,,,2023,55054721
+Asya-Okyanusya,region,Asya-Okyanusya,,,2024,55002706
+Asya-Okyanusya,region,Asya-Okyanusya,,,2025,59210250
+Afrika,region,Afrika,,,2019,1121151
+Afrika,region,Afrika,,,2021,931302
+Afrika,region,Afrika,,,2022,1050783
+Afrika,region,Afrika,,,2023,1207447
+Afrika,region,Afrika,,,2024,1233116
+Afrika,region,Afrika,,,2025,1229032
+AB 27 + Birleşik Krallık,subregion,Avrupa,,,2019,17715786
+AB 27 + Birleşik Krallık,subregion,Avrupa,,,2021,12929056
+AB 27 + Birleşik Krallık,subregion,Avrupa,,,2022,13610791
+AB 27 + Birleşik Krallık,subregion,Avrupa,,,2023,15338513
+AB 27 + Birleşik Krallık,subregion,Avrupa,,,2024,14409947
+AB 27 + Birleşik Krallık,subregion,Avrupa,,,2025,14239513
+NAFTA,subregion,Amerika,,,2019,16822606
+NAFTA,subregion,Amerika,,,2021,13467065
+NAFTA,subregion,Amerika,,,2022,14795419
+NAFTA,subregion,Amerika,,,2023,16194862
+NAFTA,subregion,Amerika,,,2024,16064406
+NAFTA,subregion,Amerika,,,2025,15573367
+Güney Amerika,subregion,Amerika,,,2019,3337795
+Güney Amerika,subregion,Amerika,,,2021,2723770
+Güney Amerika,subregion,Amerika,,,2022,2958117
+Güney Amerika,subregion,Amerika,,,2023,2970253
+Güney Amerika,subregion,Amerika,,,2024,3084218
+Güney Amerika,subregion,Amerika,,,2025,3169476
+BDT (Belarus ve Ukrayna hariç),subregion,Avrupa,,,2019,2048843
+BDT (Belarus ve Ukrayna hariç),subregion,Avrupa,,,2021,1902843
+BDT (Belarus ve Ukrayna hariç),subregion,Avrupa,,,2022,1064085
+BDT (Belarus ve Ukrayna hariç),subregion,Avrupa,,,2023,1306391
+BDT (Belarus ve Ukrayna hariç),subregion,Avrupa,,,2024,1563395
+BDT (Belarus ve Ukrayna hariç),subregion,Avrupa,,,2025,1491131
+Gelişmiş ülkeler,group,Dünya,AB15+NAFTA+Japonya+G.Kore+Avustralya,,2019,43794102
+Gelişmiş ülkeler,group,Dünya,AB15+NAFTA+Japonya+G.Kore+Avustralya,,2021,34181302
+Gelişmiş ülkeler,group,Dünya,AB15+NAFTA+Japonya+G.Kore+Avustralya,,2022,36288984
+Gelişmiş ülkeler,group,Dünya,AB15+NAFTA+Japonya+G.Kore+Avustralya,,2023,40596971
+Gelişmiş ülkeler,group,Dünya,AB15+NAFTA+Japonya+G.Kore+Avustralya,,2024,38670578
+Gelişmiş ülkeler,group,Dünya,AB15+NAFTA+Japonya+G.Kore+Avustralya,,2025,38155543
+Gelişen ülkeler,group,Dünya,Diğer tümü,,2019,48082275
+Gelişen ülkeler,group,Dünya,Diğer tümü,,2021,45838927
+Gelişen ülkeler,group,Dünya,Diğer tümü,,2022,48592574
+Gelişen ülkeler,group,Dünya,Diğer tümü,,2023,52943795
+Gelişen ülkeler,group,Dünya,Diğer tümü,,2024,54052702
+Gelişen ülkeler,group,Dünya,Diğer tümü,,2025,58228107
+Avusturya,country,Avrupa,,WKO,2019,179400
+Avusturya,country,Avrupa,,WKO,2021,136700
+Avusturya,country,Avrupa,,WKO,2022,121428
+Avusturya,country,Avrupa,,WKO,2023,114191
+Avusturya,country,Avrupa,,WKO,2024,71785
+Avusturya,country,Avrupa,,WKO,2025,70900
+Belçika,country,Avrupa,,Febiac,2019,285797
+Belçika,country,Avrupa,,Febiac,2021,261038
+Belçika,country,Avrupa,,Febiac,2022,285473
+Belçika,country,Avrupa,,Febiac,2023,332103
+Belçika,country,Avrupa,,Febiac,2024,240366
+Belçika,country,Avrupa,,Febiac,2025,253418
+Finlandiya,country,Avrupa,yalnız otomobil,VDA,2019,114785
+Finlandiya,country,Avrupa,yalnız otomobil,VDA,2021,85934
+Finlandiya,country,Avrupa,yalnız otomobil,VDA,2022,73044
+Finlandiya,country,Avrupa,yalnız otomobil,VDA,2023,30191
+Finlandiya,country,Avrupa,yalnız otomobil,VDA,2024,22384
+Finlandiya,country,Avrupa,yalnız otomobil,VDA,2025,26794
+Fransa,country,Avrupa,otomobil ve hafif ticari,CCFA,2019,2172515
+Fransa,country,Avrupa,otomobil ve hafif ticari,CCFA,2021,1352226
+Fransa,country,Avrupa,otomobil ve hafif ticari,CCFA,2022,1383173
+Fransa,country,Avrupa,otomobil ve hafif ticari,CCFA,2023,1505079
+Fransa,country,Avrupa,otomobil ve hafif ticari,CCFA,2024,1357701
+Fransa,country,Avrupa,otomobil ve hafif ticari,CCFA,2025,1463991
+Almanya,country,Avrupa,yalnız otomobil,VDA,2019,4663749
+Almanya,country,Avrupa,yalnız otomobil,VDA,2021,3096165
+Almanya,country,Avrupa,yalnız otomobil,VDA,2022,3480357
+Almanya,country,Avrupa,yalnız otomobil,VDA,2023,4109371
+Almanya,country,Avrupa,yalnız otomobil,VDA,2024,4069222
+Almanya,country,Avrupa,yalnız otomobil,VDA,2025,4148836
+İtalya,country,Avrupa,,ANFIA,2019,915291
+İtalya,country,Avrupa,,ANFIA,2021,797243
+İtalya,country,Avrupa,,ANFIA,2022,798423
+İtalya,country,Avrupa,,ANFIA,2023,873442
+İtalya,country,Avrupa,,ANFIA,2024,591067
+İtalya,country,Avrupa,,ANFIA,2025,474044
+Hollanda,country,Avrupa,yalnız otomobil,VDA,2019,176113
+Hollanda,country,Avrupa,yalnız otomobil,VDA,2021,107021
+Hollanda,country,Avrupa,yalnız otomobil,VDA,2022,101670
+Hollanda,country,Avrupa,yalnız otomobil,VDA,2023,123379
+Hollanda,country,Avrupa,yalnız otomobil,VDA,2024,7403
+Hollanda,country,Avrupa,yalnız otomobil,VDA,2025,0
+Portekiz,country,Avrupa,,ACAP,2019,345688
+Portekiz,country,Avrupa,,ACAP,2021,289954
+Portekiz,country,Avrupa,,ACAP,2022,322404
+Portekiz,country,Avrupa,,ACAP,2023,318235
+Portekiz,country,Avrupa,,ACAP,2024,332546
+Portekiz,country,Avrupa,,ACAP,2025,341361
+İspanya,country,Avrupa,,ANFAC,2019,2822632
+İspanya,country,Avrupa,,ANFAC,2021,2098133
+İspanya,country,Avrupa,,ANFAC,2022,2219436
+İspanya,country,Avrupa,,ANFAC,2023,2451243
+İspanya,country,Avrupa,,ANFAC,2024,2377091
+İspanya,country,Avrupa,,ANFAC,2025,2274026
+İsveç,country,Avrupa,yalnız otomobil,Mobility Sweden,2019,279000
+İsveç,country,Avrupa,yalnız otomobil,Mobility Sweden,2021,258023
+İsveç,country,Avrupa,yalnız otomobil,Mobility Sweden,2022,238955
+İsveç,country,Avrupa,yalnız otomobil,Mobility Sweden,2023,276750
+İsveç,country,Avrupa,yalnız otomobil,Mobility Sweden,2024,268487
+İsveç,country,Avrupa,yalnız otomobil,Mobility Sweden,2025,251659
+Birleşik Krallık,country,Avrupa,,SMMT,2019,1381405
+Birleşik Krallık,country,Avrupa,,SMMT,2021,932488
+Birleşik Krallık,country,Avrupa,,SMMT,2022,876614
+Birleşik Krallık,country,Avrupa,,SMMT,2023,1025990
+Birleşik Krallık,country,Avrupa,,SMMT,2024,905233
+Birleşik Krallık,country,Avrupa,,SMMT,2025,764715
+Çekya,country,Avrupa,,Autosap,2019,1433961
+Çekya,country,Avrupa,,Autosap,2021,1111432
+Çekya,country,Avrupa,,Autosap,2022,1224456
+Çekya,country,Avrupa,,Autosap,2023,1404501
+Çekya,country,Avrupa,,Autosap,2024,1458892
+Çekya,country,Avrupa,,Autosap,2025,1452776
+Macaristan,country,Avrupa,,VDA,2019,498158
+Macaristan,country,Avrupa,,VDA,2021,416725
+Macaristan,country,Avrupa,,VDA,2022,441729
+Macaristan,country,Avrupa,,VDA,2023,507225
+Macaristan,country,Avrupa,,VDA,2024,437045
+Macaristan,country,Avrupa,,VDA,2025,411776
+Polonya,country,Avrupa,,PZPM,2019,649864
+Polonya,country,Avrupa,,PZPM,2021,439421
+Polonya,country,Avrupa,,PZPM,2022,483840
+Polonya,country,Avrupa,,PZPM,2023,612882
+Polonya,country,Avrupa,,PZPM,2024,654446
+Polonya,country,Avrupa,,PZPM,2025,628276
+Romanya,country,Avrupa,,APIA,2019,490412
+Romanya,country,Avrupa,,APIA,2021,420755
+Romanya,country,Avrupa,,APIA,2022,509465
+Romanya,country,Avrupa,,APIA,2023,513050
+Romanya,country,Avrupa,,APIA,2024,560102
+Romanya,country,Avrupa,,APIA,2025,545510
+Slovakya,country,Avrupa,,AIA SR,2019,1107902
+Slovakya,country,Avrupa,,AIA SR,2021,1030000
+Slovakya,country,Avrupa,,AIA SR,2022,982194
+Slovakya,country,Avrupa,,AIA SR,2023,1080000
+Slovakya,country,Avrupa,,AIA SR,2024,993000
+Slovakya,country,Avrupa,,AIA SR,2025,1070000
+Slovenya,country,Avrupa,,CCFA,2019,199114
+Slovenya,country,Avrupa,,CCFA,2021,95797
+Slovenya,country,Avrupa,,CCFA,2022,68130
+Slovenya,country,Avrupa,,CCFA,2023,60881
+Slovenya,country,Avrupa,,CCFA,2024,63177
+Slovenya,country,Avrupa,,CCFA,2025,61431
+Sırbistan,country,Avrupa,,UPDVS,2019,35120
+Sırbistan,country,Avrupa,,UPDVS,2021,21263
+Sırbistan,country,Avrupa,,UPDVS,2022,4498
+Sırbistan,country,Avrupa,,UPDVS,2023,200
+Sırbistan,country,Avrupa,,UPDVS,2024,235
+Sırbistan,country,Avrupa,,UPDVS,2025,51417
+Rusya,country,Avrupa,,OAR,2019,1720487
+Rusya,country,Avrupa,,OAR,2021,1567007
+Rusya,country,Avrupa,,OAR,2022,609082
+Rusya,country,Avrupa,,OAR,2023,729680
+Rusya,country,Avrupa,,OAR,2024,979283
+Rusya,country,Avrupa,,OAR,2025,853897
+Azerbaycan,country,Avrupa,,OAR,2019,2523
+Azerbaycan,country,Avrupa,,OAR,2021,2318
+Azerbaycan,country,Avrupa,,OAR,2022,2473
+Azerbaycan,country,Avrupa,,OAR,2023,4668
+Azerbaycan,country,Avrupa,,OAR,2024,6695
+Azerbaycan,country,Avrupa,,OAR,2025,4309
+Kazakistan,country,Avrupa,,OAR,2019,49400
+Kazakistan,country,Avrupa,,OAR,2021,92417
+Kazakistan,country,Avrupa,,OAR,2022,112720
+Kazakistan,country,Avrupa,,OAR,2023,146989
+Kazakistan,country,Avrupa,,OAR,2024,144625
+Kazakistan,country,Avrupa,,OAR,2025,170582
+Özbekistan,country,Avrupa,,OAR,2019,277967
+Özbekistan,country,Avrupa,,OAR,2021,242104
+Özbekistan,country,Avrupa,,OAR,2022,341167
+Özbekistan,country,Avrupa,,OAR,2023,425975
+Özbekistan,country,Avrupa,,OAR,2024,433619
+Özbekistan,country,Avrupa,,OAR,2025,462343
+Türkiye,country,Avrupa,,OSD,2019,1461244
+Türkiye,country,Avrupa,,OSD,2021,1276140
+Türkiye,country,Avrupa,,OSD,2022,1352648
+Türkiye,country,Avrupa,,OSD,2023,1468393
+Türkiye,country,Avrupa,,OSD,2024,1365296
+Türkiye,country,Avrupa,,OSD,2025,1419464
+Kanada,country,Amerika,,Informa/Ward's,2019,1916585
+Kanada,country,Amerika,,Informa/Ward's,2021,1115002
+Kanada,country,Amerika,,Informa/Ward's,2022,1233360
+Kanada,country,Amerika,,Informa/Ward's,2023,1553758
+Kanada,country,Amerika,,Informa/Ward's,2024,1339288
+Kanada,country,Amerika,,Informa/Ward's,2025,1237075
+Meksika,country,Amerika,,AMIA,2019,4013137
+Meksika,country,Amerika,,AMIA,2021,3194858
+Meksika,country,Amerika,,AMIA,2022,3509101
+Meksika,country,Amerika,,AMIA,2023,4001964
+Meksika,country,Amerika,,AMIA,2024,4202724
+Meksika,country,Amerika,,AMIA,2025,4092448
+ABD,country,Amerika,,Informa/Ward's,2019,10892884
+ABD,country,Amerika,,Informa/Ward's,2021,9157205
+ABD,country,Amerika,,Informa/Ward's,2022,10052958
+ABD,country,Amerika,,Informa/Ward's,2023,10639140
+ABD,country,Amerika,,Informa/Ward's,2024,10522394
+ABD,country,Amerika,,Informa/Ward's,2025,10243844
+Arjantin,country,Amerika,otomobil ve hafif ticari,ADEFA,2019,314787
+Arjantin,country,Amerika,otomobil ve hafif ticari,ADEFA,2021,434753
+Arjantin,country,Amerika,otomobil ve hafif ticari,ADEFA,2022,536893
+Arjantin,country,Amerika,otomobil ve hafif ticari,ADEFA,2023,610715
+Arjantin,country,Amerika,otomobil ve hafif ticari,ADEFA,2024,506571
+Arjantin,country,Amerika,otomobil ve hafif ticari,ADEFA,2025,490876
+Brezilya,country,Amerika,,ANFAVEA,2019,2944988
+Brezilya,country,Amerika,,ANFAVEA,2021,2248253
+Brezilya,country,Amerika,,ANFAVEA,2022,2369769
+Brezilya,country,Amerika,,ANFAVEA,2023,2324838
+Brezilya,country,Amerika,,ANFAVEA,2024,2553869
+Brezilya,country,Amerika,,ANFAVEA,2025,2644054
+Kolombiya,country,Amerika,,CCFA,2019,78020
+Kolombiya,country,Amerika,,CCFA,2021,40764
+Kolombiya,country,Amerika,,CCFA,2022,51455
+Kolombiya,country,Amerika,,CCFA,2023,34700
+Kolombiya,country,Amerika,,CCFA,2024,23778
+Kolombiya,country,Amerika,,CCFA,2025,34546
+Avustralya,country,Asya-Okyanusya,yalnız yıllık,TIC,2019,5606
+Avustralya,country,Asya-Okyanusya,yalnız yıllık,TIC,2021,5391
+Avustralya,country,Asya-Okyanusya,yalnız yıllık,TIC,2022,6096
+Avustralya,country,Asya-Okyanusya,yalnız yıllık,TIC,2023,7141
+Avustralya,country,Asya-Okyanusya,yalnız yıllık,TIC,2024,7238
+Avustralya,country,Asya-Okyanusya,yalnız yıllık,TIC,2025,6127
+Çin,country,Asya-Okyanusya,,CAAM,2019,25750650
+Çin,country,Asya-Okyanusya,,CAAM,2021,26121712
+Çin,country,Asya-Okyanusya,,CAAM,2022,27020615
+Çin,country,Asya-Okyanusya,,CAAM,2023,30160966
+Çin,country,Asya-Okyanusya,,CAAM,2024,31281592
+Çin,country,Asya-Okyanusya,,CAAM,2025,34530738
+Hindistan,country,Asya-Okyanusya,,SIAM,2019,4524366
+Hindistan,country,Asya-Okyanusya,,SIAM,2021,4399112
+Hindistan,country,Asya-Okyanusya,,SIAM,2022,5457242
+Hindistan,country,Asya-Okyanusya,,SIAM,2023,5852143
+Hindistan,country,Asya-Okyanusya,,SIAM,2024,6016764
+Hindistan,country,Asya-Okyanusya,,SIAM,2025,6490810
+Endonezya,country,Asya-Okyanusya,,Gaikindo,2019,1286848
+Endonezya,country,Asya-Okyanusya,,Gaikindo,2021,1121967
+Endonezya,country,Asya-Okyanusya,,Gaikindo,2022,1470146
+Endonezya,country,Asya-Okyanusya,,Gaikindo,2023,1395717
+Endonezya,country,Asya-Okyanusya,,Gaikindo,2024,1196664
+Endonezya,country,Asya-Okyanusya,,Gaikindo,2025,1147600
+Japonya,country,Asya-Okyanusya,,JAMA,2019,9684507
+Japonya,country,Asya-Okyanusya,,JAMA,2021,7836908
+Japonya,country,Asya-Okyanusya,,JAMA,2022,7835539
+Japonya,country,Asya-Okyanusya,,JAMA,2023,8998538
+Japonya,country,Asya-Okyanusya,,JAMA,2024,8234645
+Japonya,country,Asya-Okyanusya,,JAMA,2025,8410232
+Malezya,country,Asya-Okyanusya,,MAA,2019,571632
+Malezya,country,Asya-Okyanusya,,MAA,2021,481651
+Malezya,country,Asya-Okyanusya,,MAA,2022,702275
+Malezya,country,Asya-Okyanusya,,MAA,2023,774600
+Malezya,country,Asya-Okyanusya,,MAA,2024,790348
+Malezya,country,Asya-Okyanusya,,MAA,2025,747780
+Pakistan,country,Asya-Okyanusya,,PAMA,2019,186751
+Pakistan,country,Asya-Okyanusya,,PAMA,2021,238702
+Pakistan,country,Asya-Okyanusya,,PAMA,2022,235454
+Pakistan,country,Asya-Okyanusya,,PAMA,2023,86984
+Pakistan,country,Asya-Okyanusya,,PAMA,2024,127702
+Pakistan,country,Asya-Okyanusya,,PAMA,2025,190082
+Güney Kore,country,Asya-Okyanusya,,KAMA,2019,3950614
+Güney Kore,country,Asya-Okyanusya,,KAMA,2021,3462404
+Güney Kore,country,Asya-Okyanusya,,KAMA,2022,3757049
+Güney Kore,country,Asya-Okyanusya,,KAMA,2023,4243597
+Güney Kore,country,Asya-Okyanusya,,KAMA,2024,4128242
+Güney Kore,country,Asya-Okyanusya,,KAMA,2025,4102200
+Tayland,country,Asya-Okyanusya,,TAIA,2019,2013710
+Tayland,country,Asya-Okyanusya,,TAIA,2021,1685705
+Tayland,country,Asya-Okyanusya,,TAIA,2022,1883515
+Tayland,country,Asya-Okyanusya,,TAIA,2023,1834986
+Tayland,country,Asya-Okyanusya,,TAIA,2024,1468997
+Tayland,country,Asya-Okyanusya,,TAIA,2025,1455569
+Diğer Asya-Okyanusya,country,Asya-Okyanusya,ülke ayrımı yok,AAF,2019,1359157
+Diğer Asya-Okyanusya,country,Asya-Okyanusya,ülke ayrımı yok,AAF,2021,1415248
+Diğer Asya-Okyanusya,country,Asya-Okyanusya,ülke ayrımı yok,AAF,2022,1677286
+Diğer Asya-Okyanusya,country,Asya-Okyanusya,ülke ayrımı yok,AAF,2023,1700049
+Diğer Asya-Okyanusya,country,Asya-Okyanusya,ülke ayrımı yok,AAF,2024,1750514
+Diğer Asya-Okyanusya,country,Asya-Okyanusya,ülke ayrımı yok,AAF,2025,2129112
+Cezayir,country,Afrika,,CCFA,2019,60012
+Cezayir,country,Afrika,,CCFA,2021,5208
+Cezayir,country,Afrika,,CCFA,2022,2773
+Cezayir,country,Afrika,,CCFA,2023,2456
+Cezayir,country,Afrika,,CCFA,2024,30108
+Cezayir,country,Afrika,,CCFA,2025,43052
+Mısır,country,Afrika,yalnız yıllık,CCFA,2019,26000
+Mısır,country,Afrika,yalnız yıllık,CCFA,2021,24000
+Mısır,country,Afrika,yalnız yıllık,CCFA,2022,28000
+Mısır,country,Afrika,yalnız yıllık,CCFA,2023,37000
+Mısır,country,Afrika,yalnız yıllık,CCFA,2024,55300
+Mısır,country,Afrika,yalnız yıllık,CCFA,2025,89570
+Fas,country,Afrika,,CCFA,2019,403218
+Fas,country,Afrika,,CCFA,2021,403007
+Fas,country,Afrika,,CCFA,2022,464864
+Fas,country,Afrika,,CCFA,2023,535825
+Fas,country,Afrika,,CCFA,2024,559645
+Fas,country,Afrika,,CCFA,2025,501965
+Güney Afrika,country,Afrika,,Naamsa,2019,631921
+Güney Afrika,country,Afrika,,Naamsa,2021,499087
+Güney Afrika,country,Afrika,,Naamsa,2022,555889
+Güney Afrika,country,Afrika,,Naamsa,2023,632362
+Güney Afrika,country,Afrika,,Naamsa,2024,600171
+Güney Afrika,country,Afrika,,Naamsa,2025,618077

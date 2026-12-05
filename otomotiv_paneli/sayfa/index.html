@@ -1,0 +1,399 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.ot{display:flex;flex-direction:column;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.ot-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm);text-wrap:balance}
+.ot-lead{font-size:var(--cds-font-size-heading);margin:0;max-width:62ch;line-height:1.45}
+.ot-meta{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-sm) 0 0}
+.ot-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--cds-gap-md)}
+.ot-tile{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-xs);min-width:0}
+.ot-tile .k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.04em}
+.ot-tile .v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.1}
+.ot-tile .s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ot-up{color:var(--color-ok)}.ot-down{color:var(--color-bad)}
+.ot-sec{display:flex;flex-direction:column;gap:var(--cds-gap-md);scroll-margin-top:110px}
+.ot-sec>h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0;padding-top:var(--cds-gap-md);border-top:1px solid var(--color-border-line)}
+.ot-sec>p.ot-note{margin:0;color:var(--color-fg-muted);font-size:var(--cds-font-size-body);max-width:70ch}
+.ot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--cds-gap-lg)}
+.ot-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.ot-card h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.ot-card .sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.ot-chart{position:relative;min-height:320px;width:100%}
+.ot-chart.tall{min-height:440px}
+.ot-chart svg{display:block;width:100%;overflow:visible}
+.ot-chart .tick text,.ot-chart .lab{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.ot-chart .tick line,.ot-chart .grid line{stroke:var(--cds-chart-grid)}
+.ot-chart .domain{stroke:var(--cds-chart-axis)}
+.ot-chart .val{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.ot-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);color:var(--color-fg);white-space:nowrap;z-index:5;font-variant-numeric:tabular-nums}
+.ot-tip b{display:block;font-weight:var(--cds-font-weight-medium)}
+.ot-tip span{color:var(--cds-text-secondary)}
+.ot-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0;padding:0;list-style:none}
+.ot-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ot-err{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);padding:var(--cds-pad-lg) 0}
+.ot-tablewrap{overflow-x:auto;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.ot-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.ot-table th,.ot-table td{padding:6px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--color-border-line)}
+.ot-table th:first-child,.ot-table td:first-child,.ot-table th:nth-child(2),.ot-table td:nth-child(2){text-align:left}
+.ot-table th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);background:var(--color-panel);position:sticky;top:0}
+.ot-table tr.tr-hl td{font-weight:var(--cds-font-weight-medium)}
+.ot-toolbar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center}
+.ot-toolbar label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ot details{font-size:var(--cds-font-size-body);color:var(--color-fg-muted)}
+.ot details summary{cursor:pointer;color:var(--color-fg)}
+.ot details li{margin:4px 0;max-width:80ch}
+.ot-bar{position:sticky;top:0;z-index:6;background:var(--color-bg,var(--color-panel))}
+.ot-nav{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);padding:var(--cds-pad-sm) 0}
+.ot-mini{position:absolute;top:100%;left:0;right:0;display:flex;gap:6px 22px;align-items:baseline;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:6px 0 8px;font-size:var(--cds-font-size-caption);background:var(--color-bg,var(--color-panel));border-bottom:1px solid var(--color-border-line);font-variant-numeric:tabular-nums}
+.ot-mini::-webkit-scrollbar{display:none}
+.ot-mini .mk{color:var(--color-fg-muted);margin-right:6px}
+.ot-mini b{font-weight:var(--cds-font-weight-medium);color:var(--color-fg)}
+.ot-mini .ot-up,.ot-mini .ot-down{margin-left:4px}
+@media (max-width:640px){.ot-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ot-nav button{flex:0 0 auto}}
+.ot-nav button{font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:32px}
+.ot-nav button:hover{border-color:var(--cds-chart-axis)}
+.ot-nav button.ev{font-weight:var(--cds-font-weight-medium);border-color:var(--cds-chart-axis)}
+.ot-src{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);line-height:1.45}
+.ot-src th,.ot-src td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--color-border-line)}
+.ot-src th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);background:var(--color-panel);white-space:nowrap;text-transform:uppercase;letter-spacing:.04em;font-size:11px}
+.ot-src td:first-child{font-weight:var(--cds-font-weight-medium);white-space:nowrap}
+.ot-src tr:last-child td{border-bottom:0}
+.ot-src a,.ot-ref a{color:inherit;text-decoration:underline;text-decoration-color:var(--cds-chart-axis);text-underline-offset:2px}
+.ot-refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--cds-gap-lg)}
+.ot-ref{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0;font-size:var(--cds-font-size-caption);line-height:1.5;color:var(--color-fg)}
+.ot-ref h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.ot-ref .src{margin:0;color:var(--color-fg-muted)}
+.ot-ref dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}
+.ot-ref dt{color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.04em;font-size:11px;padding-top:2px}
+.ot-ref dd{margin:0;min-width:0}
+.ot-ref ul{margin:0;padding-left:18px}
+.ot-ref li{margin:2px 0}
+@media (max-width:520px){.ot-ref dl{grid-template-columns:1fr}.ot-ref dt{padding-top:6px}}
+.ot-buay{background:var(--color-panel);border:1px solid var(--color-border-line);border-left:3px solid var(--cds-chart-axis);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-xs);min-width:0}
+.ot-buay h2{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.ot-buay-alt{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ot-buay-liste{margin:var(--cds-gap-xs) 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:var(--cds-font-size-body);line-height:1.45}
+.ot-buay-liste li{min-width:0}
+.ot-buay-liste .pc{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.ot-buay-liste .kn{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+</style>
+
+<div class="ot" lang="tr">
+  <header class="ot-head" id="baslik">
+    <h1>Otomotiv Paneli</h1>
+    <p class="ot-lead">2025'te dünyada <b data-draw="v" data-k="ozet.dunya_2025.m" data-source="ozet" data-field="dunya_2025" data-row="0"></b> motorlu araç üretildi, bir önceki yıla göre <b data-draw="v" data-k="ozet.dunya_degisim_pct.pct" data-source="ozet" data-field="dunya_degisim_pct" data-row="0"></b>. Dünyadaki artışın <b data-draw="v" data-k="ozet.cin_artis_payi_pct.p0" data-source="ozet" data-field="cin_artis_payi_pct" data-row="0"></b> kadarı Çin'den geldi.</p>
+    <p class="ot-meta">Üretim: OICA, 2025 yılı (Nisan 2026 tablosu). Avrupa satışları: ACEA, <span data-draw="v" data-k="dn_acea.yiy.t" data-source="dn_acea" data-field="yiy" data-row="0"></span> (<span data-draw="v" data-k="dn_acea.bulten.t" data-source="dn_acea" data-field="bulten" data-row="0"></span> bülteni). Türkiye fabrikaları: OSD Üretim Bülteni, <span data-draw="v" data-k="dn_osd.yiy.t" data-source="dn_osd" data-field="yiy" data-row="0"></span>. Elektrikli: IEA Global EV Outlook verisi (2025 yılı) ve ODMD <span data-draw="v" data-k="dn_odmd.ayy.t" data-source="dn_odmd" data-field="ayy" data-row="0"></span> bülteni.</p>
+  </header>
+
+  <div class="ot-bar" id="ust">
+  <nav class="ot-nav" id="bolumler" aria-label="Bölümler">
+    <button type="button" data-hedef="ulkeler">Ülkeler</button>
+    <button type="button" data-hedef="cin">Çin</button>
+    <button type="button" data-hedef="avrupa">Avrupa pazarı</button>
+    <button type="button" data-hedef="turkiye">Türkiye fabrikaları</button>
+    <button type="button" class="ev" data-hedef="elektrikli">Elektrikli araçlar</button>
+    <button type="button" data-hedef="grafik-bat-yil">Batarya üreticileri</button>
+    <button type="button" data-hedef="modeller">En çok satan modeller</button>
+    <button type="button" data-hedef="tablo">Tüm ülkeler</button>
+    <button type="button" data-hedef="notlar">Kaynaklar</button>
+  </nav>
+    <div class="ot-mini" id="ot-mini" hidden aria-label="Özet rakamlar"><span><span class="mk">Dünya üretimi 2025</span><b><span data-draw="v" data-k="ozet.dunya_2025.m" data-source="ozet" data-field="dunya_2025" data-row="0"></span></b><span data-draw="v" data-k="ozet.dunya_degisim_pct.pctc" data-source="ozet" data-field="dunya_degisim_pct" data-row="0"></span></span><span><span class="mk">Çin payı</span><b><span data-draw="v" data-k="ozet.cin_pay_pct.p1" data-source="ozet" data-field="cin_pay_pct" data-row="0"></span></b></span><span><span class="mk">Türkiye</span><b><span data-draw="v" data-k="ozet.tr_sira.rank" data-source="ozet" data-field="tr_sira" data-row="0"></span> sıra</b></span><span><span class="mk">Avrupa elektrikli</span><b><span data-draw="v" data-k="avrupa.bev_pay_2026.p1" data-source="avrupa" data-field="bev_pay_2026" data-row="0"></span></b></span><span><span class="mk">Çinli markalar Avrupa</span><b><span data-draw="v" data-k="avrupa.cin_marka_pay_2026.p1" data-source="avrupa" data-field="cin_marka_pay_2026" data-row="0"></span></b></span></div>
+  </div>
+
+  <section class="ot-buay" id="bu-ay" aria-labelledby="bu-ay-baslik">
+    <h2 id="bu-ay-baslik">Bu ay ne değişti</h2>
+    <p class="ot-buay-alt">Aylık kaynakların son ayında, geçen yılın aynı ayına göre en büyük üç değişim.</p>
+    <ol class="ot-buay-liste" data-draw="degisim" data-source="degisim"></ol>
+  </section>
+
+  <section class="ot-tiles" id="kartlar">
+    <div class="ot-tile" id="kart-dunya">
+      <span class="k">Dünya üretimi, 2025</span>
+      <span class="v" data-draw="v" data-k="ozet.dunya_2025.m" data-source="ozet" data-field="dunya_2025" data-row="0"></span>
+      <span class="s"><span data-draw="v" data-k="ozet.dunya_degisim_pct.pctc" data-source="ozet" data-field="dunya_degisim_pct" data-row="0"></span> 2024'e göre</span>
+    </div>
+    <div class="ot-tile" id="kart-cin">
+      <span class="k">Çin'in payı, 2025</span>
+      <span class="v" data-draw="v" data-k="ozet.cin_pay_pct.p1" data-source="ozet" data-field="cin_pay_pct" data-row="0"></span>
+      <span class="s"><span data-draw="v" data-k="ozet.cin_2025.m" data-source="ozet" data-field="cin_2025" data-row="0"></span> araç; 2019'da pay <span data-draw="v" data-k="ozet.cin_pay_2019_pct.p1" data-source="ozet" data-field="cin_pay_2019_pct" data-row="0"></span></span>
+    </div>
+    <div class="ot-tile" id="kart-turkiye">
+      <span class="k">Türkiye, 2025</span>
+      <span class="v"><span data-draw="v" data-k="ozet.tr_sira.rank" data-source="ozet" data-field="tr_sira" data-row="0"></span> sırada</span>
+      <span class="s"><span data-draw="v" data-k="ozet.tr_2025.m2" data-source="ozet" data-field="tr_2025" data-row="0"></span> araç, <span data-draw="v" data-k="ozet.tr_degisim_pct.pctc" data-source="ozet" data-field="tr_degisim_pct" data-row="0"></span></span>
+    </div>
+    <div class="ot-tile" id="kart-bev">
+      <span class="k">Avrupa'da elektrikli payı</span>
+      <span class="v" data-draw="v" data-k="avrupa.bev_pay_2026.p1" data-source="avrupa" data-field="bev_pay_2026" data-row="0"></span>
+      <span class="s"><span data-draw="v" data-k="dn_acea.yiy.t" data-source="dn_acea" data-field="yiy" data-row="0"></span>, AB+EFTA+BK; bir yıl önce <span data-draw="v" data-k="avrupa.bev_pay_2025.p1" data-source="avrupa" data-field="bev_pay_2025" data-row="0"></span></span>
+    </div>
+    <div class="ot-tile" id="kart-cinmarka">
+      <span class="k">Çinli markaların Avrupa payı</span>
+      <span class="v" data-draw="v" data-k="avrupa.cin_marka_pay_2026.p1" data-source="avrupa" data-field="cin_marka_pay_2026" data-row="0"></span>
+      <span class="s"><span data-draw="v" data-k="dn_acea.yiy.t" data-source="dn_acea" data-field="yiy" data-row="0"></span>; bir yıl önce <span data-draw="v" data-k="avrupa.cin_marka_pay_2025.p1" data-source="avrupa" data-field="cin_marka_pay_2025" data-row="0"></span></span>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="ulkeler">
+    <h2>Ülkeler: kim ne kadar üretiyor</h2>
+    <div class="ot-grid">
+      <div class="ot-card" id="grafik-ilk15">
+        <h3>En çok üreten 15 ülke, 2025</h3>
+        <p class="sub">Tüm motorlu araçlar, adet. Etiket: 2024'e göre değişim. Bazı ülkeler yalnız otomobil bildiriyor (tabloda belirtildi).</p>
+        <div class="ot-chart tall" data-draw="ilk15" data-source="ulke25" role="img" aria-label="2025 yılında en çok araç üreten 15 ülkenin yatay çubuk grafiği"></div>
+      </div>
+      <div class="ot-card" id="grafik-sira">
+        <h3>Sıralama yarışı, 2019-2025</h3>
+        <p class="sub">2025'in ilk 12 ülkesi ve Türkiye, her yıl dünya sıralamasındaki yeri. 2020 OICA tablosunda yok.</p>
+        <div class="ot-chart tall" data-draw="sira" data-source="sira_seri" role="img" aria-label="Ülkelerin 2019-2025 üretim sıralamasındaki değişimi"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="cin">
+    <h2>Çin ve dünyanın geri kalanı</h2>
+    <div class="ot-grid">
+      <div class="ot-card" id="grafik-cin">
+        <h3>Çin, dünyanın geri kalanını yakalıyor</h3>
+        <p class="sub">Milyon araç. 2020 tabloda olmadığı için çizgi 2019'dan 2021'e düz bağlanır.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Çin</li><li><i data-draw="sw" data-i="1"></i>Dünyanın geri kalanı</li></ul>
+        <div class="ot-chart" data-draw="cin" data-source="cin_seri" role="img" aria-label="Çin ve dünyanın geri kalanının yıllık üretimi, 2019-2025"></div>
+      </div>
+      <div class="ot-card" id="grafik-bolge">
+        <h3>Bölgelerin dünya üretimindeki payı</h3>
+        <p class="sub">Yüzde, OICA bölge toplamları.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Asya-Okyanusya</li><li><i data-draw="sw" data-i="1"></i>Avrupa</li><li><i data-draw="sw" data-i="2"></i>Amerika</li><li><i data-draw="sw" data-i="3"></i>Afrika</li></ul>
+        <div class="ot-chart" data-draw="bolge" data-source="bolge_seri" role="img" aria-label="Bölgelerin yıllara göre dünya üretimindeki payı"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="avrupa">
+    <h2>Avrupa pazarı: üretici grupları ve güç kaynağı</h2>
+    <p class="ot-note">Firma bazında dünya üretimi ücretsiz yayımlanmıyor. ACEA'nın aylık tescil verisi, Avrupa'da hangi grubun ne sattığını gösteren en güncel ücretsiz kaynak.</p>
+    <div class="ot-grid">
+      <div class="ot-card" id="grafik-gruplar">
+        <h3>Üretici gruplarının satışı, <span data-draw="v" data-k="dn_acea.yiy.t" data-source="dn_acea" data-field="yiy" data-row="0"></span></h3>
+        <p class="sub">Yeni otomobil tescili, AB+EFTA+BK. Etiket: geçen yılın aynı dönemine göre değişim.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Avrupa</li><li><i data-draw="sw" data-i="1"></i>Çin</li><li><i data-draw="sw" data-i="2"></i>Japonya ve Kore</li><li><i data-draw="sw" data-i="3"></i>ABD ve diğer</li></ul>
+        <div class="ot-chart tall" data-draw="gruplar" data-source="gruplar" role="img" aria-label="Avrupa'da üretici gruplarının yıl başından bu yana satışları"></div>
+      </div>
+      <div class="ot-card" id="grafik-guc">
+        <h3>Güç kaynağına göre pazar payı</h3>
+        <p class="sub"><span data-draw="v" data-k="dn_acea.yi.t" data-source="dn_acea" data-field="yi" data-row="0"></span>, AB+EFTA+BK. Hibrit, hafif hibriti de içerir.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="4"></i><span data-draw="v" data-k="dn_acea.gy.t" data-source="dn_acea" data-field="gy" data-row="0"></span></li><li><i data-draw="sw" data-i="0"></i><span data-draw="v" data-k="dn_acea.yil.t" data-source="dn_acea" data-field="yil" data-row="0"></span></li></ul>
+        <div class="ot-chart" data-draw="guc" data-source="guc_pay" role="img" aria-label="Güç kaynağına göre bu yıl ve geçen yıl pazar payı"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="turkiye">
+    <h2>Türkiye: OSD fabrikaları</h2>
+    <p class="ot-note">OSD üyesi 13 üreticinin aylık üretimi. Firma ve fabrika bazında, ücretsiz ve her ay güncellenen tek resmi kaynak.</p>
+    <div class="ot-tiles">
+      <div class="ot-tile"><span class="k">Üretim, <span data-draw="v" data-k="dn_osd.yiy.t" data-source="dn_osd" data-field="yiy" data-row="0"></span></span><span class="v" data-draw="v" data-k="osd_ozet.oe_2026.m2" data-source="osd_ozet" data-field="oe_2026" data-row="0"></span><span class="s"><span data-draw="v" data-k="osd_ozet.degisim_pct.pctc" data-source="osd_ozet" data-field="degisim_pct" data-row="0"></span> geçen yılın aynı dönemine göre</span></div>
+      <div class="ot-tile"><span class="k">Otomobil</span><span class="v" data-draw="v" data-k="osd_ozet.oto_degisim_pct.pctc" data-source="osd_ozet" data-field="oto_degisim_pct" data-row="0"></span><span class="s"><span data-draw="v" data-k="osd_ozet.oto_2026.n" data-source="osd_ozet" data-field="oto_2026" data-row="0"></span> adet, <span data-draw="v" data-k="dn_osd.yi.t" data-source="dn_osd" data-field="yi" data-row="0"></span></span></div>
+      <div class="ot-tile"><span class="k">Ticari araç</span><span class="v" data-draw="v" data-k="osd_ozet.ticari_degisim_pct.pctc" data-source="osd_ozet" data-field="ticari_degisim_pct" data-row="0"></span><span class="s"><span data-draw="v" data-k="osd_ozet.ticari_2026.n" data-source="osd_ozet" data-field="ticari_2026" data-row="0"></span> adet; kamyonet sürüklüyor</span></div>
+      <div class="ot-tile"><span class="k">Kapasite kullanımı</span><span class="v" data-draw="v" data-k="osd_ozet.kap_2026.p1" data-source="osd_ozet" data-field="kap_2026" data-row="0"></span><span class="s"><span data-draw="v" data-k="dn_osd.yiy.t" data-source="dn_osd" data-field="yiy" data-row="0"></span>; <span data-draw="v" data-k="dn_osd.gy.t" data-source="dn_osd" data-field="gy" data-row="0"></span> yılı <span data-draw="v" data-k="osd_ozet.kap_2025.p1" data-source="osd_ozet" data-field="kap_2025" data-row="0"></span></span></div>
+      <div class="ot-tile"><span class="k">Elektrikli otomobil</span><span class="v" data-draw="v" data-k="osd_ozet.elek_2026.n" data-source="osd_ozet" data-field="elek_2026" data-row="0"></span><span class="s"><span data-draw="v" data-k="dn_osd.yiy.t" data-source="dn_osd" data-field="yiy" data-row="0"></span>, otomobil üretiminin <span data-draw="v" data-k="osd_ozet.elek_pay.p1" data-source="osd_ozet" data-field="elek_pay" data-row="0"></span>; tek üretici</span></div>
+    </div>
+    <div class="ot-grid">
+      <div class="ot-card" id="grafik-osd-firma">
+        <h3>Üreticiler, <span data-draw="v" data-k="dn_osd.yiy.t" data-source="dn_osd" data-field="yiy" data-row="0"></span></h3>
+        <p class="sub">Tüm araç tipleri, adet. Etiket: geçen yılın aynı dönemine göre değişim.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Otomobil</li><li><i data-draw="sw" data-i="2"></i>Otomobil ve ticari</li><li><i data-draw="sw" data-i="1"></i>Ticari</li><li><i data-draw="sw" data-i="3"></i>Traktör</li></ul>
+        <div class="ot-chart tall" data-draw="osdfirma" data-source="osd_firma" role="img" aria-label="OSD üyesi üreticilerin yıl başından bu yana üretimi"></div>
+      </div>
+      <div class="ot-card" id="grafik-osd-aylik">
+        <h3>Aylık üretim, <span data-draw="v" data-k="dn_osd.y0.t" data-source="dn_osd" data-field="y0" data-row="0"></span>-<span data-draw="v" data-k="dn_osd.y2.t" data-source="dn_osd" data-field="y2" data-row="0"></span></h3>
+        <p class="sub">Tüm araç tipleri, bin adet. Ağustos düşüşü fabrika tatilidir.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="4"></i><span data-draw="v" data-k="dn_osd.y0.t" data-source="dn_osd" data-field="y0" data-row="0"></span></li><li><i data-draw="sw" data-i="1"></i><span data-draw="v" data-k="dn_osd.y1.t" data-source="dn_osd" data-field="y1" data-row="0"></span></li><li><i data-draw="sw" data-i="0"></i><span data-draw="v" data-k="dn_osd.y2.t" data-source="dn_osd" data-field="y2" data-row="0"></span></li></ul>
+        <div class="ot-chart" data-draw="osdaylik" data-source="osd_aylik" role="img" aria-label="Türkiye aylık araç üretimi, son üç yıl"></div>
+      </div>
+      <div class="ot-card" id="grafik-osd-il">
+        <h3>İllere göre üretim, <span data-draw="v" data-k="dn_osd.yiy.t" data-source="dn_osd" data-field="yiy" data-row="0"></span></h3>
+        <p class="sub">Fabrikanın bulunduğu il. Türk Traktör'ün iki fabrikası ayrı bildirilmediği için birlikte.</p>
+        <div class="ot-chart" data-draw="osdil" data-source="osd_il" role="img" aria-label="İllere göre araç üretimi"></div>
+      </div>
+      <div class="ot-card" id="grafik-osd-tip">
+        <h3>Araç tipine göre değişim</h3>
+        <p class="sub"><span data-draw="v" data-k="dn_osd.yiy.t" data-source="dn_osd" data-field="yiy" data-row="0"></span>, geçen yılın aynı dönemine göre.</p>
+        <div class="ot-chart" data-draw="osdtip" data-source="osd_tip_d" role="img" aria-label="Araç tipine göre üretim değişimi"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="elektrikli">
+    <h2>Elektrikli araçlar</h2>
+    <p class="ot-note">Dünya ve ülkeler: IEA, binek araç, 2025 yılı (elektrikli = tam elektrikli + şarjlı hibrit). Türkiye <span data-draw="v" data-k="dn_odmd.yil.t" data-source="dn_odmd" data-field="yil" data-row="0"></span>: ODMD satış bülteni, <span data-draw="v" data-k="dn_odmd.yi.t" data-source="dn_odmd" data-field="yi" data-row="0"></span>.</p>
+    <div class="ot-tiles">
+      <div class="ot-tile"><span class="k">Dünya elektrikli satışı, 2025</span><span class="v" data-draw="v" data-k="ev_ozet.dunya_ev.m" data-source="ev_ozet" data-field="dunya_ev" data-row="0"></span><span class="s">Tam elektrikli <span data-draw="v" data-k="ev_ozet.dunya_bev.m" data-source="ev_ozet" data-field="dunya_bev" data-row="0"></span>, şarjlı hibrit <span data-draw="v" data-k="ev_ozet.dunya_phev.m" data-source="ev_ozet" data-field="dunya_phev" data-row="0"></span></span></div>
+      <div class="ot-tile"><span class="k">Dünya satış payı</span><span class="v" data-draw="v" data-k="ev_ozet.dunya_pay.p0" data-source="ev_ozet" data-field="dunya_pay" data-row="0"></span><span class="s">Her 4 yeni otomobilden biri; 2024'te <span data-draw="v" data-k="ev_ozet.dunya_pay_24.p0" data-source="ev_ozet" data-field="dunya_pay_24" data-row="0"></span></span></div>
+      <div class="ot-tile"><span class="k">Çin</span><span class="v" data-draw="v" data-k="ev_ozet.cin_pay.p0" data-source="ev_ozet" data-field="cin_pay" data-row="0"></span><span class="s">satış payı; dünya elektrikli satışının <span data-draw="v" data-k="ev_ozet.cin_dunya_pay.p0" data-source="ev_ozet" data-field="cin_dunya_pay" data-row="0"></span>'i Çin'de</span></div>
+      <div class="ot-tile"><span class="k">Türkiye, 2025 (IEA)</span><span class="v" data-draw="v" data-k="ev_ozet.tr_pay.p0" data-source="ev_ozet" data-field="tr_pay" data-row="0"></span><span class="s">satış payı, <span data-draw="v" data-k="ev_ozet.tr_ev.n" data-source="ev_ozet" data-field="tr_ev" data-row="0"></span> adet; satışta dünyada <span data-draw="v" data-k="ev_ozet.tr_sira.rank" data-source="ev_ozet" data-field="tr_sira" data-row="0"></span> sıra</span></div>
+      <div class="ot-tile"><span class="k">Türkiye, <span data-draw="v" data-k="dn_odmd.yiy.t" data-source="dn_odmd" data-field="yiy" data-row="0"></span> (ODMD)</span><span class="v" data-draw="v" data-k="ev_ozet.tr26_elek.n" data-source="ev_ozet" data-field="tr26_elek" data-row="0"></span><span class="s">elektrikli otomobil, pazarın <span data-draw="v" data-k="ev_ozet.tr26_pay.p1" data-source="ev_ozet" data-field="tr26_pay" data-row="0"></span>; geçen yıla göre <span data-draw="v" data-k="ev_ozet.tr26_degisim.pctc" data-source="ev_ozet" data-field="tr26_degisim" data-row="0"></span></span></div>
+    </div>
+    <div class="ot-grid">
+      <div class="ot-card" id="grafik-ev-pay">
+        <h3>Elektrikli satış payı, 2025</h3>
+        <p class="sub">Payı en yüksek 20 ülke (yılda 20 binden fazla elektrikli satılan). Çizgi: dünya ortalaması.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Ülke</li><li><i data-draw="sw" data-i="1"></i>Türkiye</li></ul>
+        <div class="ot-chart tall" data-draw="evpay" data-source="ev_ulke25" role="img" aria-label="Ülkelerin 2025 elektrikli araç satış payı"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-marka-dunya">
+        <h3>Dünyada en çok elektrikli satan markalar, 2025</h3>
+        <p class="sub">EV Volumes, tam elektrikli + şarjlı hibrit, marka bazında. Etiket: dünya payı ve 2024'e göre değişim. İlk 10'un 7'si Çinli.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Çin</li><li><i data-draw="sw" data-i="2"></i>ABD</li><li><i data-draw="sw" data-i="1"></i>Almanya</li></ul>
+        <div class="ot-chart" data-draw="evmarkad" data-source="ev_marka_d" role="img" aria-label="Dünyada en çok elektrikli satan 10 marka, 2025"></div>
+      </div>
+      <div class="ot-card" id="grafik-bat-yil" style="scroll-margin-top:110px">
+        <h3>Elektrikli araç bataryasını kim üretiyor, 2018-2025</h3>
+        <p class="sub">Dünyada araçlara takılan batarya (GWh) içinde üretici payı, SNE Research. Üstteki sayı: CATL ve BYD toplamı. 2025'te ikisi pazarın <span data-draw="v" data-k="batarya_ozet.catl_byd.p1" data-source="batarya_ozet" data-field="catl_byd" data-row="0"></span>'ini, tüm Çinli üreticiler <span data-draw="v" data-k="batarya_ozet.cin.p1" data-source="batarya_ozet" data-field="cin" data-row="0"></span>'ini tutuyor.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>CATL</li><li><i data-draw="sw" data-i="1"></i>BYD</li><li><i data-draw="sw" data-i="0" style="opacity:.45"></i>Diğer Çinli</li><li><i data-draw="sw" data-i="2"></i>Kore</li><li><i data-draw="sw" data-i="3"></i>Japonya</li><li><i data-draw="sw" data-i="4"></i>Diğer, ayrıştırılmamış</li></ul>
+        <div class="ot-chart" data-draw="batyil" data-source="batarya_yil" role="img" aria-label="Elektrikli araç bataryası üretici payları, 2018-2025"></div>
+      </div>
+      <div class="ot-card" id="grafik-bat-2025">
+        <h3>En büyük 10 batarya üreticisi, 2025</h3>
+        <p class="sub">Toplam <span data-draw="v" data-k="batarya_ozet.toplam.n" data-source="batarya_ozet" data-field="toplam" data-row="0"></span> GWh. Etiket: pay ve GWh. İlk 10'un 6'sı Çinli; Kore'nin üç üreticisi toplam <span data-draw="v" data-k="batarya_ozet.kore.p1" data-source="batarya_ozet" data-field="kore" data-row="0"></span>.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Çin</li><li><i data-draw="sw" data-i="2"></i>Kore</li><li><i data-draw="sw" data-i="3"></i>Japonya</li><li><i data-draw="sw" data-i="4"></i>Diğer</li></ul>
+        <div class="ot-chart" data-draw="bat25" data-source="batarya_25" role="img" aria-label="2025 en büyük 10 elektrikli araç bataryası üreticisi"></div>
+      </div>
+      <div class="ot-card" id="grafik-kimya-yil">
+        <h3>Batarya kimyası: LFP ve nikelli (NMC/NCA), 2018-2025</h3>
+        <p class="sub">Yeni satılan elektrikli araçların batarya kapasitesi içinde pay, IEA. LFP ucuz ve Çin'in kimyası; nikelli bataryalar Kore ve Japonya'nın. Kesik çizgi: IEA'nın yöntem değişikliği (2022 eski yöntemle LFP %27). 2025 için IEA yalnız "%55'in üzerinde" diyor.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>LFP</li><li><i data-draw="sw" data-i="2"></i>Yüksek nikel</li><li><i data-draw="sw" data-i="2" style="opacity:.45"></i>Düşük nikel</li><li><i data-draw="sw" data-i="4"></i>Diğer, bilinmiyor</li></ul>
+        <div class="ot-chart" data-draw="kimyayil" data-source="kimya_yil" role="img" aria-label="Elektrikli araç bataryası kimya payları, 2018-2025"></div>
+      </div>
+      <div class="ot-card" id="grafik-kimya-bolge">
+        <h3>Kimya bölgeye göre ayrışıyor, 2025</h3>
+        <p class="sub">Çin'de araç bataryalarının %80'den fazlası LFP; ABD ve Avrupa'da nikelli kimya baskın. Avrupa'daki LFP'nin neredeyse tamamı Çin'den geliyor (IEA).</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>LFP</li><li><i data-draw="sw" data-i="2"></i>Yüksek nikel</li><li><i data-draw="sw" data-i="2" style="opacity:.45"></i>Düşük nikel</li></ul>
+        <div class="ot-chart" data-draw="kimyabolge" data-source="kimya_bolge" role="img" aria-label="2025 bölgelere göre batarya kimyası"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-yil">
+        <h3>Elektrikli satış, 2015-2025</h3>
+        <p class="sub">Milyon adet. Büyümenin çoğu Çin'den geliyor.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Çin</li><li><i data-draw="sw" data-i="1"></i>Avrupa</li><li><i data-draw="sw" data-i="2"></i>ABD</li><li><i data-draw="sw" data-i="3"></i>Diğer</li></ul>
+        <div class="ot-chart" data-draw="evyil" data-source="ev_bolge_yil" role="img" aria-label="Bölgelere göre yıllık elektrikli araç satışı"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-tip">
+        <h3>Tam elektrikli ve şarjlı hibrit, 2025</h3>
+        <p class="sub">En çok elektrikli satan 10 ülke ve Türkiye. Etiket: tam elektriklinin payı.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Tam elektrikli</li><li><i data-draw="sw" data-i="2"></i>Şarjlı hibrit</li></ul>
+        <div class="ot-chart" data-draw="evtip" data-source="ev_buyuk" role="img" aria-label="Büyük pazarlarda tam elektrikli ve şarjlı hibrit satışı"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-tr">
+        <h3>Türkiye: elektrikli payı</h3>
+        <p class="sub">2015-2025 IEA. Son çubuk <span data-draw="v" data-k="dn_odmd.yiy.t" data-source="dn_odmd" data-field="yiy" data-row="0"></span>, ODMD (tam elektrikli + şarjlı hibrit).</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>IEA</li><li><i data-draw="sw" data-i="1"></i>ODMD <span data-draw="v" data-k="dn_odmd.yil.t" data-source="dn_odmd" data-field="yil" data-row="0"></span></li></ul>
+        <div class="ot-chart" data-draw="evtr" data-source="ev_tr_yil" role="img" aria-label="Türkiye elektrikli araç satış payı"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-motor">
+        <h3>Türkiye: motor tipine göre otomobil satışı</h3>
+        <p class="sub"><span data-draw="v" data-k="dn_odmd.yi.t" data-source="dn_odmd" data-field="yi" data-row="0"></span>, ODMD. Etiket: bu yılki pazar payı ve geçen yıla göre değişim.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="4"></i><span data-draw="v" data-k="dn_odmd.gy.t" data-source="dn_odmd" data-field="gy" data-row="0"></span></li><li><i data-draw="sw" data-i="0"></i><span data-draw="v" data-k="dn_odmd.yil.t" data-source="dn_odmd" data-field="yil" data-row="0"></span></li></ul>
+        <div class="ot-chart" data-draw="evmotor" data-source="ev_motor" role="img" aria-label="Türkiye motor tipine göre otomobil satışı"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-sarj">
+        <h3>Halka açık şarj noktası, 2025</h3>
+        <p class="sub">Şarj noktası en çok olan 10 ülke ve Türkiye. Güç sınıfları IEA'nın.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="4"></i>Yavaş</li><li><i data-draw="sw" data-i="0"></i>Hızlı</li><li><i data-draw="sw" data-i="1"></i>Ultra hızlı</li></ul>
+        <div class="ot-chart" data-draw="evsarj" data-source="ev_sarj" role="img" aria-label="Ülkelere göre halka açık şarj noktası"></div>
+      </div>
+      <div class="ot-card" id="grafik-ev-marka">
+        <h3>Türkiye: tamamen elektrikli markalar</h3>
+        <p class="sub"><span data-draw="v" data-k="dn_odmd.yiy.t" data-source="dn_odmd" data-field="yiy" data-row="0"></span>. ODMD elektrikliyi markaya bölmüyor; yalnız tüm satışı elektrikli olan markalar gösterilir. Pay: tam elektrikli otomobil pazarı içinde.</p>
+        <div class="ot-chart" data-draw="evmarka" data-source="ev_marka" role="img" aria-label="Türkiye tamamen elektrikli markaların satışı"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="modeller">
+    <h2>Dünyada en çok satan modeller</h2>
+    <p class="ot-note">Liderlik pikaptan sedana, oradan SUV ve elektrikliye geçti. Model bazında resmi bir dünya kaynağı yok; rakamlar JATO ve Focus2Move açıklamalarından, kaynaklar arasında fark olan yıllar yıldızlı.</p>
+    <div class="ot-grid">
+      <div class="ot-card" id="grafik-model-lider">
+        <h3>Yılın 1 numarası, 2016-2025</h3>
+        <p class="sub">Dünyada en çok satan model ve adedi. Yıldız: kaynaklar birinci konusunda ayrışıyor. 2025 için kesin rakam henüz yok.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="3"></i>Ford F-Serisi</li><li><i data-draw="sw" data-i="1"></i>Toyota Corolla</li><li><i data-draw="sw" data-i="0"></i>Toyota RAV4</li><li><i data-draw="sw" data-i="2"></i>Tesla Model Y</li></ul>
+        <div class="ot-chart" data-draw="modellider" data-source="model_lider" role="img" aria-label="Her yıl dünyada en çok satan model, 2016-2025"></div>
+      </div>
+      <div class="ot-card" id="grafik-model-2024">
+        <h3>İlk 10 model ve motor tipi, 2024</h3>
+        <p class="sub">JATO'nun son tam yıllık sıralaması. Adedi yalnız açıklanan ilk dört model için çubuk var. İlk 10'da 3 elektrikli ya da şarjlı model.</p>
+        <ul class="ot-legend"><li><i data-draw="sw" data-i="0"></i>Elektrikli</li><li><i data-draw="sw" data-i="2"></i>Şarjlı hibrit ve elektrikli</li><li><i data-draw="sw" data-i="4"></i>Benzinli, dizel, hibrit</li></ul>
+        <div class="ot-chart" data-draw="model24" data-source="model_2024_d" role="img" aria-label="2024 dünyada en çok satan 10 model ve motor tipleri"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="tablo">
+    <h2>Tüm ülkeler</h2>
+    <div class="ot-toolbar">
+      <label for="ot-bolge">Bölge</label>
+      <select class="dash-select" id="ot-bolge" aria-label="Bölge">
+        <option value="">Tüm bölgeler</option>
+        <option>Avrupa</option><option>Amerika</option><option>Asya-Okyanusya</option><option>Afrika</option>
+      </select>
+    </div>
+    <div class="ot-tablewrap">
+      <table class="ot-table" data-source="ulke25" data-row-key="ulke">
+        <thead><tr>
+          <th data-field="sira">Sıra</th><th data-field="ulke">Ülke</th><th data-field="adet_2019">2019</th><th data-field="adet_2023">2023</th><th data-field="adet_2024">2024</th><th data-field="adet_2025">2025</th><th data-field="degisim_24_pct">2025/24</th><th data-field="pay_pct">Dünya payı</th><th data-field="kapsam">Kapsam</th>
+        </tr></thead>
+        <tbody data-draw="tablo"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ot-sec" id="notlar">
+    <h2>Kaynaklar ve yöntem</h2>
+    <p class="ot-note">Panelde yalnız ücretsiz ve herkese açık kaynaklar kullanılır. Aylık kaynaklar (ACEA, OSD, ODMD) ayda üç kez otomatik kontrol edilip güncellenir, yıllık kaynaklar elle; tahmin içeren ya da kaynaklar arasında ayrışan değerler ilgili grafikte işaretlenir.</p>
+    <div class="ot-tablewrap">
+      <table class="ot-src">
+        <thead><tr><th>Konu</th><th>Kaynak</th><th>Dönem</th><th>Yenilenme</th></tr></thead>
+        <tbody><tr><td>Dünya üretimi</td><td><a href="https://www.oica.net/category/production-statistics/" target="_blank" rel="noopener">OICA</a>, World motor vehicle production</td><td>2019, 2021-2025</td><td>Yıllık, Nisan</td></tr><tr><td>Avrupa satışı</td><td><a href="https://www.acea.auto/pc-registrations/" target="_blank" rel="noopener">ACEA</a>, yeni otomobil tescilleri</td><td><span data-draw="v" data-k="dn_acea.yiy.t" data-source="dn_acea" data-field="yiy" data-row="0"></span></td><td>Aylık, ayın 3. haftası</td></tr><tr><td>Türkiye üretimi</td><td><a href="https://www.osd.org.tr/" target="_blank" rel="noopener">OSD</a>, Otomotiv Sanayii Üretim Bülteni</td><td><span data-draw="v" data-k="dn_osd.yiy.t" data-source="dn_osd" data-field="yiy" data-row="0"></span></td><td>Aylık, ayın ortası</td></tr><tr><td>Elektrikli, ülkeler</td><td><a href="https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer" target="_blank" rel="noopener">IEA</a>, Global EV Data Explorer</td><td>2015-2025</td><td>Yıllık, Nisan-Mayıs</td></tr><tr><td>Elektrikli, Türkiye</td><td><a href="https://www.odmd.org.tr/" target="_blank" rel="noopener">ODMD</a>, otomobil ve hafif ticari pazar bülteni</td><td><span data-draw="v" data-k="dn_odmd.yiy.t" data-source="dn_odmd" data-field="yiy" data-row="0"></span></td><td>Aylık, ayın başı</td></tr><tr><td>Dünya elektrikli markaları</td><td>EV Volumes, <a href="https://www.jdpower.com/business/news/which-brand-sold-the-most-evs-in-2025/" target="_blank" rel="noopener">JD Power / Autovista24 aktarımı</a></td><td>2025</td><td>Yıllık, Şubat</td></tr><tr><td>Batarya üreticileri</td><td>SNE Research, <a href="https://cnevpost.com/2026/02/04/global-ev-battery-market-share-2025/" target="_blank" rel="noopener">CnEVPost ve basın aktarımları</a></td><td>2018-2025</td><td>Yıllık, Şubat</td></tr><tr><td>Batarya kimyası</td><td><a href="https://www.iea.org/data-and-statistics/charts/electric-vehicle-battery-sales-share-by-chemistry-and-region-2022-2024" target="_blank" rel="noopener">IEA</a>, Global EV Outlook grafik verileri</td><td>2018-2025</td><td>Yıllık, Nisan-Mayıs</td></tr><tr><td>En çok satan modeller</td><td>JATO Dynamics, Focus2Move, Statista</td><td>2016-2025</td><td>Yıllık, JATO Şubat-Mart</td></tr></tbody>
+      </table>
+    </div>
+    <div class="ot-refs">
+      <article class="ot-ref">
+        <h3>1. Dünya üretimi</h3>
+        <p class="src">OICA, World motor vehicle production by country/region and type (Nisan 2026 tablosu).</p>
+        <dl><dt>Kapsam</dt><dd>Tüm motorlu araçlar: otomobil ve ticari araç. Ülke satırları ulusal derneklerin bildirimidir.</dd><dt>Hesap</dt><dd>Paylar ve özet OICA dünya toplamına göre. Ülke satırlarının toplamı dünya toplamından yaklaşık 24 bin adet farklıdır. "Diğer Asya-Okyanusya" satırı sıralamaya alınmadı.</dd><dt>Dikkat</dt><dd><ul><li>Almanya, Finlandiya, Hollanda ve İsveç yalnız otomobil; Fransa ve Arjantin otomobil ve hafif ticari bildiriyor. Bu ülkelerin gerçek toplamı tablodakinden yüksektir.</li><li>Audi, BMW, JLR ve Mercedes otomobil üretimini; Scania, Daimler Truck ve Volvo Buses 2015'ten beri ticari araç üretimini bildirmiyor. Gri hücreler OICA tahminidir.</li><li>2020 yılı OICA tablosunda yer almıyor.</li></ul></dd></dl>
+      </article>
+      <article class="ot-ref">
+        <h3>2. Avrupa satışı</h3>
+        <p class="src">ACEA, yeni otomobil tescilleri basın bülteni (<span data-draw="v" data-k="dn_acea.bulten.t" data-source="dn_acea" data-field="bulten" data-row="0"></span>).</p>
+        <dl><dt>Kapsam</dt><dd>AB 27 + EFTA (İzlanda, Norveç, İsviçre) + Birleşik Krallık, yeni otomobil tescili.</dd><dt>Hesap</dt><dd>Paylar ACEA pazar toplamına göre (<span data-draw="v" data-k="avrupa.toplam.n" data-source="avrupa" data-field="toplam" data-row="0"></span>).</dd><dt>Gruplar</dt><dd>Geely Group: Volvo Cars, Polestar, Lotus, Smart, Zeekr. Chery: Omoda ve Jaecoo dahil. Çinli markalar toplamı: Geely Group, BYD, SAIC Motor, Chery, Leapmotor, XPeng.</dd><dt>Dikkat</dt><dd><ul><li>ACEA verisi geçicidir, sonraki bültenlerde düzeltilebilir.</li><li>Leapmotor Avrupa'da Stellantis kontrolündeki ortak girişimle satılıyor.</li></ul></dd></dl>
+      </article>
+      <article class="ot-ref">
+        <h3>3. Türkiye üretimi</h3>
+        <p class="src">OSD, Otomotiv Sanayii Üretim Bülteni (<span data-draw="v" data-k="dn_osd.ayy.t" data-source="dn_osd" data-field="ayy" data-row="0"></span> ve geçen yılın aynı ay bülteni).</p>
+        <dl><dt>Kapsam</dt><dd>OSD üyesi üreticiler. Togg gibi üye olmayanlar dahil değil.</dd><dt>Hesap</dt><dd>Geçen yılın aynı dönemine ait firma rakamları, geçen yılın aynı ay bülteninden alınır; firma toplamı OSD'nin bültendeki geçen yıl toplamıyla karşılaştırılarak doğrulanır.</dd><dt>Kapasite</dt><dd>OSD'nin bildirdiği kapasiteye göre üretim oranı, tüm araç tipleri ve traktör.</dd><dt>Dikkat</dt><dd><ul><li>Ford Otosan ağır kamyonu Eskişehir'e, kamyonet ve minibüsü Kocaeli'ye; Mercedes-Benz Türk kamyonu Aksaray'a, otobüsü İstanbul Hoşdere'ye yazıldı.</li><li>Anadolu Isuzu'nun Kocaeli Çayırova fabrikası OSD sayfasında geçmiyor, genel bilgiyle yazıldı.</li><li>OICA'nın Türkiye satırı ile küçük farklar olabilir.</li></ul></dd></dl>
+      </article>
+      <article class="ot-ref">
+        <h3>4. Elektrikli araçlar</h3>
+        <p class="src">IEA Global EV Data Explorer; ODMD pazar bülteni (<span data-draw="v" data-k="dn_odmd.bulten.t" data-source="dn_odmd" data-field="bulten" data-row="0"></span>); EV Volumes (JD Power ve Autovista24 aktarımı, 11 Şubat 2026).</p>
+        <dl><dt>Tanım</dt><dd>Elektrikli = tam elektrikli (BEV) + şarjlı hibrit (PHEV). Hafif ve tam hibrit dahil değil. Binek araç.</dd><dt>Türkiye</dt><dd>ODMD'nin "Elektrik" grubu tam elektrikli ve menzil uzatıcılı elektriklidir; şarjlı hibrit "Hibrit" grubunda. IEA ile karşılaştırmada ikisi toplandı.</dd><dt>Markalar</dt><dd>Dünya sıralaması marka bazında, grup değil (Volkswagen markası; Audi ve Skoda hariç). Dünya toplamı 20.914.871.</dd><dt>Dikkat</dt><dd><ul><li>IEA değerleri yuvarlanmıştır; ülke toplamı dünya toplamını tam vermez.</li><li>ODMD elektrikliyi markaya bölmüyor; yalnız tüm satışı elektrikli olan Togg ve Tesla gösterildi. Tesla rakamı ODMD tahminidir.</li><li>Şirket açıklamaları tanım farkı yüzünden farklıdır (BYD 4,6 milyon: alt markalar ve ticari araç dahil).</li></ul></dd></dl>
+      </article>
+      <article class="ot-ref">
+        <h3>5. Batarya üreticileri</h3>
+        <p class="src">SNE Research yıllık EV bataryası kurulum verisi; CnEVPost, InsideEVs, TechNode, thelec, KED ve etnews aktarımları.</p>
+        <dl><dt>Ölçü</dt><dd>Araçlara takılan batarya kapasitesi (GWh): tam elektrikli, şarjlı hibrit ve hibrit.</dd><dt>Kapsam dışı</dt><dd>Enerji depolama (ESS) ve tüketici elektroniği pilleri. Bu nedenle toplam lityum pil üretim payı değildir.</dd><dt>Yöntem</dt><dd>Her yıl için o yılın ilk tam yıl açıklaması kullanıldı. 2020 BYD payı 9,6 GWh / 142,8 GWh ile hesaplandı.</dd><dt>Dikkat</dt><dd><ul><li>SNE sonraki yıl revize eder: 2022 toplamı ilk açıklamada 517,9 GWh, revizyonda 509,2; 2024 ilk 894,4, revizyonda 901,4 GWh.</li><li>2018-2019 BYD ile 2021 SK On ve Samsung SDI payları iki kaynakla doğrulanamadı; "ayrıştırılmamış" içinde.</li><li>2016-2017 için güvenilir tam yıl verisi bulunamadı.</li></ul></dd></dl>
+      </article>
+      <article class="ot-ref">
+        <h3>6. Batarya kimyası</h3>
+        <p class="src">IEA Global EV Outlook 2023, 2025 ve 2026 grafik verileri (EV Volumes ve Çin otomotiv batarya birliği verisine dayalı).</p>
+        <dl><dt>Ölçü</dt><dd>Yeni satılan elektrikli araçların batarya kapasitesine göre kimya payı.</dd><dt>Tanım</dt><dd>LFP: lityum demir fosfat, LMFP dahil. Yüksek nikel: NMC622 ve üstü, NCA, NMCA (2022 öncesi NMC532 dahil). Düşük nikel: NMC333, 442, 532.</dd><dt>Bölgeler</dt><dd>Gelişmekte olan ülkeler (Çin hariç) IEA'nın EMDE grubudur.</dd><dt>Dikkat</dt><dd><ul><li>IEA 2025 yayınında Çin batarya birliği verisini ekledi: 2022 LFP payı eski yöntemle %27, yeni yöntemle %38. Grafikte kesik çizgiyle ayrıldı.</li><li>2025 dünya payı için IEA kesin rakam vermiyor, yalnız "%55'in üzerinde" diyor.</li></ul></dd></dl>
+      </article>
+      <article class="ot-ref">
+        <h3>7. En çok satan modeller</h3>
+        <p class="src">JATO Dynamics (2016-2018, 2023); JATO analisti Felipe Munoz derlemeleri (2021, 2022, 2024); Focus2Move (2019-2020); Statista ön verisi (2025).</p>
+        <dl><dt>Tanım</dt><dd>Model bazında resmi dünya verisi yoktur; kaynaklar model tanımını farklı yapar (Corolla'ya Corolla Cross ve Levin dahil mi gibi).</dd><dt>Dikkat</dt><dd><ul><li>2016, 2022, 2024 ve 2025'te birinci kaynağa göre değişiyor; bu yıllar yıldızla işaretli.</li><li>2025 adedi yazılmadı. 2024 ilk 10 listesinde 5-10. sıraların adedi kaynakta açıklanmamıştır; motor tipleri genel bilgidir.</li></ul></dd></dl>
+      </article>
+    </div>
+  </section>
+</div>
+
+<script src="ot-temel.js"></script>
+<script src="ot-cizim.js"></script>
