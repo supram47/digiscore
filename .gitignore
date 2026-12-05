@@ -16,3 +16,46 @@ claude-usage/
 =2.0.0
 .DS_Store
 Thumbs.db
+
+# Claude yerel ayar ve gecici worktree
+.claude/settings.local.json
+.claude/worktrees/
+
+# Guvenlik durum defteri (herkese acik depoya gitmemeli)
+guvenlik/
+
+# Teklif motoru sabit envanteri (IBAN ve musteri bilgisi, herkese acik depoya gitmemeli)
+.claude/skills/teklif-motoru/SABIT_ENVANTER.md
+
+# Ozel ajan ve beceri dosyalari: musteri, isveren, dava, CV ve muhasebe bilgisi (herkese acik depoya gitmemeli, yerelde calisir)
+.claude/agents/tkf-*.md
+.claude/agents/mm-01-muhasebe.md
+.claude/agents/ia-01-koordinator.md
+.claude/agents/ia-02-dogrulama.md
+.claude/agents/kurul-hukuk.md
+.claude/agents/sg-*.md
+.claude/skills/teklif-motoru/
+.claude/skills/kurul-oturumu/brains/tr-hukuk-vergi/
+.claude/skills/kurul-oturumu/brains/tr-marka-pazarlama/
+
+# Kisisel veri ve ic calisma dosyalari (bordro, telefon, e-posta, CV, is basvurusu, muhasebe, strateji)
+*bordro*
+cv/
+is_arama/
+muhasebe_ajani/
+kurul_oturumlari/
+ajan_ofisi/
+sektor_radar/
+youtube_radar/
+_Sistem/
+proof.md
+AJAN_ENVANTERI.md
+TEKLIF_MOTORU_KADRO.md
+n8n_yedek_*.md
+*_dump*.txt
+final_check.txt
+schedule_check.txt
+dashboard_mockup.html
+girisimcilik-danisma-kurulu.html
+kisisel-marka-dashboard.html
+laptop-karsilastirma.html

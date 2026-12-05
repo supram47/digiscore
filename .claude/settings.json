@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Browser__get_page_text",
+      "mcp__Claude_Browser__read_page",
+      "mcp__Claude_Browser__find",
+      "mcp__Claude_Browser__read_console_messages",
+      "mcp__Claude_Browser__read_network_requests",
+      "mcp__fcba2a01-742b-483e-9601-0b0dbbbfb043__ads_get_ad_entities",
+      "mcp__fcba2a01-742b-483e-9601-0b0dbbbfb043__ads_get_creatives",
+      "mcp__fcba2a01-742b-483e-9601-0b0dbbbfb043__ads_get_dataset_stats",
+      "mcp__c9058dc7-d238-4d8a-a7f5-5727580ad48b__read-design",
+      "mcp__8b031f6b-d5df-4d54-b2a7-33d563ff0568__read_resource",
+      "mcp__8b031f6b-d5df-4d54-b2a7-33d563ff0568__sharepoint_search",
+      "mcp__8b031f6b-d5df-4d54-b2a7-33d563ff0568__sharepoint_folder_search",
+      "mcp__8b031f6b-d5df-4d54-b2a7-33d563ff0568__outlook_email_search",
+      "mcp__b915e6d6-bd07-4eba-b54d-60a56c4989d1__search_engine",
+      "mcp__b915e6d6-bd07-4eba-b54d-60a56c4989d1__scrape_as_markdown",
+      "mcp__d1f30e10-9bf8-4b8d-8108-517489a5ff07__getAnalyticsDataByMetrics",
+      "mcp__d1f30e10-9bf8-4b8d-8108-517489a5ff07__getScheduledPosts",
+      "mcp__d1f30e10-9bf8-4b8d-8108-517489a5ff07__getAnalyticsAvailableMetrics",
+      "mcp__d1f30e10-9bf8-4b8d-8108-517489a5ff07__getBestTimeToPostByNetwork",
+      "mcp__d1f30e10-9bf8-4b8d-8108-517489a5ff07__getBrandSettings",
+      "mcp__scheduled-tasks__list_task_runs",
+      "mcp__scheduled-tasks__list_scheduled_tasks",
+      "mcp__ccd_session_mgmt__list_events",
+      "mcp__Apify__get-dataset-items",
+      "mcp__Apify__fetch-actor-details",
+      "mcp__5c92b09c-b43d-411e-92e9-427dd4e2f55e__executions_get-detail",
+      "mcp__5c92b09c-b43d-411e-92e9-427dd4e2f55e__scenarios_get",
+      "mcp__b093a5b7-06b4-410e-9256-63a4ce0258e8__jobs_wait",
+      "mcp__b093a5b7-06b4-410e-9256-63a4ce0258e8__job_display",
+      "mcp__b093a5b7-06b4-410e-9256-63a4ce0258e8__balance",
+      "mcp__b093a5b7-06b4-410e-9256-63a4ce0258e8__models_explore",
+      "mcp__b093a5b7-06b4-410e-9256-63a4ce0258e8__get_workflow_instructions",
+      "mcp__6f223961-9250-4328-83fe-8a6bce6d2ec2__board_list_items",
+      "mcp__6f223961-9250-4328-83fe-8a6bce6d2ec2__board_show",
+      "mcp__5df960a6-542a-4c62-8cd2-cfff1c1c1736__get_job_details"
+    ]
+  }
+}

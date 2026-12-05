@@ -1,0 +1,26 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "DigiScore",
+      "runtimeExecutable": "C:\\Python314\\python.exe",
+      "runtimeArgs": ["-m", "streamlit", "run", "C:\\Users\\Suphi Ramazanoğlu\\OneDrive\\1_Documents\\1_Kariyer\\1_3_Triova_sirket\\8_Triova_AI_agent\\dijital_olgunluk_platformu\\app.py", "--server.port", "8503", "--server.headless", "true"],
+      "port": 8503,
+      "autoPort": false
+    },
+    {
+      "name": "KrediKartAnaliz",
+      "runtimeExecutable": "C:\\Python314\\python.exe",
+      "runtimeArgs": ["-m", "streamlit", "run", "C:\\Users\\Suphi Ramazanoğlu\\OneDrive\\1_Documents\\1_Kariyer\\1_3_Triova_sirket\\8_Triova_AI_agent\\kredi-kart-analiz\\app.py", "--server.port", "8501", "--server.headless", "true"],
+      "port": 8501,
+      "autoPort": false
+    },
+    {
+      "name": "SahisSirketiMasrafTakip",
+      "runtimeExecutable": "C:\\Python314\\python.exe",
+      "runtimeArgs": ["-m", "streamlit", "run", "C:\\Users\\Suphi Ramazanoğlu\\OneDrive\\1_Documents\\1_Kariyer\\1_3_Triova_sirket\\8_Triova_AI_agent\\sahis-sirketi-masraf-takip\\app.py", "--server.port", "8502", "--server.headless", "true"],
+      "port": 8502,
+      "autoPort": false
+    }
+  ]
+}
