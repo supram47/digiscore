@@ -53,6 +53,7 @@ C:\Users\Suphi Ramazanoğlu\OneDrive\1_Documents\1_Kariyer\1_2_suphiramazanoglu.
 - Upload: `node scripts/upload-catbox.mjs "export/<klasör>"`
 - Metricool brandId: **6370980**, timezone: **Europe/Istanbul**
 - Planlama slotu (5 Ekim 2026'dan itibaren, platform başına haftada 1 post): **LinkedIn+Facebook Salı 11:00, Instagram Perşembe 11:00**
+- **Dil ve Ton Kapısı:** Metricool'a planlamadan önce AJ12 `dil-ton-editoru` (skill: `.claude/skills/dil-ton-editoru/SKILL.md`) çalışmış olmalı, klasörde `editor-notlari.md` bulunmalı, sonra AJ11 anlam-okuru son metni okumalı, Suphi görmeli. Bu kapı atlanarak planlama yapılmaz (21 Kasım 2026 kararı).
 - createScheduledPost → **İKİ ayrı çağrı**: LinkedIn+Facebook birlikte, Instagram ayrı (ayrı caption; tek çağrıda yalnızca bir caption yayınlanır, 14 Eylül 2026 bulgusu)
 
 ### Günlük Brifing (Make.com → HTML)
@@ -156,3 +157,4 @@ Onaylı istatistikler: $20M+, 26 profesyonel, 4 ülke, %18 warranty, %20+ veriml
 - Gizli anahtar/credential asla düz metinde/kodda bırakma — n8n'de credential store kullan, PDF/dokümanlarda açık anahtar görürsen hemen uyar
 - Büyüme/pazarlama önerisi verirken önce birim ekonomisini göster (CAC, kâr marjı, başabaş noktası) — ciro veya görünürlük artışını otomatik kâr sanma
 - Kaynak/zaman kısıtlı kararlarda (hangi projeye öncelik, hangi kampanyaya bütçe) seçilmeyen alternatifin fırsat maliyetini de göster
+- Higgsfield üretiminden önce `C:\Users\Suphi Ramazanoğlu\.claude\higgsfield\KREDI_KURALI.md` oku: öncelik F360 reklam videosu > F360 post > kişisel marka > diğer; önce stok klasörü; kredi her ayın 22'sinde silinir, devretmez (4 Ara 2026)
