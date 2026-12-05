@@ -16,6 +16,20 @@
       "autoPort": false
     },
     {
+      "name": "OfisTest",
+      "runtimeExecutable": "C:\\Python314\\python.exe",
+      "runtimeArgs": ["-m", "http.server", "8766", "--directory", "C:\\Users\\SUPHIR~1\\AppData\\Local\\Temp\\claude\\04662209e7b1be1e\\42e41ee3-62ea-47f6-a634-6cbac3ae0776\\scratchpad"],
+      "port": 8766,
+      "autoPort": false
+    },
+    {
+      "name": "RaporPaneli",
+      "runtimeExecutable": "C:\\Python314\\python.exe",
+      "runtimeArgs": ["C:\\Users\\Suphi Ramazanoğlu\\OneDrive\\1_Documents\\1_Kariyer\\1_4_Bilirkisi\\bilirkisi-rapor-motoru\\ARACLAR\\panel_sunucu.py", "8767"],
+      "port": 8767,
+      "autoPort": false
+    },
+    {
       "name": "SahisSirketiMasrafTakip",
       "runtimeExecutable": "C:\\Python314\\python.exe",
       "runtimeArgs": ["-m", "streamlit", "run", "C:\\Users\\Suphi Ramazanoğlu\\OneDrive\\1_Documents\\1_Kariyer\\1_3_Triova_sirket\\8_Triova_AI_agent\\sahis-sirketi-masraf-takip\\app.py", "--server.port", "8502", "--server.headless", "true"],
