@@ -52,9 +52,10 @@ C:\Users\Suphi Ramazanoğlu\OneDrive\1_Documents\1_Kariyer\1_2_suphiramazanoglu.
 - Render: `node .claude/skills/generate-carousel/render.js "export/<klasör>"`
 - Upload: `node scripts/upload-catbox.mjs "export/<klasör>"`
 - Metricool brandId: **6370980**, timezone: **Europe/Istanbul**
-- Planlama slotu (5 Ekim 2026'dan itibaren, platform başına haftada 1 post): **LinkedIn+Facebook Salı 11:00, Instagram Perşembe 11:00**
+- Planlama slotu (Ocak 2027'den itibaren, 12 Ara 2026 kararı): **LinkedIn Salı ve Perşembe 11:00 (haftada 2, tek gerçekçi görsel, carousel yok), Instagram Perşembe 11:00 (Salı postunun carousel'i), Facebook'a gönderilmez.** Aralık 2026 postları eski düzende (LinkedIn+Facebook Salı) kalır.
+- Sahne kuralı: ilk iki satırda ne zaman, Suphi ne yaptı ya da gördü, ne oldu. Ajan örneği bu üçünü taşımıyorsa sahne sayılmaz.
 - **Dil ve Ton Kapısı:** Metricool'a planlamadan önce AJ12 `dil-ton-editoru` (skill: `.claude/skills/dil-ton-editoru/SKILL.md`) çalışmış olmalı, klasörde `editor-notlari.md` bulunmalı, sonra AJ11 anlam-okuru son metni okumalı, Suphi görmeli. Bu kapı atlanarak planlama yapılmaz (21 Kasım 2026 kararı).
-- createScheduledPost → **İKİ ayrı çağrı**: LinkedIn+Facebook birlikte, Instagram ayrı (ayrı caption; tek çağrıda yalnızca bir caption yayınlanır, 14 Eylül 2026 bulgusu)
+- createScheduledPost → LinkedIn ve Instagram **ayrı çağrılar** (ayrı caption; tek çağrıda yalnızca bir caption yayınlanır, 14 Eylül 2026 bulgusu). Ocak 2027'den itibaren Facebook provider eklenmez.
 
 ### Günlük Brifing (Make.com → HTML)
 - F360 mailler → outlook.office.com, Kişisel → outlook.live.com
