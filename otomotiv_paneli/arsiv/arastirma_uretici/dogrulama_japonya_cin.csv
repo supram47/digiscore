@@ -1,0 +1,83 @@
+grup,sirket,yil,adet,durum,bulunan,kanit_url,not
+Toyota Motor,Toyota (Lexus dahil),2015,8929075,OK,8929075,https://global.toyota/pages/global_toyota/company/profile/production-sales-figures/production_sales_figures_en_202412.xls,"202412 xls Production sayfasi 2015 sutunu (FY2015/FY2016 sutunlari ayri, takvim yili sutunu kullanildi)"
+Toyota Motor,Toyota (Lexus dahil),2016,8973988,OK,8973988,https://global.toyota/pages/global_toyota/company/profile/production-sales-figures/production_sales_figures_en_202512.xlsx,
+Toyota Motor,Toyota (Lexus dahil),2017,9007511,OK,9007511,https://global.toyota/pages/global_toyota/company/profile/production-sales-figures/production_sales_figures_en_202512.xlsx,
+Toyota Motor,Toyota (Lexus dahil),2018,8885573,OK,8885573,https://global.toyota/pages/global_toyota/company/profile/production-sales-figures/production_sales_figures_en_202512.xlsx,
+Toyota Motor,Toyota (Lexus dahil),2019,9053517,OK,9053517,https://global.toyota/pages/global_toyota/company/profile/production-sales-figures/production_sales_figures_en_202512.xlsx,
+Toyota Motor,Toyota (Lexus dahil),2020,7909488,OK,7909488,https://global.toyota/pages/global_toyota/company/profile/production-sales-figures/production_sales_figures_en_202512.xlsx,
+Toyota Motor,Toyota (Lexus dahil),2021,8583258,OK,8583258,https://global.toyota/pages/global_toyota/company/profile/production-sales-figures/production_sales_figures_en_202512.xlsx,
+Toyota Motor,Toyota (Lexus dahil),2022,9026713,OK,9026713,https://global.toyota/pages/global_toyota/company/profile/production-sales-figures/production_sales_figures_en_202512.xlsx,
+Toyota Motor,Toyota (Lexus dahil),2023,10033171,OK,10033171,https://global.toyota/pages/global_toyota/company/profile/production-sales-figures/production_sales_figures_en_202512.xlsx,
+Toyota Motor,Toyota (Lexus dahil),2024,9521876,OK,9521876,https://global.toyota/pages/global_toyota/company/profile/production-sales-figures/production_sales_figures_en_202512.xlsx,
+Toyota Motor,Toyota (Lexus dahil),2025,9950904,OK,9950904,https://global.toyota/pages/global_toyota/company/profile/production-sales-figures/production_sales_figures_en_202512.xlsx,"""2025 Cumulative Total"" sutunu"
+Honda Motor,Honda,2015,4543838,OK,4543838,https://global.honda/en/newsroom/news/2016/c160127eng.html,
+Honda Motor,Honda,2016,4999266,OK,4999266,https://global.honda/en/newsroom/news/2017/c170130eng.html,
+Honda Motor,Honda,2017,5236842,OK,5236842,https://global.honda/en/newsroom/news/2018/c180130eng.html,
+Honda Motor,Honda,2018,5357013,OK,5357013,https://global.honda/en/newsroom/news/2019/c190130ceng.html,
+Honda Motor,Honda,2019,5170595,OK,5170595,https://global.honda/en/newsroom/news/2020/c200130eng.html,
+Honda Motor,Honda,2020,4398583,OK,4398583,https://global.honda/en/newsroom/news/2021/c210128eng.html,
+Honda Motor,Honda,2021,4136018,OK,4136018,https://global.honda/en/newsroom/news/2022/c220128eng.html,
+Honda Motor,Honda,2022,3870161,OK,3870161,https://global.honda/en/newsroom/news/2023/c230130eng.html,
+Honda Motor,Honda,2023,4188039,OK,4188039,https://global.honda/en/newsroom/news/2024/c240130eng.html,
+Honda Motor,Honda,2024,3727513,OK,3727513,https://global.honda/en/newsroom/news/2026/c260129eng.html,2026 bulteninin karsilastirma sutunu 3.727.513; ilk yayin 3.727.492
+Honda Motor,Honda,2025,3396057,OK,3396057,https://global.honda/en/newsroom/news/2026/c260129eng.html,
+Nissan Motor,Nissan,2015,5170056,OK,5170056,https://global.nissannews.com/en/releases/160127-01-e,
+Nissan Motor,Nissan,2016,5556241,OK,5556241,https://global.nissannews.com/en/releases/170130-01-e,
+Nissan Motor,Nissan,2017,,ULASILAMADI,5769277,https://www.nissan-global.com/JP/IR/PERFORMANCE/ASSETS/2017/PDF/Nissan_Sales_201712.pdf,"Takvim yili rakami yalniz bultenin ekli PDFinde; indirme lisans onayi istiyor (la=1), onay verilmedi, acilmadi. IR aylik PDFlerinden yeniden toplandi (dogrudan yayinlanmis deger degil): Nissan_Sales_201712 (JP yolu) + 201803 onceki yil sutunu: Nis-Ara 2017 4.303.418 + (FY2016 5.695.774 - Nis-Ara 2016 4.229.915) = 5.769.277; nottaki turetilmis deger dogru"
+Nissan Motor,Nissan,2018,,ULASILAMADI,5486913,https://www.nissan-global.com/COMMON/DOCS/IR/2018/Dec/Nissan_Sales_201812.pdf,"Takvim yili rakami yalniz bultenin ekli PDFinde; indirme lisans onayi istiyor (la=1), onay verilmedi, acilmadi. IR aylik PDFlerinden yeniden toplandi (dogrudan yayinlanmis deger degil): Nis-Ara 2018 4.089.823 (201912 onceki yil sutunu, revize; 201812 ilk yayin 4.089.816) + (FY2017 5.700.508 - Nis-Ara 2017 4.303.418) = 5.486.913; ilk yayin bazinda 5.486.906"
+Nissan Motor,Nissan,2019,,ULASILAMADI,4958200,https://www.nissan-global.com/COMMON/DOCS/IR/2019/Dec/Nissan_Sales_201912.pdf,"Takvim yili rakami yalniz bultenin ekli PDFinde; indirme lisans onayi istiyor (la=1), onay verilmedi, acilmadi. IR aylik PDFlerinden yeniden toplandi (dogrudan yayinlanmis deger degil): Nis-Ara 2019 3.687.135 + (FY2018 5.360.888 - Nis-Ara 2018 4.089.823) = 4.958.200; nottaki deger dogru"
+Nissan Motor,Nissan,2020,,ULASILAMADI,3629672,https://www.nissan-global.com/COMMON/DOCS/IR/2020/Dec/Nissan_Sales_202012.pdf,"Takvim yili rakami yalniz bultenin ekli PDFinde; indirme lisans onayi istiyor (la=1), onay verilmedi, acilmadi. IR aylik PDFlerinden yeniden toplandi (dogrudan yayinlanmis deger degil): Nis-Ara 2020 2.734.733 + (FY2019 4.582.074 - Nis-Ara 2019 3.687.135) = 3.629.672; nottaki deger dogru"
+Nissan Motor,Nissan,2021,,ULASILAMADI,3586953,https://www.nissan-global.com/JP/IR/PERFORMANCE/ASSETS/2022/PDF/Nissan_Sales_202212.pdf,"Takvim yili rakami yalniz bultenin ekli PDFinde; indirme lisans onayi istiyor (la=1), onay verilmedi, acilmadi. IR aylik PDFlerinden yeniden toplandi (dogrudan yayinlanmis deger degil): Revize bazda: Nis-Ara 2021 2.524.499 (202212 onceki yil sutunu) + (FY2020 3.797.187 - Nis-Ara 2020 2.734.733) = 3.586.953; ilk yayin 202112 (2.522.699) bazinda 3.585.153"
+Nissan Motor,Nissan,2022,3250800,OK,3250800,https://global.nissannews.com/en/releases/nissan-production-sales-exports-dec-2023,Aralik 2023 bulteni karsilastirma sutunu; DFAC Ekim 2022den itibaren haric
+Nissan Motor,Nissan,2023,3444164,OK,3444164,https://global.nissannews.com/en/releases/nissan-production-sales-exports-dec-2023,
+Nissan Motor,Nissan,2024,3144470,OK,3144470,https://global.nissannews.com/en/releases/nissan-production-sales-exports-dec-2024,Aralik 2025 bulteni de 3.144.470; RNAIPL Renault uretimi dahil (2025 notuna gore)
+Nissan Motor,Nissan,2025,2950035,OK,2950035,https://global.nissannews.com/en/releases/nissan-production-sales-exports-dec-2025,Seri kirilmasi notu kaynakta var (RNAIPL)
+Suzuki Motor,Suzuki,2015,3034081,OK,3034081,https://www.globalsuzuki.com/globalnews/2016/0127.html,
+Suzuki Motor,Suzuki,2016,2945295,OK,2945295,https://www.globalsuzuki.com/globalnews/2017/0130.html,
+Suzuki Motor,Suzuki,2017,3302336,OK,3302336,https://www.globalsuzuki.com/globalnews/2018/0130.html,
+Suzuki Motor,Suzuki,2018,3436589,OK,3436589,https://www.globalsuzuki.com/globalnews/2019/0130.html,
+Suzuki Motor,Suzuki,2019,3055860,OK,3055860,https://www.globalsuzuki.com/globalnews/2020/0130.html,
+Suzuki Motor,Suzuki,2020,2578901,OK,2578901,https://www.globalsuzuki.com/globalnews/2021/0128.html,
+Suzuki Motor,Suzuki,2021,2865652,OK,2865652,https://www.globalsuzuki.com/globalnews/2022/0128.html,
+Suzuki Motor,Suzuki,2022,3172192,OK,3172192,https://www.globalsuzuki.com/globalnews/2023/0130a.html,
+Suzuki Motor,Suzuki,2023,3224996,OK,3224996,https://www.globalsuzuki.com/globalnews/2024/0130.html,
+Suzuki Motor,Suzuki,2024,3299602,OK,3299602,https://www.globalsuzuki.com/globalnews/2025/0130a.html,
+Suzuki Motor,Suzuki,2025,3423403,OK,3423403,https://www.globalsuzuki.com/globalnews/2026/0129.html,
+Mazda Motor,Mazda,2015,1540576,KAPSAM_FARKI,1540576,https://newsroom.mazda.com/en/publicity/release/2016/201601/160127a.html,"Rakam birebir ayni; ancak kaynak notu Meksika tesisinde uretilen Mazda disi marka binek araclari dahil ediyor, kapsam metni ""Mazda markali"" diyor. Kapsam metni duzeltilmeli"
+Mazda Motor,Mazda,2016,1586013,KAPSAM_FARKI,1586013,https://newsroom.mazda.com/en/publicity/release/2017/201701/170130a.html,"Rakam birebir ayni; ancak kaynak notu Meksika tesisinde uretilen Mazda disi marka binek araclari dahil ediyor, kapsam metni ""Mazda markali"" diyor. Kapsam metni duzeltilmeli"
+Mazda Motor,Mazda,2017,1607602,KAPSAM_FARKI,1607602,https://newsroom.mazda.com/en/publicity/release/2018/201801/180130a.html,"Rakam birebir ayni; ancak kaynak notu Meksika tesisinde uretilen Mazda disi marka binek araclari dahil ediyor, kapsam metni ""Mazda markali"" diyor. Kapsam metni duzeltilmeli"
+Mazda Motor,Mazda,2018,1596767,KAPSAM_FARKI,1596767,https://newsroom.mazda.com/en/publicity/release/2019/201901/190130a.html,"Rakam birebir ayni; ancak kaynak notu Meksika tesisinde uretilen Mazda disi marka binek araclari dahil ediyor, kapsam metni ""Mazda markali"" diyor. Kapsam metni duzeltilmeli"
+Mazda Motor,Mazda,2019,1487917,KAPSAM_FARKI,1487917,https://newsroom.mazda.com/en/publicity/release/2020/202001/200130b.html,"Rakam birebir ayni; ancak kaynak notu Meksika tesisinde uretilen Mazda disi marka binek araclari dahil ediyor, kapsam metni ""Mazda markali"" diyor. Kapsam metni duzeltilmeli"
+Mazda Motor,Mazda,2020,1175139,KAPSAM_FARKI,1175139,https://newsroom.mazda.com/en/publicity/release/2021/202101/210128b.html,"Rakam birebir ayni; ancak kaynak notu Meksika tesisinde uretilen Mazda disi marka binek araclari dahil ediyor, kapsam metni ""Mazda markali"" diyor. Kapsam metni duzeltilmeli"
+Mazda Motor,Mazda,2021,1074987,OK,1074987,https://newsroom.mazda.com/en/publicity/release/2022/202201/220128a.html,
+Mazda Motor,Mazda,2022,1091896,OK,1091896,https://newsroom.mazda.com/en/publicity/release/2023/202301/230130a.html,Binek 1.091.896 + ticari 0
+Mazda Motor,Mazda,2023,1253654,OK,1253654,https://newsroom.mazda.com/en/publicity/release/2024/202401/240130a.html,
+Mazda Motor,Mazda,2024,1201049,OK,1201049,https://newsroom.mazda.com/en/publicity/release/2025/202501/250130a.html,
+Mazda Motor,Mazda,2025,1156707,OK,1156707,https://newsroom.mazda.com/en/publicity/release/2026/202601/260129b.pdf,
+Geely,Geely Automobile Holdings (0175),2015,510097,OK,510097,https://www1.hkexnews.hk/listedco/listconews/sehk/2016/0322/ltn20160322166.pdf,Yillik sonuc duyurusu cumlesi birebir; takvim yili = mali yil
+Geely,Geely Automobile Holdings (0175),2016,765970,OK,765970,https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0322/ltn20170322161.pdf,Yillik sonuc duyurusu cumlesi birebir; takvim yili = mali yil
+Geely,Geely Automobile Holdings (0175),2017,1247116,OK,1247116,https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0321/ltn20180321278.pdf,Yillik sonuc duyurusu cumlesi birebir; takvim yili = mali yil
+Geely,Geely Automobile Holdings (0175),2018,1500838,OK,1500838,https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0321/ltn20190321149.pdf,Yillik sonuc duyurusu cumlesi birebir; takvim yili = mali yil
+Geely,Geely Automobile Holdings (0175),2019,1361560,OK,1361560,https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0330/2020033000315.pdf,Yillik sonuc duyurusu cumlesi birebir; takvim yili = mali yil
+Geely,Geely Automobile Holdings (0175),2020,1320217,OK,1320217,https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0323/2021032300278.pdf,Yillik sonuc duyurusu cumlesi birebir; takvim yili = mali yil
+Geely,Geely Automobile Holdings (0175),2021,1328031,OK,1328031,https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0323/2022032300310.pdf,Yillik sonuc duyurusu cumlesi birebir; takvim yili = mali yil
+Geely,Geely Automobile Holdings (0175),2022,1432988,OK,1432988,https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0321/2023032100287.pdf,Yillik sonuc duyurusu cumlesi birebir; takvim yili = mali yil
+Geely,Geely Automobile Holdings (0175),2023,1686516,OK,1686516,https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0320/2024032000337.pdf,Yillik sonuc duyurusu cumlesi birebir; takvim yili = mali yil
+Geely,Geely Automobile Holdings (0175),2024,2176567,OK,2176567,https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0320/2025032000319.pdf,Yillik sonuc duyurusu cumlesi birebir; takvim yili = mali yil
+Geely,Geely Automobile Holdings (0175),2025,3024567,OK,3024567,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800309.pdf,Yillik sonuc duyurusu cumlesi birebir; takvim yili = mali yil
+Chery,Chery Holding Grubu,2015,,ULASILAMADI,,,2 aramada resmi (cheryholding.com/chery.cn) yillik satis belgesi bulunamadi; yalniz ikincil basin
+Chery,Chery Holding Grubu,2016,,ULASILAMADI,,,"2 aramada resmi (cheryholding.com/chery.cn) yillik satis belgesi bulunamadi; yalniz ikincil basin (2016 icin jiemian: 704.725, resmi degil)"
+Chery,Chery Holding Grubu,2017,,ULASILAMADI,,,2 aramada resmi (cheryholding.com/chery.cn) yillik satis belgesi bulunamadi; yalniz ikincil basin
+Chery,Chery Holding Grubu,2018,752759,OK,752759,https://www.cheryholding.com/article/581.html,
+Chery,Chery Holding Grubu,2019,745000,OK,745000,https://www.cheryholding.com/article/611.html,"Kaynak yalniz yuvarlanmis 74,5 wan yayinliyor; tam sayi yok"
+Chery,Chery Holding Grubu,2020,730000,OK,730000,https://www.cheryholding.com/article/800.html,Kaynak yalniz yuvarlanmis 73 wan yayinliyor; tam sayi yok
+Chery,Chery Holding Grubu,2021,961926,OK,961926,https://www.cheryholding.com/article/906.html,
+Chery,Chery Holding Grubu,2022,1232727,OK,1232727,https://www.cheryholding.com/article/953.html,
+Chery,Chery Holding Grubu,2023,1881316,OK,1881316,https://www.cheryholding.com/article/1007.html,
+Chery,Chery Holding Grubu,2024,2603916,OK,2603916,https://www.cheryholding.com/article/1061.html,
+Chery,Chery Holding Grubu,2025,2806393,OK,2806393,https://www.cheryholding.com/article/1085.html,Ayni bultende 9973.HK 2.631.381 de var
+Chery,Chery Automobile (9973) - HKEX duyuru,2024,2444640,OK,2444640,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0101/2026010100573.pdf,Unaudited Aralik 2025 duyurusu; 5 marka toplami yeniden toplandi ve tuttu
+Chery,Chery Automobile (9973) - HKEX duyuru,2025,2631381,OK,2631381,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0101/2026010100573.pdf,Unaudited Aralik 2025 duyurusu; 5 marka toplami yeniden toplandi ve tuttu
+Chery,Chery Automobile (9973) - izahname,2022,1024900,OK,1024900,https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0917/2025091700013.pdf,"Izahname: CHERY 813,1 + JETOUR 164,7 + EXEED 47,1 bin; yeniden toplam 1.024,9 bin (turetilmis)"
+Chery,Chery Automobile (9973) - izahname,2023,1537000,OK,1537000,https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0917/2025091700013.pdf,"Izahname: CHERY 1.141,2 + JETOUR 285,3 + EXEED 109,5 bin + iCAR ~1.000; toplam 1.537,0 bin (turetilmis). LUXEED 2023 hacmi izahnamede yok"
+Chery,Chery Automobile (9973) - izahname,2024,2295800,OK,2295800,https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0917/2025091700013.pdf,"Izahname: 1.523,3+533,7+135,8+64,5+38,5 = 2.295,8 bin (turetilmis); HKEX duyurusu 2024 icin 2.444.640 veriyor (tanim farki)"

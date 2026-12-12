@@ -224,6 +224,7 @@ dash.draw("osdaylik", (el) => {
   svg.append("g").attr("transform", "translate(0," + (H - m.b) + ")").call(d3.axisBottom(x).tickFormat(d => W < 420 && d % 2 === 0 ? "" : AY[d - 1]).tickSizeOuter(0));
   const tip = OT.tip(el);
   const ys = [...new Set(rows.map(r => r.yil))].sort().slice(-3), YC = [["var(--cds-chart-muted)", 2], [dash.colors[1], 2], [dash.colors[0], 3]].slice(3 - ys.length);
+  const labs = [];
   ys.map((yr, i) => [yr, YC[i][0], YC[i][1]]).forEach(([yr, c, sw], i) => {
     const d = rows.filter(r => r.yil === yr);
     svg.append("path").attr("fill", "none").attr("stroke-width", sw).style("stroke", c).attr("d", d3.line().x(r => x(r.ay)).y(r => y(r.toplam))(d));
@@ -231,8 +232,10 @@ dash.draw("osdaylik", (el) => {
       .on("pointermove", (ev, r) => { const p = rows.find(z => z.yil === r.yil - 1 && z.ay === r.ay); tip.show(ev, AY[r.ay - 1] + " " + r.yil, [OT.n(r.toplam) + " adet"].concat(p ? ["Bir yıl önce: " + OT.n(p.toplam) + " (" + OT.pctc((r.toplam / p.toplam - 1) * 100) + ")"] : [])); })
       .on("pointerleave", tip.hide);
     const last = d[d.length - 1];
-    svg.append("text").attr("class", "val").attr("x", x(last.ay) + 6).attr("y", y(last.toplam) + (i === ys.length - 3 ? 10 : i === ys.length - 2 ? -6 : 0)).attr("dy", "0.35em").text(yr);
+    labs.push({x: x(last.ay) + 6, y: y(last.toplam), t: yr});
   });
+  labs.sort((a, b) => a.y - b.y).forEach((l, i, a) => { const p = a[i - 1]; if (p && Math.abs(p.x - l.x) < 40 && l.y - p.y < 14) l.y = p.y + 14; });
+  labs.forEach(l => svg.append("text").attr("class", "val").attr("x", l.x).attr("y", l.y).attr("dy", "0.35em").text(l.t));
 });
 
 /* OSD: iller */
@@ -280,20 +283,22 @@ dash.draw("osdtip", (el) => {
     .on("pointerleave", tip.hide);
   g.append("text").attr("class", "val").attr("text-anchor", r => r.degisim_pct >= 0 ? "start" : "end")
     .attr("x", r => x(r.degisim_pct) + (r.degisim_pct >= 0 ? 5 : -5)).attr("y", r => y(r.arac_tipi) + y.bandwidth() / 2).attr("dy", "0.35em").text(r => OT.pctc(r.degisim_pct));
-  svg.append("g").attr("transform", "translate(0," + (H - 20) + ")").call(d3.axisBottom(x).ticks(5).tickFormat(v => "%" + v).tickSizeOuter(0));
+  svg.append("g").attr("transform", "translate(0," + (H - 20) + ")").call(d3.axisBottom(x).ticks(5).tickFormat(v => (v < 0 ? "-%" : "%") + Math.abs(v)).tickSizeOuter(0));
 });
 
 /* Elektrikli: ortak yatay çubuk */
 OT.hbar = function (el, rows, o) {
   el.replaceChildren();
-  const W = Math.max(280, el.clientWidth), bh = o.bh || 24, H = rows.length * bh + 24;
+  const top = o.ref != null ? 18 : 0;
+  const W = Math.max(280, el.clientWidth), bh = o.bh || 24, H = rows.length * bh + 24 + top;
   const svg = OT.svg(el, W, H, o.label);
   const tmp = svg.append("text").attr("class", "lab");
   const lw = d3.max(rows, r => { tmp.text(o.name(r)); return tmp.node().getComputedTextLength(); }) + 10;
   tmp.remove();
   const valw = o.valw || 70, tot = r => d3.sum(o.parts, p => p.v(r));
-  const x = d3.scaleLinear().domain([0, o.max || d3.max(rows, tot)]).range([lw, W - valw]);
-  const y = d3.scaleBand().domain(rows.map(o.name)).range([4, H - 20]).padding(0.2);
+  const sw = o.side && W >= (o.side.min || 760) ? Math.round(W * o.side.f) : 0;
+  const x = d3.scaleLinear().domain([0, o.max || d3.max(rows, tot)]).range([lw, W - valw - sw]);
+  const y = d3.scaleBand().domain(rows.map(o.name)).range([4 + top, H - 20]).padding(0.2);
   const tip = OT.tip(el);
   const g = svg.selectAll("g.r").data(rows).join("g");
   g.append("text").attr("class", "lab").attr("x", lw - 8).attr("y", r => y(o.name(r)) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end")
@@ -304,9 +309,25 @@ OT.hbar = function (el, rows, o) {
       .on("pointermove", (ev, r) => tip.show(ev, o.name(r), o.tip(r))).on("pointerleave", tip.hide);
   });
   g.append("text").attr("class", "val").attr("x", r => x(tot(r)) + 6).attr("y", r => y(o.name(r)) + y.bandwidth() / 2).attr("dy", "0.35em").text(o.val);
+  /* İsteğe bağlı sağ sütun (o.side): satır başına metin parçaları; sığmazsa önce soluk parça, sonra liste kısaltılır, tamamı açılır kutuda */
+  if (sw) {
+    const mx = sw - 14;
+    g.append("text").attr("class", "lab").attr("x", W - sw + 14).attr("y", r => y(o.name(r)) + y.bandwidth() / 2).attr("dy", "0.35em")
+      .each(function (r) {
+        const t = d3.select(this), ps = o.side.parts(r);
+        ps.forEach((p, i) => t.append("tspan").attr("dx", i ? 14 : null).text(p.t).style("fill", p.muted ? "var(--color-fg-muted)" : "var(--color-fg)").classed("sk", !!p.muted).classed("sl", !!p.list));
+        const uz = () => this.getBBox().width > mx;
+        if (uz()) t.selectAll("tspan.sk").remove();
+        const ls = t.select("tspan.sl"), it = ls.empty() ? [] : ls.text().split(", ");
+        let n = 0;
+        while (uz() && it.length > 1) { it.pop(); n++; ls.text(it.join(", ") + " ve " + n + " marka daha"); }
+        if (uz()) t.selectAll("tspan:not(.sl)").remove();
+      })
+      .on("pointermove", (ev, r) => tip.show(ev, o.name(r), o.tip(r))).on("pointerleave", tip.hide);
+  }
   if (o.ref != null) {
-    svg.append("line").attr("x1", x(o.ref)).attr("x2", x(o.ref)).attr("y1", 0).attr("y2", H - 20).style("stroke", "var(--cds-chart-axis)").attr("stroke-dasharray", "4 3");
-    svg.append("text").attr("class", "val").attr("x", x(o.ref) + 4).attr("y", H - 26).text(o.refLab);
+    svg.append("line").attr("x1", x(o.ref)).attr("x2", x(o.ref)).attr("y1", top - 2).attr("y2", H - 20).style("stroke", "var(--cds-chart-axis)").attr("stroke-dasharray", "4 3");
+    svg.append("text").attr("class", "val").attr("text-anchor", "middle").attr("x", x(o.ref)).attr("y", 6).attr("dy", "0.35em").text(o.refLab);
   }
   svg.append("g").attr("transform", "translate(0," + (H - 20) + ")").call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - lw - valw) / 80))).tickFormat(o.axis).tickSizeOuter(0));
 };
@@ -364,6 +385,149 @@ dash.draw("kimyabolge", (el) => {
     parts: [{v: r => r.lfp, c: () => dash.colors[0]}, {v: r => r.yuksek, c: () => dash.colors[2]}, {v: r => r.dusuk, c: () => "color-mix(in srgb, " + dash.colors[2] + " 45%, transparent)"}],
     tip: r => ["LFP: " + OT.p1(r.lfp), "Yüksek nikel: " + OT.p1(r.yuksek), "Düşük nikel: " + OT.p1(r.dusuk)],
     val: r => "LFP " + OT.p0(r.lfp), axis: v => "%" + v});
+});
+
+/* Üreticiler: yıllara göre çok çizgili grafik, ortak eksen, görünüm düğmeleri.
+   Her görünümde en fazla 8 çizgi. Renk, sabit SIRA listesindeki yere göre görünüm içinde verilir (yıla göre sıralama renk değiştirmez).
+   Düz çizgi üretim, kesikli çizgi sevkiyat ya da satış. İçi boş halka: o yıl kapsam değişti. */
+dash.draw("ureticiler", (el) => {
+  if (!OT.st(el, ["uretici_seri"])) return;
+  const hep = dash.data("uretici_seri").data.filter(g => g.seri.some(s => s.adet != null));
+  el.replaceChildren();
+  if (!hep.length) return;
+  const SIRA = ["Toyota", "VW Grubu", "Hyundai-Kia", "GM", "Stellantis", "BYD", "Ford", "Tesla", "Honda", "Nissan", "Suzuki", "Mazda", "Renault Grubu", "BMW Grubu", "Mercedes-Benz", "Geely", "Chery"];
+  const sk = g => { const i = SIRA.indexOf(g.grup); return i < 0 ? 99 : i; };
+  const son8 = hep.filter(g => g.son != null).sort((a, b) => b.son - a.son).slice(0, 8);
+  const GOR = [["buyuk", "En büyük 8 (2025)", () => son8], ["Japonya", "Japonya"], ["Avrupa", "Avrupa"], ["ABD", "ABD"], ["Kore ve Çin", "Kore ve Çin"]]
+    .map(([k, ad, f]) => ({k, ad, gs: (f ? f() : hep.filter(g => g.bolge === k)).slice().sort((a, b) => sk(a) - sk(b)).slice(0, 8)})).filter(v => v.gs.length);
+  if (!GOR.some(v => v.k === el._ugGor)) el._ugGor = GOR[0].k;
+  const nav = document.createElement("div");
+  nav.className = "ot-nav ot-gor"; nav.setAttribute("role", "group"); nav.setAttribute("aria-label", "Gösterilen gruplar");
+  GOR.forEach(v => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = v.ad;
+    b.setAttribute("aria-pressed", v.k === el._ugGor ? "true" : "false"); if (v.k === el._ugGor) b.className = "ev";
+    b.addEventListener("click", () => { if (el._ugGor === v.k) return; el._ugGor = v.k; el._ugSel = null; ciz(); });
+    nav.appendChild(b);
+  });
+  el.appendChild(nav);
+  const kutu = document.createElement("div"); kutu.style.position = "relative"; el.appendChild(kutu);
+  function ciz(){
+    nav.querySelectorAll("button").forEach((b, i) => { const on = GOR[i].k === el._ugGor; b.setAttribute("aria-pressed", on ? "true" : "false"); b.className = on ? "ev" : ""; });
+    kutu.replaceChildren();
+    const gs = GOR.find(v => v.k === el._ugGor).gs;
+    const col = g => { const i = gs.indexOf(g); return i >= 0 && i < dash.colors.length ? dash.colors[i] : "var(--cds-chart-muted)"; };
+    const W = Math.max(280, el.clientWidth), dar = W < 520, H = dar ? 320 : 380, N = OT.L.format(",.0f"), M1 = OT.L.format(",.0f");
+    const yrs = hep[0].seri.map(s => s.yil), sonY = yrs[yrs.length - 1];
+    const svg = OT.svg(kutu, W, H, gs.length + " üretici grubunun " + yrs[0] + "-" + sonY + " yıllık dünya adedi, çizgi grafik");
+    const etk = g => dar ? g.grup : g.grup + "  " + (g.son != null ? OT.mk(g.son) : "");
+    const tmp = svg.append("text").attr("class", "lab");
+    const rw = d3.max(gs, g => { tmp.text(etk(g)); return tmp.node().getComputedTextLength(); }) + 16;
+    tmp.remove();
+    const m = {l: 46, r: rw, t: 14, b: 26};
+    const x = d3.scalePoint().domain(yrs).range([m.l + 8, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(gs, g => d3.max(g.seri, s => s.adet || 0)) * 1.04]).range([H - m.b, m.t]);
+    svg.append("g").attr("class", "grid").attr("transform", "translate(" + m.l + ",0)")
+      .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r + 8)).tickFormat(v => v === 0 ? "0" : M1(v / 1e6) + " mn")).select(".domain").remove();
+    const adim = W < 700 ? 2 : 1;
+    svg.append("g").attr("transform", "translate(0," + (H - m.b) + ")")
+      .call(d3.axisBottom(x).tickValues(yrs.filter((d, i) => (yrs.length - 1 - i) % adim === 0)).tickFormat(d => dar ? "'" + String(d).slice(2) : d).tickSizeOuter(0));
+
+    const line = d3.line().defined(s => s.adet != null).x(s => x(s.yil)).y(s => y(s.adet));
+    const grp = svg.selectAll("g.ug").data(gs).join("g").attr("class", "ug").style("transition", "opacity .15s");
+    grp.append("path").attr("fill", "none").attr("stroke-width", 2).attr("stroke-linejoin", "round").attr("stroke-linecap", "round")
+      .style("stroke", col).attr("stroke-dasharray", g => g.uretim ? null : "5 4").attr("d", g => line(g.seri));
+    grp.filter(g => g.son != null).append("circle").attr("r", 3.5).attr("cx", x(sonY)).attr("cy", g => y(g.son)).style("fill", col);
+    grp.selectAll("circle.kr").data(g => g.seri.filter(s => s.kirilma && s.adet != null).map(s => ({g, s}))).join("circle").attr("class", "kr")
+      .attr("r", 4).attr("cx", d => x(d.s.yil)).attr("cy", d => y(d.s.adet)).style("fill", "var(--color-panel)").style("stroke", d => col(d.g)).attr("stroke-width", 1.5);
+
+    /* Sağ uç etiketleri: en az 14 piksel aralık, kayan etikete ince bağlantı çizgisi */
+    const GAP = 14, lo = m.t + 4, hi = H - m.b - 2;
+    const lab = gs.filter(g => g.son != null).map(g => ({g, y0: y(g.son), y: y(g.son)})).sort((a, b) => a.y0 - b.y0);
+    lab.forEach((l, i) => { l.y = Math.max(l.y, lo, i ? lab[i - 1].y + GAP : lo); });
+    for (let i = lab.length - 1; i >= 0; i--) { const cap = i === lab.length - 1 ? hi : lab[i + 1].y - GAP; if (lab[i].y > cap) lab[i].y = cap; }
+    const lx = x(sonY) + 10;
+    const lg = svg.selectAll("g.ul").data(lab).join("g").attr("class", "ul").style("cursor", "pointer").style("transition", "opacity .15s");
+    lg.append("path").attr("fill", "none").attr("stroke-width", 1).style("stroke", l => col(l.g))
+      .attr("d", l => "M" + (x(sonY) + 4) + "," + l.y0 + "L" + (lx - 3) + "," + l.y);
+    lg.append("text").attr("class", "lab").attr("x", lx).attr("y", l => l.y).attr("dy", "0.35em").style("fill", "var(--color-fg)").text(l => etk(l.g));
+
+    const vurgu = () => {
+      const s = el._ugSel;
+      grp.style("opacity", g => !s || g.grup === s ? 1 : 0.15);
+      lg.style("opacity", l => !s || l.g.grup === s ? 1 : 0.3);
+    };
+    const sec = (ad) => { el._ugSel = el._ugSel === ad ? null : ad; vurgu(); };
+    lg.on("click", (ev, l) => sec(l.g.grup));
+    vurgu();
+
+    /* Yıl çizgisi ve açılır kutu: o yılın grupları büyükten küçüğe; kapsamı değişenler işaretli */
+    const tip = OT.tip(kutu);
+    const ch = svg.append("g").style("pointer-events", "none").attr("visibility", "hidden");
+    ch.append("line").attr("y1", m.t).attr("y2", H - m.b).style("stroke", "var(--cds-chart-axis)").attr("stroke-width", 1);
+    const dots = ch.selectAll("circle").data(gs).join("circle").attr("r", 4.5).style("fill", col).style("stroke", "var(--color-panel)").attr("stroke-width", 2);
+    const yakin = (px) => yrs.reduce((a, b) => Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a);
+    const nok = (g, yl) => g.seri.find(z => z.yil === yl) || {};
+    const deg = (g, yl) => { const v = nok(g, yl).adet; return v == null ? null : v; };
+    const goster = (ev) => {
+      const [px] = d3.pointer(ev, svg.node()), yl = yakin(px);
+      ch.attr("visibility", "visible").select("line").attr("x1", x(yl)).attr("x2", x(yl));
+      dots.attr("cx", x(yl)).attr("cy", g => deg(g, yl) == null ? -99 : y(deg(g, yl))).style("opacity", g => !el._ugSel || g.grup === el._ugSel ? 1 : 0.25);
+      const rs = gs.filter(g => deg(g, yl) != null).sort((a, b) => deg(b, yl) - deg(a, yl));
+      const yok = gs.filter(g => deg(g, yl) == null).map(g => g.grup);
+      tip.show(ev, String(yl), rs.map((g, i) => (i + 1) + ". " + g.grup + ": " + N(deg(g, yl)) + (g.uretim ? "" : " (" + g.olcu.toLowerCase() + ")") + (nok(g, yl).kirilma ? ", kapsam değişti" : ""))
+        .concat(yok.length ? ["Resmi veri yok: " + yok.join(", ")] : []));
+    };
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", Math.max(0, x(sonY) + 6 - m.l)).attr("height", H - m.b - m.t)
+      .style("fill", "transparent").style("cursor", "crosshair")
+      .on("pointermove", goster).on("pointerdown", goster)
+      .on("pointerleave", () => { tip.hide(); ch.attr("visibility", "hidden"); })
+      .on("click", (ev) => {
+        const [px, py] = d3.pointer(ev, svg.node()), yl = yakin(px);
+        const en = gs.filter(g => deg(g, yl) != null).map(g => ({g, d: Math.abs(y(deg(g, yl)) - py)})).sort((a, b) => a.d - b.d)[0];
+        if (en && en.d <= 14) sec(en.g.grup); else if (el._ugSel) { el._ugSel = null; vurgu(); }
+      });
+  }
+  ciz();
+});
+
+/* Üreticiler: 2025 sıralaması, sağda rakama giren markalar.
+   Marka listeleri şirketlerin resmi belgelerinden (8 Aralık 2026, arsiv/uretici_markalar.csv kaynak_url sütunu).
+   d: rakama giren, k: rakama giren kamyon markaları, y: grubun ya da eskiden grubun olup rakamda olmayan,
+   n: not, b: belgede açık değil (yalnız açılır kutuda). Yılda bir, veri güncellenirken gözden geçir. */
+const UMARKA = {
+  "Toyota": {d: "Toyota, Lexus", y: "Daihatsu, Hino (kamyon)", b: "Century ve GR ayrıca sayılmıyor, büyük olasılıkla Toyota içinde"},
+  "VW Grubu": {d: "VW, Audi, Škoda, SEAT, Cupra, Porsche, Bentley, Lamborghini, Jetta, VW Ticari Araç", k: "MAN, Scania, International", b: "Ducati (motosiklet)"},
+  "Hyundai-Kia": {d: "Hyundai, Genesis, Kia", b: "Çin ortaklığı bültenlerde ayrıca gösterilmiyor"},
+  "GM": {d: "Chevrolet, GMC, Buick, Cadillac, Wuling, Baojun", n: "3,80 mn GM'in kendi bayiye satışı, 2,09 mn Çin ortaklıkları (Wuling ve Baojun bu kısımda)"},
+  "Stellantis": {d: "Peugeot, Citroën, DS, Opel, Vauxhall, Fiat, Abarth, Lancia, Alfa Romeo, Maserati, Jeep, Ram, Dodge, Chrysler, Leapmotor", y: "Leapmotor'un Çin iç satışı", n: "Leapmotor yalnız Stellantis'in dağıttığı kadarıyla; Tofaş ortaklığı rakamda", b: "Dongfeng ortaklığı"},
+  "BYD": {d: "BYD, Denza, Fangchengbao, Yangwang", n: "Ticari araçlar dahil; marka bazında adet yayımlanmıyor"},
+  "Ford": {d: "Ford, Lincoln, JMC", n: "Ford markalı ortaklık araçları (Ford Otosan, Changan Ford) dahil"},
+  "Suzuki": {d: "Suzuki, Maruti Suzuki", n: "Japonya üretimine başka markalar için yapılan araçlar da giriyor", b: "Bu araçların hangi markalara gittiği"},
+  "Honda": {d: "Honda, Acura", n: "Motosiklet hariç", b: "Çin ortaklıklarının yerel markaları"},
+  "Geely": {d: "Geely, Lynk & Co, Zeekr", y: "Volvo, Polestar, Lotus, LEVC, Farizon", n: "Rakam borsadaki Geely Automobile'ın; dahil olmayanlar ana holdingin (Zhejiang Geely Holding) altında. Geely Galaxy dahil", b: "Radar"},
+  "Nissan": {d: "Nissan, Infiniti", b: "Venucia (Çin)"},
+  "Chery": {d: "Chery, Exeed, Jetour, iCAR, Luxeed", n: "Ticari araçlar dahil", b: "Omoda ve Jaecoo ayrıca sayılmıyor, büyük olasılıkla Chery içinde"},
+  "BMW Grubu": {d: "BMW, MINI, Rolls-Royce", y: "BMW Motorrad (motosiklet)"},
+  "Renault Grubu": {d: "Renault, Dacia, Alpine", y: "Lada (2022'de satıldı)", b: "Çin ortaklıkları"},
+  "Mercedes-Benz": {d: "Mercedes-Benz, AMG, Maybach, Vans", y: "smart (Geely ile ortaklık)", n: "Kamyonlar ayrı şirket (Daimler Truck)"},
+  "Tesla": {d: "Tesla"},
+  "Mazda": {d: "Mazda", n: "Mazda tesislerinde başka markalar için üretilen araçlar hariç", b: "Çin ortaklığı Changan Mazda"}
+};
+dash.draw("uret25", (el) => {
+  if (!OT.st(el, ["uretici_seri"])) return;
+  const rows = dash.data("uretici_seri").data.filter(g => g.son != null), C = dash.colors[0], N = OT.L.format(",.0f");
+  const mk = r => UMARKA[r.grup] || {};
+  OT.hbar(el, rows, {label: "Üretici grupları, 2025, rakama giren markalarla", bh: 28, name: r => r.grup, valw: 118,
+    parts: [{v: r => r.son, c: r => r.uretim ? C : "color-mix(in srgb, " + C + " 38%, transparent)"}],
+    tip: r => [r.olcu + ": " + N(r.son), "2021'e göre: " + (r.degisim == null ? "yok" : OT.pctc(r.degisim))]
+      .concat(r.ilk_yil && r.ilk_yil !== 2021 && r.degisim_ilk != null ? [r.ilk_yil + "'e göre: " + OT.pctc(r.degisim_ilk)] : [], [r.kapsam],
+        mk(r).d ? ["Rakama giren: " + mk(r).d] : [], mk(r).k ? ["Kamyon: " + mk(r).k] : [], mk(r).y ? ["Dahil değil: " + mk(r).y] : [],
+        mk(r).n ? [mk(r).n] : [], mk(r).b ? ["Belgede açık değil: " + mk(r).b] : []),
+    val: r => OT.mk(r.son) + (r.degisim == null ? "" : "  " + OT.pctc(r.degisim)), axis: v => N(v / 1e6),
+    side: {f: 0.46, min: 760, parts: r => {
+      const m = mk(r); if (!m.d) return [];
+      return [{t: m.d, list: true}].concat(m.k ? [{t: "kamyon: " + m.k}] : [], m.y ? [{t: "dahil değil: " + m.y, muted: true}] : []);
+    }}});
 });
 
 /* Elektrikli: batarya payı yıllara göre */
@@ -556,8 +720,8 @@ dash.draw("tablo", (tb) => {
   const rows = d.data.filter(r => !window.OT_BOLGE || r.bolge === window.OT_BOLGE);
   tb.replaceChildren(...rows.map(r => {
     const tr = document.createElement("tr"); if (r.ulke === "Türkiye") tr.className = "tr-hl";
-    const cells = [r.sira, r.ulke, OT.n(r.adet_2019), OT.n(r.adet_2023), OT.n(r.adet_2024), OT.n(r.adet_2025), r.degisim_24_pct == null ? "" : OT.pctc(r.degisim_24_pct), OT.p1(r.pay_pct), r.kapsam];
-    cells.forEach((c, i) => { const td = document.createElement("td"); td.textContent = c; if (i === 6 && r.degisim_24_pct != null) td.className = r.degisim_24_pct >= 0 ? "ot-up" : "ot-down"; tr.appendChild(td); });
+    const cells = [r.sira, r.ulke, OT.n(r.adet_2019), OT.n(r.adet_2023), OT.n(r.adet_2024), OT.n(r.adet_2025), r.degisim_24_pct == null ? "" : r.adet_2025 === 0 ? "üretim yok" : OT.pctc(r.degisim_24_pct), OT.p1(r.pay_pct), r.kapsam];
+    cells.forEach((c, i) => { const td = document.createElement("td"); td.textContent = c; if (i === 6 && r.degisim_24_pct != null && r.adet_2025 !== 0) td.className = r.degisim_24_pct >= 0 ? "ot-up" : "ot-down"; tr.appendChild(td); });
     return tr;
   }));
 });

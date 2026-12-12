@@ -59,3 +59,7 @@ dashboard_mockup.html
 girisimcilik-danisma-kurulu.html
 kisisel-marka-dashboard.html
 laptop-karsilastirma.html
+
+# Gelir Ekibi (Scrum pilotu): kisi listeleri ve fiyat bilgisi, herkese acik depoya gitmemeli
+gelir_ekibi/
+.claude/agents/gelir-*.md

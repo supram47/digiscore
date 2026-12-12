@@ -425,6 +425,34 @@ dash.calc("batarya_ozet", {
     return [{catl_byd: s(x => x.grup === "CATL" || x.grup === "BYD"), cin: s(x => x.ulke === "Çin"), kore: s(x => x.ulke === "Kore"), japonya: s(x => x.ulke === "Japonya"), toplam: Math.round(d3.sum(r, x => +x.gwh))}];
   }
 });
+dash.calc("uretici_seri", {
+  inputs: ["uretici_dunya"],
+  title: "Üretici grupları, yıllık dünya adedi",
+  description: "Şirketlerin resmi yıllık açıklamaları; grup başına yıl toplamı (Hyundai ve Kia, 2015-2020 FCA ve PSA toplanır), ölçü (üretim, sevkiyat ya da satış), kapsam değişen yıllar ve 2021'e göre değişim.",
+  fn: (u) => {
+    const BOLGE = {"Toyota": "Japonya", "Honda": "Japonya", "Nissan": "Japonya", "Suzuki": "Japonya", "Mazda": "Japonya",
+      "VW Grubu": "Avrupa", "Stellantis": "Avrupa", "Renault Grubu": "Avrupa", "BMW Grubu": "Avrupa", "Mercedes-Benz": "Avrupa",
+      "GM": "ABD", "Ford": "ABD", "Tesla": "ABD", "Hyundai-Kia": "Kore ve Çin", "BYD": "Kore ve Çin", "Geely": "Kore ve Çin", "Chery": "Kore ve Çin"};
+    const yrs = [...new Set(u.map(r => +r.yil))].sort((a, b) => a - b), BAZ = 2021;
+    return d3.groups(u, r => r.grup).map(([grup, rs]) => {
+      let onceki = null;
+      const seri = yrs.map(y => {
+        /* Grubun bir şirketinin o yıl verisi yoksa (boş satır) grup toplamı da boş kalır: eksik toplam gösterilmez */
+        const hepsi = rs.filter(r => +r.yil === y), ys = hepsi.some(r => r.adet === "" || r.adet == null) ? [] : hepsi;
+        const kapsam = ys.length ? [...new Set(ys.map(r => r.kapsam))].join("; ") : null;
+        const kirilma = kapsam != null && onceki != null && kapsam !== onceki;
+        if (kapsam != null) onceki = kapsam;
+        return {yil: y, adet: ys.length ? d3.sum(ys, r => +r.adet) : null, kapsam, kirilma, not: ys.map(r => r.not).filter(Boolean).join(" ")};
+      });
+      const dolu = seri.filter(s => s.adet != null), ilk = dolu[0], son = seri[seri.length - 1], baz = seri.find(s => s.yil === BAZ);
+      const sr = rs.filter(r => +r.yil === son.yil), olcu = (sr[0] || rs[rs.length - 1]).olcu;
+      return {grup, bolge: BOLGE[grup] || "Diğer", olcu, uretim: olcu === "Üretim", kapsam: son.kapsam || (dolu.length ? dolu[dolu.length - 1].kapsam : ""),
+        sirketler: [...new Set(rs.map(r => r.sirket))].join(" + "), seri, son: son.adet, ilk_yil: ilk ? ilk.yil : null,
+        degisim: baz && baz.adet != null && son.adet != null ? (son.adet / baz.adet - 1) * 100 : null,
+        degisim_ilk: ilk && son.adet != null && ilk.yil !== son.yil ? (son.adet / ilk.adet - 1) * 100 : null};
+    }).sort((a, b) => (b.son == null ? -1 : b.son) - (a.son == null ? -1 : a.son));
+  }
+});
 dash.calc("ev_ozet", {
   inputs: ["ev_ulke", "ev_tr_motor"],
   title: "Elektrikli özeti",

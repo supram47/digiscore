@@ -49,7 +49,13 @@ Anlamlar: `ay_bu` son ay, `ay_gecen` geçen yılın aynı ayı, `yi_bu` yıl ba�
 ## Kurallar
 
 - Sayfa dosyalarına (files/index.html, ot-temel.js, ot-cizim.js) dokunma. Sütun değişikliği gerekiyorsa dur, Suphi'ye yaz.
-- Yıllık kaynaklar (OICA, IEA, SNE, JATO) bu görevin kapsamı dışında.
+- Yıllık kaynaklar (OICA, IEA, SNE, JATO, üretici grupları) bu görevin kapsamı dışında.
+- Üretici grupları (8 Aralık 2026 eklendi, `datasets/uretici_dunya`, `arsiv/uretici_dunya.csv`): yılda bir, Şubat sonunda elle. Her grup için yeni yıl satırını şirketin resmi yıl sonu açıklamasından ekle: Toyota üretim Excel'i (Toyota+Lexus), VW faaliyet raporu üretim sayfası (Çin ortaklıkları dahil), BYD HKEX Aralık duyurusu, Tesla 4. çeyrek açıklaması, Stellantis yıllık sonuç (birleşik sevkiyat), GM 10-K (konsolide + Çin ortaklığı bayiye satış), Ford 10-K ya da 4. çeyrek (bölüm toplamı), Hyundai ve Kia yıllık sonuç. Ölçü sütununu değiştirme; bir şirket üretim yayımlamaya başlarsa Suphi'ye sor. Toplamları alt kalemlerden yeniden topla.
+  - 8 Aralık 2026 (2): seri 2015-2025 ve 17 gruba genişletildi (ek: Honda, Nissan, Suzuki, Mazda üretim; Renault Grubu, Mercedes-Benz Cars+Vans, Geely Auto, Chery Holding satış; BMW Grubu üretim). Yeni yıl ekleme kaynakları: Honda/Nissan/Suzuki/Mazda Ocak sonu üretim bültenleri, Renault yıllık satış bülteni, BMW ve Mercedes faaliyet raporu, Geely HKEX yıllık sonuç, Chery Holding yıl sonu duyurusu.
+  - Her satırın `url` sütunu dolu olmalı (değerin yayımlandığı belge). `kapsam` metni grup içinde birebir aynı kalır; yalnız şirket kapsamı gerçekten değiştiğinde yeni metin yaz (grafik kırılma halkasını metin değişiminden çizer, yanlış metin farkı sahte kırılma üretir).
+  - Kurallar: küçük düzeltmede son revize değer; kapsamı değiştiren yeniden düzenlemede ilk yayımlanan değer + kırılma; resmi kaynak yoksa boş. Gruptaki bir şirket boşsa grup toplamı boş.
+  - Geçmiş yılı yeniden kurmak gerekirse: `python araclar/birlestir_uretici.py <araştırma_klasörü>` (girdi: temel_2021_2025.csv + japonya/avrupa/abd_stellantis/kore_byd/cin.csv). Revize ve bilinçli boş değerler betikteki DEGER sözlüğünde, gerekçeleriyle.
+  - Marka sütunu (8 Aralık 2026): "2025 sıralaması" kartında her grubun rakamına giren markalar, ot-cizim.js içindeki `UMARKA` sabitinde. Kaynak ve kanıtlar `arsiv/uretici_markalar.csv`. Yeni yıl eklenirken listeyi o yılın belgesine göre gözden geçir (satılan/alınan marka, yeni ortaklık). Yalnız belgede açıkça görünen markayı sütuna (d) yaz; emin olunmayanı b alanına ("belgede açık değil") koy. Sayfa dosyası değişikliği olduğu için Suphi onayıyla yapılır.
 - Em dash yok. Rakam uydurma yok.
 - Görev sonunda `_Sistem/kalp_atisi/otomotiv-paneli-aylik-guncelleme.json` yaz.
 
